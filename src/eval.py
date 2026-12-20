@@ -11,6 +11,7 @@ import argparse
 import csv
 import os
 import re
+import sys
 import time
 import traceback
 
@@ -84,7 +85,7 @@ DEFAULT_CONFIG = {
 def load_config(path: str) -> dict:
     cfg = dict(DEFAULT_CONFIG)
     if path and os.path.exists(path):
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             user_cfg = yaml.safe_load(f) or {}
         cfg.update(user_cfg)
     return cfg
@@ -204,6 +205,13 @@ def parse_text(parser: Lark, ref: str, strip_cfg: dict | None = None):
         ref = ref[ref.rfind("</think>") + len("</think>"):]
     else:
         ref = re.sub(r"<think>", "", ref)
+    if os.environ.get("EVAL_CROP_OUTSIDE_UML", "true").strip().lower() != "false":
+        i = ref.rfind("@startuml")
+        if i >= 0:
+            ref = ref[i:]
+        j = ref.find("@enduml")
+        if j >= 0:
+            ref = ref[:j + len("@enduml")]
     # Normalise inline class bodies:  class Foo { A x, B y }  →  class Foo {\n  A x\n  B y\n}
     # Some models emit comma-separated attributes on one line; the grammar requires one per line.
     def _expand_inline_body(m):
@@ -221,7 +229,36 @@ def parse_text(parser: Lark, ref: str, strip_cfg: dict | None = None):
         ref = "@startuml\n" + ref
     if "@enduml" not in ref:
         ref = ref + "\n@enduml"
+    if os.environ.get("EVAL_STRIP_REL_LABELS", "true").strip().lower() != "false":
+        ref = strip_relation_labels(ref)[0]
     return parser.parse(ref)
+
+
+_REL_LABEL_RE = re.compile(
+    r'^(\s*[A-Za-z_]\w*\s*(?:"[^"]*"\s*)?'
+    r'(?:<\||[<*o+#x}^])?'
+    r'(?:-+|\.+|-(?:left|right|up|down)-|\.(?:left|right|up|down)\.)'
+    r'(?:\|>|[>*o+#x}^])?'
+    r'\s*(?:"[^"]*"\s*)?[A-Za-z_]\w*)'
+    r'\s*:\s*(.*?)\s*$'
+)
+
+
+def strip_relation_labels(plantuml: str) -> tuple[str, dict[int, str]]:
+    """Remove ': label' from relationship lines and drop one-line notes."""
+    out, labels = [], {}
+    for i, line in enumerate(plantuml.splitlines(), start=1):
+        if re.match(r"\s*note\b", line):
+            out.append("")
+            continue
+        m = _REL_LABEL_RE.match(line)
+        if m:
+            out.append(m.group(1))
+            if m.group(2):
+                labels[i] = m.group(2)
+        else:
+            out.append(line)
+    return "\n".join(out), labels
 
 
 def _node_data(node) -> str:
@@ -250,15 +287,35 @@ def get_from_parsed(parsed_text, to_get: str = "class"):
                 first_rel = (
                     one_rel[0].children[0].value + ", " + one_rel[0].children[1].value
                 )
-            try:
-                first_card = one_rel[1].children[0].value
-            except Exception:
-                first_card = '"0..*"'
-            try:
-                second_card = one_rel[5].children[0].value
-            except Exception:
-                second_card = '"0..*"'
-            second_rel = one_rel[-2].children[0].value
+            if os.environ.get("EVAL_LEGACY_CARDINALITY", "false").strip().lower() == "true":
+                try:
+                    first_card = one_rel[1].children[0].value
+                except Exception:
+                    first_card = '"0..*"'
+                try:
+                    second_card = one_rel[5].children[0].value
+                except Exception:
+                    second_card = '"0..*"'
+                second_rel = one_rel[-2].children[0].value
+            else:
+                first_card = second_card = '"0..*"'
+                second_rel = None
+                seen_body = False
+                for ch in one_rel:
+                    if not isinstance(ch, _LarkTree):
+                        continue
+                    kind = _node_data(ch)
+                    if kind == "arrow_body":
+                        seen_body = True
+                    elif kind == "cardinality":
+                        if seen_body:
+                            second_card = ch.children[0].value
+                        else:
+                            first_card = ch.children[0].value
+                    elif kind == "arrow_end_2":
+                        second_rel = ch.children[0].value
+                if second_rel is None:
+                    second_rel = one_rel[-2].children[0].value
             to_ret.append({first_rel: first_card, second_rel: second_card})
         elif to_get == "class":
             to_ret.append(f.children[0].children[0].value)
@@ -359,7 +416,7 @@ def get_inheritance_from_parsed(parsed_text):
 def parse_path(path_to_uml: str, parser: Lark, strip_cfg: dict | None = None):
     if not os.path.isfile(path_to_uml):
         raise FileNotFoundError(path_to_uml)
-    with open(path_to_uml) as f:
+    with open(path_to_uml, encoding="utf-8", errors="replace") as f:
         ref = f.read()
 
     # Resolve the effective strip rule for this specific file
@@ -536,42 +593,62 @@ def _parse_class_alias_pairs(res: str, predicted: list, correct: list) -> dict:
     corr_lookup = {c.lower(): c for c in correct}
     alias_map: dict = {}
     for line in res.splitlines():
+        line = line.replace("→", "->").replace("=>", "->")
         if "->" not in line:
             continue
         left, right = line.split("->", 1)
-        left = left.strip().strip("\"'-*• ")
-        right = right.strip().strip("\"'-*• ")
+        left = re.sub(r"^\s*\d+[.)]\s*", "", left)
+        left = left.strip().strip("\"'`-*• ")
+        right = right.strip().strip("\"'`-*•,;. ")
         corr_name = corr_lookup.get(left.lower())
         pred_name = pred_lookup.get(right.lower())
         if corr_name and pred_name:
             alias_map[pred_name] = corr_name
+    if os.environ.get("EVAL_FORCE_EXACT_CLASS_MATCH", "true").strip().lower() != "false":
+        already = set(alias_map.values())
+        missing = [(p, corr_lookup[p.lower()]) for p in predicted
+                   if p.lower() in corr_lookup and p not in alias_map
+                   and corr_lookup[p.lower()] not in already]
+        if missing:
+            print(f"[WARN] the judge left out {len(missing)} class(es) with identical names "
+                  f"(e.g. {missing[0][0]}): added automatically", file=sys.stderr)
+            for p, c in missing:
+                alias_map[p] = c
     return alias_map
 
 
 def _judge_chat_model():
-    """Chat model used for LLM-assisted class/attribute matching.
-
-    Defaults to the pipeline's original judge (gpt-4o-mini via OpenAI) so
-    existing behavior is unchanged. Set EVAL_JUDGE_PROVIDER/EVAL_JUDGE_MODEL
-    to score with a non-participant judge instead (e.g. for a judge-ablation
-    robustness check when one of the generation models under test is also
-    the default judge).
-    """
-    provider = os.environ.get("EVAL_JUDGE_PROVIDER", "openai")
+    """Chat model used as the judge for class/attribute matching."""
+    provider = os.environ.get("EVAL_JUDGE_PROVIDER", "openai").strip().lower()
+    temp_env = os.environ.get("EVAL_JUDGE_TEMPERATURE", "").strip()
     if provider == "deepseek":
         from langchain_deepseek import ChatDeepSeek
-        model = os.environ.get("EVAL_JUDGE_MODEL", "deepseek-chat")
-        return ChatDeepSeek(model=model, temperature=0, max_tokens=None, timeout=None, max_retries=2)
+        model = os.environ.get("EVAL_JUDGE_MODEL", "deepseek-flash")
+        return ChatDeepSeek(model=model, temperature=float(temp_env or 0), max_tokens=None,
+                            timeout=None, max_retries=2)
     if provider == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
-        model = os.environ.get("EVAL_JUDGE_MODEL", "gemini-2.5-flash")
-        return ChatGoogleGenerativeAI(model=model, temperature=0)
+        model = os.environ.get("EVAL_JUDGE_MODEL", "gemini-3.8-flash")
+        return ChatGoogleGenerativeAI(model=model, temperature=float(temp_env or 0))
     from langchain_openai import ChatOpenAI
-    model = os.environ.get("EVAL_JUDGE_MODEL", "gpt-4o-mini")
-    return ChatOpenAI(model=model, temperature=0)
+    kw = {"model": os.environ.get("EVAL_JUDGE_MODEL", "gpt-6-luna"), "max_retries": 2}
+    if temp_env.lower() != "omit":
+        kw["temperature"] = float(temp_env or 0)
+    effort = os.environ.get("EVAL_JUDGE_REASONING_EFFORT", "none").strip()
+    if effort:
+        kw["reasoning_effort"] = effort
+    return ChatOpenAI(**kw)
+
+
+def _read_spec(path_to_check: str) -> str:
+    """description.md of the case the result file belongs to."""
+    spec_path = os.path.join(os.path.dirname(path_to_check), "description.md")
+    with open(spec_path, encoding="utf-8") as f:
+        return f.read()
 
 
 def check_class_llm(predicted, correct, path_to_check):
+    """[ICSOC version] The judge returns Correct -> Predicted pairs, not a plain"""
     try:
         from langchain_core.prompts import PromptTemplate
         from langchain_core.output_parsers import StrOutputParser
@@ -617,8 +694,7 @@ The pairs are:
     try:
         model = _judge_chat_model()
         chain = prompt | model | StrOutputParser()
-        spec_path = "/".join(path_to_check.split("/")[:-1]) + "/description.md"
-        res = chain.invoke({"text": open(spec_path).read(), "predicted": predicted, "correct": correct})
+        res = chain.invoke({"text": _read_spec(path_to_check), "predicted": predicted, "correct": correct})
         alias_map = _parse_class_alias_pairs(res, predicted, correct)
         intr = set(alias_map.values())
         tp = min(len(intr), len(predicted))  # LLM can hallucinate extras; cap TP at |predicted|
@@ -628,7 +704,9 @@ The pairs are:
         return {"precision": round(precision, 2), "recall": round(recall, 2),
                 "f1": round(f1, 2), "len_": len(correct), "n_pred": len(predicted),
                 "alias_map": alias_map}
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] class judge failed on {path_to_check}: {type(e).__name__}: {e} -> naive matching",
+              file=sys.stderr)
         return check_class(predicted, correct)
 
 
@@ -690,7 +768,9 @@ def check_attributes_syn(predicted_attrs, correct_attrs, path_to_check=""):
         f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
         return {"precision": round(precision, 2), "recall": round(recall, 2),
                 "f1": round(f1, 2), "len_": len(correct_attrs)}
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] attribute matching (syn/LLM) failed on {path_to_check}: {type(e).__name__}: {e} -> naive matching",
+              file=sys.stderr)
         return check_attributes(predicted_attrs, correct_attrs)
 
 
@@ -703,8 +783,14 @@ def check_attributes_llm(predicted_attrs, correct_attrs, path_to_check=""):
     def fmt(attrs):
         return [f"{c}.{a}" for c, a in attrs]
 
-    spec_path = "/".join(path_to_check.split("/")[:-1]) + "/description.md"
-    spec_text = open(spec_path).read() if os.path.exists(spec_path) else ""
+    spec_path = os.path.join(os.path.dirname(path_to_check), "description.md")
+    if os.path.exists(spec_path):
+        with open(spec_path, encoding="utf-8") as f:
+            spec_text = f.read()
+    else:
+        print(f"[WARN] description.md not found for {path_to_check}: attribute judge runs without context",
+              file=sys.stderr)
+        spec_text = ""
 
     prompt = (
         'You will compare two lists of UML class attributes. Each attribute is formatted as "ClassName.attributeName:Type".\n'
@@ -722,9 +808,10 @@ def check_attributes_llm(predicted_attrs, correct_attrs, path_to_check=""):
         "Intersection:"
     )
     try:
-        model = _judge_chat_model()
-        response = model.invoke(prompt)
+        response = _judge_chat_model().invoke(prompt)
         res = response.content or ""
+        if isinstance(res, list):
+            res = "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in res)
         intr = {
             x.strip()
             for x in res.replace("[", "").replace("]", "").replace('"', "").replace("'", "").split(",")
@@ -736,7 +823,9 @@ def check_attributes_llm(predicted_attrs, correct_attrs, path_to_check=""):
         f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
         return {"precision": round(precision, 2), "recall": round(recall, 2),
                 "f1": round(f1, 2), "len_": len(correct_attrs), "intr": sorted(intr)}
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] attribute judge failed on {path_to_check}: {type(e).__name__}: {e} -> naive matching",
+              file=sys.stderr)
         return check_attributes(predicted_attrs, correct_attrs)
 
 
@@ -784,7 +873,8 @@ def evaluate(path_uml: str, path_to_check: str, parser: Lark, strip_cfg: dict | 
     # Candidate: apply stripping to remove prompt scaffolding if enabled
     class_check, rel_check, attrs_check, inh_check = parse_path(path_to_check, parser, strip_cfg=strip_cfg)
     res_cl = check_class_llm(class_check, class_uml, path_to_check=path_to_check)
-    rel_check = _alias_relation_endpoints(rel_check, res_cl.get("alias_map", {}))
+    if os.environ.get("EVAL_ALIAS_RELATIONS", "true").strip().lower() != "false":
+        rel_check = _alias_relation_endpoints(rel_check, res_cl.get("alias_map", {}))
     res_re = check_relations(rel_check, rel_uml, path_to_check=path_to_check)
     res_at_naive = check_attributes(attrs_check, attrs_uml)
     res_at_syn = check_attributes_syn(attrs_check, attrs_uml)
@@ -926,10 +1016,14 @@ def process_folders(
     stall_timeout_s: float = 300,
     poll_interval_s: float = 1.0,
     prefixes: dict | None = None,
+    include_regex: str | None = None,
+    skip_cases_by_prefix: dict | None = None,
 ):
     # Suffix appended to stripped copies (e.g. "_stripped") – must be excluded
     # from evaluation because they are intermediate artefacts, not model outputs.
     stripped_suffix = (strip_cfg or {}).get("stripped_suffix", "_stripped")
+    include_re = re.compile(include_regex) if include_regex else None
+    skip_cases_by_prefix = skip_cases_by_prefix or {}
 
     tasks = []
     for sub_folder in os.listdir(root_folder):
@@ -954,6 +1048,15 @@ def process_folders(
                     base_model = model_name[len(pfx) + 1:]
                     break
             if model_name in ignore_list or base_model in ignore_list:
+                continue
+            if include_re and not include_re.search(filename):
+                continue
+            skip_case = False
+            for pfx, cases in skip_cases_by_prefix.items():
+                if model_name.startswith(f"{pfx}-") and sub_folder in (cases or []):
+                    skip_case = True
+                    break
+            if skip_case:
                 continue
             tasks.append((sub_folder, sub_folder_path, filename))
 
@@ -2309,6 +2412,8 @@ def main():
             stall_timeout_s=cfg.get("stall_timeout", 300),
             poll_interval_s=cfg.get("poll_interval", 1.0),
             prefixes=cfg.get("prefixes", {}),
+            include_regex=cfg.get("include_regex"),
+            skip_cases_by_prefix=cfg.get("skip_cases_by_prefix"),
         )
         print("Crash percentages:", crash_pct)
         print("Exception summary:", exc_summary)

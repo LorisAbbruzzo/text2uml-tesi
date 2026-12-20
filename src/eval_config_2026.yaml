@@ -1,0 +1,56 @@
+dataset_path: "../dataset"
+grammar_path: "../grammar.ebnf"
+output_csv: "evaluation_results_2026.csv"
+graph_dir: "../graph_2026"
+
+run_evaluation: true
+run_plots: false
+show_plots: false
+dpi: 300
+langsmith_tracing: false
+
+max_workers: 6
+stall_timeout: 300
+poll_interval: 1.0
+
+strip_prompt:
+  enabled: true
+  keep_after_last_match: true
+  model_patterns:
+    "Mistral.*7B|mistral.*7b":
+      pattern: "\\[/INST\\]\\n?"
+    "Qwen":
+      pattern: "<\\|im_start\\|>assistant\\n?"
+    "gemma":
+      pattern: "<start_of_turn>model\\n?"
+    "Llama|llama":
+      pattern: "<\\|start_header_id\\|>assistant<\\|end_header_id\\|>\\n?"
+  save_stripped: true
+  stripped_suffix: "_stripped"
+
+ignore_list:
+  - deepseek-reasoner
+
+include_regex: "^result_(few_)?(gemma4_|qwen3\\.5_|phi4_|Qwen_Qwen3\\.5-4B\\.txt|microsoft_phi-4\\.txt|google_gemma-3-4b-it\\.txt|gpt-4o-mini\\.txt)"
+
+skip_cases_by_prefix:
+  one: [AlphaInsurance]
+  few: [AlphaInsurance, GasStation_KUL]
+
+prefixes:
+  one:  "one-shot"
+  few:  "two-shots"
+  cot:  "CoT"
+  cot2: "CoT-multi"
+
+selected_models:
+  - claude-sonnet-5-5
+  - gemma4-e4b
+
+subfolder_model: "claude-sonnet-5-5"
+subfolder_technique: "two-shots"
+
+best_overall_model: ""
+best_overall_tech: ""
+
+open_source_models: []

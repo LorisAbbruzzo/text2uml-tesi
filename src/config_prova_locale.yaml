@@ -1,0 +1,26 @@
+dataset_path: "../dataset"
+timeout: 600
+
+techniques:
+  zero_shot:
+    enabled: true
+  one_shot:
+    enabled: false
+  few_shot:
+    enabled: false
+    skip_folders: [AlphaInsurance, GasStation_KUL]
+  cot:
+    enabled: false
+  cot_domain:
+    enabled: false
+
+providers:
+  ollama:
+    enabled: true
+    temperature: 0
+    seed: 42
+    num_ctx: 16384
+    num_predict: 4096
+    reasoning: false
+    models:
+      - gemma4:12b

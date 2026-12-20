@@ -1,0 +1,72 @@
+dataset_path: "../dataset"
+
+timeout: 600
+
+techniques:
+  zero_shot:
+    enabled: true
+  one_shot:
+    enabled: false
+    skip_folders:
+      - AlphaInsurance
+  few_shot:
+    enabled: true
+    skip_folders:
+      - AlphaInsurance
+      - GasStation_KUL
+  cot:
+    enabled: false
+  cot_domain:
+    enabled: false
+
+providers:
+
+  openai:
+    enabled: false
+    reasoning_effort: low
+    models:
+      - gpt-6.1-terra
+
+  anthropic:
+    enabled: false
+    models:
+      - claude-sonnet-5-5
+      - claude-haiku-5-5
+
+  gemini:
+    enabled: false
+    models:
+      - gemini-3.8-flash
+
+  deepseek:
+    enabled: false
+    models:
+      - deepseek-flash
+
+  mistral:
+    enabled: false
+    models: []
+
+  ollama:
+    enabled: true
+    temperature: 0
+    seed: 42
+    num_ctx: 16384
+    num_predict: 4096
+    reasoning: false
+    models:
+      - gemma4:e4b
+      - qwen3.5:4b
+      - phi4:14b
+      - qwen3.5:9b
+      - gemma4:12b
+
+  huggingface:
+    enabled: false
+    models: []
+  huggingface_local:
+    enabled: false
+    models: []
+  mlx:
+    enabled: false
+    models: []

@@ -8,6 +8,7 @@ Usage:
 """
 
 import argparse
+import contextlib
 import gc
 import logging
 import os
@@ -1014,7 +1015,7 @@ def _make_llm(provider: str, model: str, pcfg: dict):
     if provider == "openai":
         from langchain_openai import ChatOpenAI
         kwargs = {"model": model}
-        if pcfg.get("reasoning_effort") and model.startswith("o"):
+        if pcfg.get("reasoning_effort") and model.startswith(("o", "gpt-5", "gpt-6")):
             kwargs["reasoning_effort"] = pcfg["reasoning_effort"]
         return ChatOpenAI(**kwargs)
 
@@ -1028,7 +1029,11 @@ def _make_llm(provider: str, model: str, pcfg: dict):
 
     if provider == "ollama":
         from langchain_ollama import ChatOllama
-        return ChatOllama(model=model, temperature=pcfg.get("temperature", 0), timeout=pcfg.get("timeout", 3))
+        kwargs = {"model": model, "temperature": pcfg.get("temperature", 0)}
+        for k in ("num_ctx", "num_predict", "reasoning", "seed", "timeout"):
+            if pcfg.get(k) is not None:
+                kwargs[k] = pcfg[k]
+        return ChatOllama(**kwargs)
 
     if provider == "huggingface":
         endpoint_url = pcfg.get("endpoints", {}).get(model)
@@ -1222,7 +1227,12 @@ def _run_chain(chain, text: str, timeout: int, callback: "_UsageCallback") -> st
         return chain.invoke({"text": text}, config={"callbacks": [callback]})
     try:
         return _invoke()
-    except (KeyboardInterrupt, Exception):
+    except KeyboardInterrupt:
+        log.warning("    [ERROR] no answer within %ss (timeout or Ctrl+C) -> empty output", timeout)
+        return ""
+    except Exception as exc:
+        log.warning("    [ERROR] model call failed -> empty output: %s: %s",
+                    type(exc).__name__, str(exc)[:500])
         return ""
 
 
@@ -1244,6 +1254,7 @@ def process_dataset(
     force: bool = False,
     skip_blank: bool = False,
     skip_folders: set[str] | None = None,
+    only_folders: set[str] | None = None,
 ) -> tuple[float, int, int]:
     """Run chain on every subfolder's description.md, write result_{prefix}{model}.txt.
 
@@ -1255,6 +1266,11 @@ def process_dataset(
     """
     safe_model = _safe_model_name(model)
     subfolders = sorted(p for p in root.iterdir() if p.is_dir())
+    if only_folders:
+        missing = only_folders - {p.name for p in subfolders}
+        if missing:
+            log.warning("Cases not found in the dataset (check the name): %s", ", ".join(sorted(missing)))
+        subfolders = [p for p in subfolders if p.name in only_folders]
     total_input = total_output = 0
     t0 = time.time()
     for subfolder in tqdm(subfolders, desc=f"{result_prefix}{safe_model}", leave=False):
@@ -1289,7 +1305,8 @@ def process_dataset(
                     log.info("    existing output is empty, rerunning: %s", out_file.relative_to(root))
         text = desc.read_text(encoding="utf-8")
         cb = _UsageCallback()
-        with tracing_v2_enabled():
+        _tracing = os.environ.get("LANGCHAIN_TRACING_V2", "").lower() == "true"
+        with (tracing_v2_enabled() if _tracing else contextlib.nullcontext()):
             result = _run_chain(chain, text, timeout, cb)
         if prov == "huggingface_local":
             result = _parse_hf_local_output(result)
@@ -1315,6 +1332,8 @@ def main():
     parser.add_argument("--log-file", default=None, help="Path to file where logs are written")
     parser.add_argument("--force", action="store_true", help="Recompute and overwrite existing result files")
     parser.add_argument("--skip-blank", action="store_true", help="Skip existing zero-byte result files instead of retrying them")
+    parser.add_argument("--cases", nargs="+", default=None,
+                        help="Process only these cases (dataset folder names), e.g. --cases GasStation_TUW BankAccount")
     args = parser.parse_args()
 
     script_dir = Path(__file__).parent
@@ -1389,6 +1408,7 @@ def main():
                 dataset_root, chain, prefix, model, timeout, prov,
                 force=args.force, skip_blank=args.skip_blank,
                 skip_folders=tcfg_skip or None,
+                only_folders=set(args.cases) if args.cases else None,
             )
             cost = _cost_for(model, in_tok, out_tok)
             log.info(
