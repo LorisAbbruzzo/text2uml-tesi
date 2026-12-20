@@ -1,0 +1,43 @@
+@startuml
+
+class BusCompany {
+    String Name
+}
+class Trajectory {
+    String ID
+    String Status
+}
+class Line {
+    String LineNumber
+}
+class Bus {
+    String LineNumber
+}
+class MENSO {
+    String Category
+}
+class Customer {
+    String HomeAddress
+    String OfficeAddress
+    String WorkingHours
+}
+class Trip {
+    Date Time
+    Date Date
+}
+class Invoice {
+    Double TotalAmount
+    Double Discount
+}
+
+BusCompany "1" -- "0..*" Trajectory
+BusCompany "1" -- "0..*" Line
+Trajectory "1" -- "0..*" Bus
+Line "1" -- "0..*" Bus
+MENSO "1" -- "0..*" Line
+Customer "1" -- "0..*" MENSO
+Customer "1" -- "0..*" Trip
+Trip "1" -- "0..*" Invoice
+Line "1" -- "0..*" Trajectory
+
+@enduml

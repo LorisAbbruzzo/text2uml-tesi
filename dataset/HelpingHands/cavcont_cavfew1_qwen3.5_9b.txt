@@ -1,0 +1,6 @@
+RELATIONS
+Resident 1 -- 0..* PickupRoute
+PickupVehicle 1 -- 0..* PickupRoute
+VolunteerDriver 0..* -- 0..* PickupRoute
+SecondHandArticle 1 -- 0..* DeliveryOrder
+END

@@ -1,0 +1,9 @@
+ResearchGroup: Name String, Department String
+Department: Name String
+Researcher: Name String, ResearchGroupID String
+Project: Title String
+WorkPackage: ID String, ProjectID String, LeaderResearcherID String
+ResearchGroup 1..* -- 0..* Department
+Researcher 1..1 -- 1..* ResearchGroup
+Project 1..1 -- 1..* WorkPackage
+WorkPackage 1..1 -- 1..* Researcher

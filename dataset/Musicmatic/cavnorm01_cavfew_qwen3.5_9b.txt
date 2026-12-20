@@ -1,0 +1,7 @@
+Song: Title String, Year Int, Length Double, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID Int, Name String, Address String, VATNumber String
+Single: Type String
+Hit: Type String
+Album: TrackNumber Int
+Purchase

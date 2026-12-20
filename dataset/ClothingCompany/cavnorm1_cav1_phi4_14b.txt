@@ -1,0 +1,14 @@
+Customer: Name String, Address String, TelephoneNumber String, EmailAddress String, Countries List<String>
+Product: Name String, Description String, NetPrice Decimal, Manufacturer String, Country String
+Order: OrderID String, Quantity Integer, OrderDate Date, DesiredDeliveryDate Date
+Country: Name String, VATRate Decimal, Currency String, ConversionRateToEuro Decimal
+Representative: FirstName String, LastName String, SocialSecurityNumber String, TelephoneNumber String, EmailAddress String
+CountryProduct
+Customer 1..* -- 0..* Order
+Product 1..1 -- 1..1 Country
+Order 1..1 -- 1..1 Product
+Country 1..1 -- 1..* Representative
+Country 1..1 -- 1..* CountryProduct
+Representative 1..1 -- 1..* Order
+CountryProduct 1..1 -- 1..1 Product
+CountryProduct 1..1 -- 1..1 Country

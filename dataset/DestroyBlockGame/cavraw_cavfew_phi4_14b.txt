@@ -1,0 +1,29 @@
+```plaintext
+User: Username String, Password String
+Player: Lives Int
+Admin: 
+Game: Name String
+HallOfFame: 
+Block: Color String, Points Int
+Level: Number Int, StartingArrangement GridPosition, Random Boolean
+GridPosition: Row Int, Column Int
+Ball: Speed Double, Direction String
+Paddle: Length Double
+PlayArea: 
+Score: TotalPoints Int
+
+User 1 -- 1..1 Player
+User 1 -- 0..1 Admin
+Admin 1 -- 1..1 Game
+Game 1 -- 1..1 HallOfFame
+Game 1 -- 0..* Level
+Level 1 -- 0..* Block
+Player 1 -- 0..1 PlayArea
+PlayArea 1 -- 0..1 Ball
+PlayArea 1 -- 0..1 Paddle
+Player 1 -- 0..* Score
+Block 1 -- 0..1 Score
+Level 1..1 -- 1..1 Game
+```
+
+This notation captures the classes, attributes, and relationships described in the specification text for the DestroyBlock application. It includes the necessary multiplicity for each relationship and reflects the hierarchical and associative relationships between the entities.

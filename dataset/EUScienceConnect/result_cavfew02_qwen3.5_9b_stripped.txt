@@ -1,0 +1,31 @@
+@startuml
+
+class Person {
+  PersonID : String
+  PhoneNumber : String
+  Keywords : String
+  InstitutionCode : String
+}
+class Institution {
+  InstitutionCode : String
+}
+class ScientificArticle {
+  DOI : String
+  Title : String
+}
+class PeerReviewedPaper {
+  CitationCount : Int
+  Reviewer : Person
+}
+class TechnicalReport
+class Journal {
+  Name : String
+  ImpactFactor : Double
+}
+class Publisher {
+  Name : String
+}
+class Subscription
+
+
+@enduml

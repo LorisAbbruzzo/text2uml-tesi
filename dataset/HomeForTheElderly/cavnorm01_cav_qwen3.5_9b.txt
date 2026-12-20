@@ -1,0 +1,19 @@
+Home: Name String, RegistrationDate Date
+Department: Name String
+Room: RoomNumber String, Capacity Integer
+Bed: BedID String, Category String
+Category: Price Float
+Inhabitant: Name String, AssessmentDate Date, WaitingListPosition Integer
+Stay: Type String, IntakeDate Date, Status String
+Invoice: InvoiceID String, Amount Float, PaymentStatus String
+Payment: PaymentID String, Amount Float
+CreditNote: CreditNoteID String, Amount Float
+
+Home 1..1 -- * Department
+Department 1..1 -- * Room
+Room 1..1 -- * Bed
+Bed 1..1 -- * Category
+Inhabitant 0..* -- 0..* Stay
+Stay 0..* -- 0..* Invoice
+Invoice 0..* -- 0..* Payment
+Invoice 0..* -- 0..* CreditNote

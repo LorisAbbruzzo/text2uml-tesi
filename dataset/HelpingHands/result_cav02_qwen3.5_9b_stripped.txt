@@ -1,0 +1,51 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  ItemDescription : String
+}
+class Vehicle {
+  ID : String
+  StorageCapacity : Integer
+  Dimensions : String
+  WeightLimit : Integer
+}
+class Driver {
+  Name : String
+  AvailableDays : List<String>
+}
+class Route {
+  Day : Date
+  VehicleID : String
+  ScheduleStartTime : Time
+  ScheduleEndTime : Time
+}
+class Article {
+  RFIDTag : String
+  Category : String
+  Description : String
+  Weight : Integer
+  Dimensions : String
+}
+class Client {
+  Name : String
+  Address : String
+  NeededCategories : List<String>
+}
+class Delivery {
+  ArticleID : String
+  ClientID : String
+  DeliveryTime : Time
+}
+
+Resident "1..*" -- "0..*" Route
+Vehicle "1..1" -- "1..*" Route
+Driver "1..1" -- "1..*" Vehicle
+Route "1..1" -- "0..*" Article
+Article "1..1" -- "0..*" Client
+Client "1..*" -- "0..*" Delivery
+
+@enduml

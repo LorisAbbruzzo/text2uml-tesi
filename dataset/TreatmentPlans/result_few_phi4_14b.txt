@@ -1,0 +1,73 @@
+```plantuml
+@startuml
+
+class Hospital {
+    String Name
+}
+
+class Examination {
+    String Type
+}
+
+class TreatmentPlan {
+    String ProblemType
+}
+
+class Doctor {
+    String Name
+}
+
+class Patient {
+    String Name
+}
+
+class Diagnosis {
+    String ProblemType
+}
+
+class ActualTreatment {
+    String Description
+}
+
+class Permission {
+    String ExaminationType
+}
+
+Hospital "1" -- "0..*" Examination
+Hospital "1" -- "0..*" Permission
+Hospital "1" -- "0..*" Doctor
+Doctor "1" -- "0..*" Diagnosis
+Doctor "1" -- "0..*" ActualTreatment
+Diagnosis "1" -- "1" TreatmentPlan
+TreatmentPlan "1" -- "0..*" Examination
+ActualTreatment "1" -- "0..*" Examination
+Patient "1" -- "0..*" Diagnosis
+Patient "1" -- "0..*" ActualTreatment
+
+@enduml
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **Hospital**: Contains the name of the hospital.
+   - **Examination**: Represents different types of examinations.
+   - **TreatmentPlan**: Defines treatment plans for specific problem types.
+   - **Doctor**: Represents doctors affiliated with hospitals.
+   - **Patient**: Represents patients receiving treatment.
+   - **Diagnosis**: Represents the diagnosis made by a doctor.
+   - **ActualTreatment**: Represents the actual treatment given to a patient.
+   - **Permission**: Represents permissions for conducting specific types of examinations.
+
+2. **Relationships:**
+   - A hospital can have multiple examinations and permissions.
+   - A hospital can have multiple doctors.
+   - A doctor can make multiple diagnoses and actual treatments.
+   - A diagnosis is linked to one treatment plan.
+   - A treatment plan can include multiple examinations.
+   - An actual treatment can include multiple examinations.
+   - A patient can have multiple diagnoses and actual treatments.
+
+3. **Cardinality:**
+   - Default cardinality is used where specific cardinality is not mentioned, i.e., "0..*".
+   - Specific cardinalities are assigned based on logical relationships (e.g., a diagnosis is linked to one treatment plan).

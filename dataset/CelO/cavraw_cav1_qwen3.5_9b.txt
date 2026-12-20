@@ -1,0 +1,19 @@
+CLASSES
+Event: Name String, StartDateTime DateTime, EndDateTime DateTime, Location Location, Occasion String
+Location: Name String, Address String
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String
+Task: Description String, IsApplicable Boolean, AssignedTo Attendee
+EventChecklist: Task List<Task>
+InvitationStatus: Confirmed Boolean, MaybeAttending Boolean, NotAttending Boolean
+enum EventKind: BirthdayParty, GraduationParty, Wedding
+
+RELATIONS
+Organizer 1..* -- 0..* Event
+Attendee 1..* -- 0..* Event
+Event 1..1 -- 1..* Location
+Event 1..1 -- 1..* Task
+Task 1..1 -- 0..1 Attendee
+EventChecklist 1..1 -- 1..* Task
+InvitationStatus 1..1 -- 0..1 Attendee
+END

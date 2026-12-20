@@ -1,0 +1,46 @@
+@startuml
+
+class Game {
+  ID : String
+}
+class Player {
+  ID : String
+}
+class Card {
+  ID : String
+  Height : String
+}
+class Suit {
+  Name : String
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+  PointValue : Int
+  WinningPlayers : List<Player>
+}
+class SoloRound {
+  SoloType : String
+  SoloPlayer : Player
+}
+enum Suit {
+  Diamonds
+  Hearts
+  Spades
+  Clubs
+}
+enum SoloType {
+  Trump
+  Jack
+  Queen
+}
+
+SoloRound <|-- MandatorySoloRound
+Round <|-- JackRound
+SoloRound <|-- TrumpSolo
+SoloRound <|-- JackSolo
+SoloRound <|-- QueenSolo
+
+@enduml

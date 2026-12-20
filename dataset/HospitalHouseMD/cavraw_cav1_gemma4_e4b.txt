@@ -1,0 +1,21 @@
+CLASSES
+HospitalHouseMD
+Patient: name String
+Doctor: name String
+Illness: priorityScore PriorityScore
+Treatment: name String
+Diagnosis: name String
+Nurse
+enum PriorityScore: high, low
+RELATIONS
+HospitalHouseMD 1..* -- 0..* Patient
+Patient 1..* -- 1..* Doctor
+HospitalHouseMD 1..* -- 0..* Illness
+Illness 1..* -- 0..* Treatment
+Patient 1..* -- 0..* Treatment
+Doctor 1..* -- 0..* Diagnosis
+Diagnosis 1..* -- 0..* Treatment
+Treatment 1..* -- 1..* Treatment
+Doctor 1..* -- 0..* Treatment
+Nurse 1..* -- 0..* Treatment
+END

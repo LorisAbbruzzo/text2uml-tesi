@@ -1,0 +1,9 @@
+House: Address String, BuildingMaterial String, HasBasement Boolean, OwnGarden Boolean, NumberOfWindows Int
+SemiDetachedHouse ISA House
+Basement: Size String, Name String, HumidityLevel Double
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+ServiceCompany: Name String, Address String
+JobLog: Hours Int, Price Double

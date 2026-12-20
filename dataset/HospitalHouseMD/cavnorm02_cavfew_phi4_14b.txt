@@ -1,0 +1,48 @@
+To create a UML class diagram from the given specification text, we will follow the outlined steps:
+
+Extract Classes and Attributes:
+Patient: Name String
+Doctor: Name String
+Illness: Name String, PriorityScore String
+Treatment: Name String, Stage Int
+Diagnosis: Description String
+ConsentForm: Signed Boolean
+HeadDoctor: Name String
+
+Extract Relations and Inheritance:
+Patient 1 -- 0..* Doctor: A patient can be assigned to one or more doctors.
+Doctor 1 -- 0..* Diagnosis: A doctor can make multiple diagnoses.
+Diagnosis 1 -- 0..* Treatment: A diagnosis can have multiple treatments.
+Illness 1 -- 0..* Treatment: An illness can have multiple treatments.
+Treatment 1 -- 0..1 ConsentForm: A treatment can have an optional consent form.
+HeadDoctor ISA Doctor: The head doctor is a type of doctor.
+Doctor 1 -- 0..1 HeadDoctor: A diagnosis needs approval from the head doctor.
+
+Assign Cardinality:
+Patient 1 -- 0..* Doctor: A patient can have multiple doctors.
+Doctor 1 -- 0..* Diagnosis: A doctor can make multiple diagnoses.
+Diagnosis 1 -- 0..* Treatment: A diagnosis can have multiple treatments.
+Illness 1 -- 0..* Treatment: An illness can have multiple treatments.
+Treatment 1 -- 0..1 ConsentForm: A treatment can have an optional consent form.
+HeadDoctor ISA Doctor: Inheritance relationship.
+Doctor 1 -- 0..1 HeadDoctor: Each diagnosis needs approval from one head doctor.
+
+Here is the notation:
+
+```
+Patient: Name String
+Doctor: Name String
+Illness: Name String, PriorityScore String
+Treatment: Name String, Stage Int
+Diagnosis: Description String
+ConsentForm: Signed Boolean
+HeadDoctor: Name String
+
+Patient 1 -- 0..* Doctor
+Doctor 1 -- 0..* Diagnosis
+Diagnosis 1 -- 0..* Treatment
+Illness 1 -- 0..* Treatment
+Treatment 1 -- 0..1 ConsentForm
+HeadDoctor ISA Doctor
+Doctor 1 -- 0..1 HeadDoctor
+```

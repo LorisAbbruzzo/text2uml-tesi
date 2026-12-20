@@ -1,0 +1,12 @@
+Hospital: Name String, Permission String
+Doctor: Name String
+Patient: Name String
+Examination: Type String
+TreatmentPlan: Problem String
+ActualTreatment: Notes String
+Hospital 1..* -- 0..* Examination
+Hospital 1..* -- 0..* TreatmentPlan
+Doctor 1..* -- 0..* ActualTreatment
+Patient 1 -- 0..* ActualTreatment
+TreatmentPlan 1 -- 0..* Examination
+ActualTreatment 1 -- 0..* Examination

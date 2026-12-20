@@ -1,0 +1,13 @@
+Bus: LineNumber String
+Trajectory: ApprovalStatus String, IsOperational Boolean, IsSuspended Boolean
+Line: Category String
+MENSO: ValidityPeriod Integer, PricePerTrip Float
+Customer: HomeAddress String, OfficeAddress String, WorkingHours String
+Invoice: Amount Float, Discount Float
+TicketMachine: Time Date, Date Date, Line String
+
+Bus 1..* -- 0..* Trajectory
+Trajectory 1..1 -- 0..* Line
+MENSO 1..1 -- 0..* TicketMachine
+Customer 1..1 -- 0..* MENSO
+Invoice 1..* -- 1..1 Customer

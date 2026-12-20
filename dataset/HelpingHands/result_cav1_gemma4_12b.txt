@@ -1,0 +1,59 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+}
+class Item {
+  Description : String
+  Weight : Double
+  Dimensions : String
+}
+class SecondHandArticle {
+  RFIDTag : String
+}
+class NonPerishableFood
+class PickupRequest {
+  RequestDate : Date
+  RequestTime : Time
+}
+class Vehicle {
+  LicensePlate : String
+  StorageCapacity : Double
+}
+class Route {
+  RouteDate : Date
+}
+class VolunteerDriver {
+  Name : String
+  AvailableDays : List<Date>
+}
+class DistributionCenter
+class Employee {
+  Name : String
+}
+class Category {
+  CategoryName : String
+}
+class Client {
+  Name : String
+  HomeAddress : String
+}
+
+Resident "1..1" -- "0..*" PickupRequest
+PickupRequest "1..1" -- "1..*" Item
+Item "1..*" -- "1..1" SecondHandArticle
+Item "1..*" -- "1..1" NonPerishableFood
+Vehicle "1..1" -- "0..*" Route
+VolunteerDriver "1..1" -- "0..*" Route
+Route "1..1" -- "0..*" PickupRequest
+SecondHandArticle "0..*" -- "1..1" DistributionCenter
+DistributionCenter "1..1" -- "0..*" Employee
+SecondHandArticle "0..*" -- "1..1" Category
+Client "0..*" -- "0..*" Category
+Employee "1..1" -- "0..*" Client
+SecondHandArticle "0..*" -- "0..*" Client
+
+@enduml

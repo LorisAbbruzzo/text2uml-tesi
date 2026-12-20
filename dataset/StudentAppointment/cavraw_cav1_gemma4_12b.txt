@@ -1,0 +1,12 @@
+CLASSES
+Student: StudentID String, Name String
+Course: CourseID String, Title String
+TeachingAssistant: TAID String, Name String
+Appointment: AppointmentID String, DateTime Date
+RELATIONS
+Student 1..* -- 1..* Course
+TeachingAssistant 1..* -- 1..* Course
+Student 1..1 -- 0..* Appointment
+TeachingAssistant 1..1 -- 0..* Appointment
+Course 1..1 -- 0..* Appointment
+END

@@ -1,0 +1,18 @@
+H2SStore: Name String, City String, DistributionCenter Location Address
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, PickupDescription String
+PickupRoute: DayOfWeek Enum, StartTime Time, EndTime Time, Vehicle Ref
+Vehicle: Capacity Int, StorageSpace Int, Dimensions String, WeightLimit Double
+VolunteerDriver: Name String, AvailableDays Set
+H2SEmployee: Name String
+Article: Title String, Description String, Category Enum, RFIDTag Boolean
+Category: Name String
+FoodBank: Location Address
+
+Resident 1..* -- PickupRoute
+PickupRoute 1..1 -- Vehicle
+Vehicle 1..* -- VolunteerDriver
+VolunteerDriver 1..* -- PickupRoute
+H2SStore 1..* -- DistributionCenter
+DistributionCenter 1..* -- Article
+Article 1..* -- Category
+H2SEmployee 1..* -- Article

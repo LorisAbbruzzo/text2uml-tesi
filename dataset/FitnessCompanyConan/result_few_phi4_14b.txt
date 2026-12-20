@@ -1,0 +1,57 @@
+```plantuml
+@startuml
+
+class Person {
+    String FirstName
+    String LastName
+    Date BirthDate
+}
+
+class Trainer extends Person {
+    String Diploma
+}
+
+class Member extends Person {}
+
+class Center {
+    String Name
+    String Address
+}
+
+class Room {
+    Int Number
+    Int MaxCapacity
+}
+
+class Session {
+    Date Date
+    Time StartTime
+}
+
+class GroupSession extends Session {
+    String Type
+}
+
+class IndividualSession extends Session {}
+
+class Participant {
+    Person Person
+    Session Session
+}
+
+class TrainerSupervision {
+    Trainer Trainer
+    GroupSession Session
+}
+
+Center "1" -- "0..*" Room
+Room "1" -- "0..*" Session
+Session "1" -- "0..*" Participant
+GroupSession "1" -- "0..*" TrainerSupervision
+Person "0..*" -- "0..*" Participant
+Trainer "0..*" -- "0..*" TrainerSupervision
+
+@enduml
+```
+
+This UML diagram represents the structure of the fitness company "Conan" as described in the specification text. It includes classes for `Person`, `Trainer`, `Member`, `Center`, `Room`, `Session`, `GroupSession`, `IndividualSession`, `Participant`, and `TrainerSupervision`. The relationships and cardinalities are defined according to the requirements.

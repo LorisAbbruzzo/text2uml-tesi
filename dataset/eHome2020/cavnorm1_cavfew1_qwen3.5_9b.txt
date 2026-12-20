@@ -1,0 +1,17 @@
+SensorController: Name String
+Apartment: Address String
+Inhabitant: Username String, Password String, EmailAddress String
+Room: Description String
+TemperatureSensor: MinValue Double, MaxValue Double
+PowerSensor: CounterReading Double
+MeasurementValue: Timestamp Date, Value Double
+Vendor: VendorId String
+Apartment 1 -- 0..* Room
+Apartment 1 -- 0..* Inhabitant
+Inhabitant 1 -- 0..* MeasurementValue
+Room 1 -- 0..* TemperatureSensor
+Room 1 -- 0..* PowerSensor
+TemperatureSensor 1 -- 0..* MeasurementValue
+PowerSensor 1 -- 0..* MeasurementValue
+Vendor 1 -- 0..* TemperatureSensor
+Vendor 1 -- 0..* PowerSensor

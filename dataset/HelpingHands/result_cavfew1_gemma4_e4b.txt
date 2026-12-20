@@ -1,0 +1,30 @@
+@startuml
+
+class City
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+}
+class PickupService
+class Vehicle
+class VolunteerDriver
+class DistributionCenter
+class Employee
+class Article
+class Category
+class Delivery
+
+City "1" -- "0..*" DistributionCenter
+Resident "1" -- "0..*" PickupService
+PickupService "1" -- "1..*" Article
+Vehicle "1" -- "0..*" PickupService
+VolunteerDriver "1" -- "0..*" PickupService
+DistributionCenter "1" -- "0..*" Employee
+Employee "1" -- "0..*" Article
+Article "1" -- "1..*" Category
+Resident "1" -- "0..*" Delivery
+Employee "1" -- "0..*" Delivery
+
+@enduml

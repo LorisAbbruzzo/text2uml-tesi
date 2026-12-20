@@ -1,0 +1,12 @@
+SensorController: Name String, VendorId String, Description String, Unit String, MinValue Float, MaxValue Float, CounterReading Float, Room String
+Room: Description String
+Apartment: Address String, EmailAddress String
+Inhabitant: Username String, Password String, IsAdministrator Boolean
+SensorValue: Timestamp Date, Value Float
+E-Monitor: Name String
+
+SensorController 1 -- 0..* Sensor
+SensorController 1 -- 0..* Room
+Room 1 -- 0..* Apartment
+Apartment 1 -- 0..* Inhabitant
+Sensor 1 -- 0..* SensorValue

@@ -1,0 +1,26 @@
+User: Username String, Password String
+Player: Username String, Password String
+Admin: Username String, Password String
+Game: Name String, MinSpeed Double, SpeedIncreaseFactor Double, MaxLength Double, MinLength Double, BlocksPerLevel Int
+Block: Color String, Points Int
+Level: Number Int, IsRandom Boolean, StartingArrangement String
+GridCell: Position String
+HallOfFame: Score Int
+Ball: Speed Double, Direction String
+Paddle: Length Double
+GameSession: Status String, CurrentLevel Int, CurrentScore Int
+
+Player ISA User
+Admin ISA User
+
+Game 1 -- 0..* Block
+Game 1 -- 0..* Level
+Level 1 -- 0..* GridCell
+GridCell 1 -- 1 Block
+Game 1 -- 1 HallOfFame
+Game 1 -- 0..* GameSession
+GameSession 1 -- 0..* Player
+GameSession 1 -- 1 Ball
+GameSession 1 -- 1 Paddle
+Admin 1 -- 0..* Game
+Player 0..* -- 0..* GameSession

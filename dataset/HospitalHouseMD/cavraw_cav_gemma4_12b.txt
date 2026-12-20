@@ -1,0 +1,17 @@
+HospitalHouseMD
+Patient: Name String, ConsentForm Signed Boolean
+Doctor: Name String, ID String
+Treatment: TreatmentID String, Stage Integer
+Illness: Name String, PriorityScore Integer
+PriorityScore: ScoreValue Integer
+ConsentForm: FormID String
+
+HospitalHouseMD 1..1 -- 0..* Patient
+Patient 1..1 -- 1..* Doctor
+Doctor 1..1 -- 0..* Treatment
+Patient 1..1 -- 0..* Treatment
+Treatment 0..* -- 1..1 Illness
+Illness 1..1 -- 1..1 PriorityScore
+Treatment 0..* -- 1..1 ConsentForm
+
+enum PriorityScore: High, Low

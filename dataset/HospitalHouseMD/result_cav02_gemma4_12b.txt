@@ -1,0 +1,39 @@
+@startuml
+
+class HospitalHouseMD
+class Patient {
+  Name : String
+  ConsentFormSigned : Boolean
+}
+class Doctor {
+  Name : String
+  ID : String
+}
+class Treatment {
+  TreatmentID : String
+  Stage : Integer
+}
+class Illness {
+  Name : String
+  PriorityScore : Integer
+}
+class PriorityScore {
+  ScoreValue : Integer
+}
+class ConsentForm {
+  FormID : String
+}
+enum PriorityScore {
+  High
+  Low
+}
+
+HospitalHouseMD "1..1" -- "0..*" Patient
+Patient "1..1" -- "1..*" Doctor
+Doctor "1..1" -- "0..*" Treatment
+Patient "1..1" -- "0..*" Treatment
+Treatment "0..*" -- "1..1" Illness
+Illness "1..1" -- "1..1" PriorityScore
+Treatment "0..*" -- "1..1" ConsentForm
+
+@enduml

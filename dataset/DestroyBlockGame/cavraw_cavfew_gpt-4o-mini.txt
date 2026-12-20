@@ -1,0 +1,18 @@
+User: Username String, Password String, IsAdmin Boolean  
+Game: Name String  
+Block: Color String, Points Int  
+Level: Number Int, IsRandom Boolean  
+Paddle: Length Double  
+Ball: Speed Double, Direction String  
+HallOfFame: TotalScore Int  
+PlayedGame: Lives Int, Score Int  
+
+User 1..1 -- 0..* PlayedGame  
+Game 1..1 -- 0..* Level  
+Game 1..1 -- 1..* Block  
+Level 1..1 -- 0..* Block  
+PlayedGame 1..1 -- 1..1 Game  
+PlayedGame 1..1 -- 1..1 User  
+Game 1..1 -- 1..1 HallOfFame  
+PlayedGame 1..1 -- 0..1 Paddle  
+PlayedGame 1..1 -- 1..1 Ball  

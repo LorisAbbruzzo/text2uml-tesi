@@ -1,0 +1,20 @@
+CLASSES
+Song: Title String, Year Integer, Length Float, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID String, Name String, Address String
+RegularUser:
+BusinessUser: VATNumber String
+Single:
+Hit: TrackNumber Integer
+Album: Title String
+RELATIONS
+Song * -- 1..1 Artist
+Song * -- 0..* Single
+Song * -- 0..* Hit
+Hit * -- 0..* Album
+RegularUser ISA User
+BusinessUser ISA User
+RegularUser 1..1 -- * Single
+RegularUser 1..1 -- * Album
+BusinessUser 1..1 -- * Song
+END

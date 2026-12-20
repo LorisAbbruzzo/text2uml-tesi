@@ -1,0 +1,15 @@
+Customer: Address String, VATNumber String
+Product: Name String, CurrentStock Int
+Order: Status String, Paid Boolean, ShipmentStatus String
+OrderLine: Quantity Int
+Invoice: Amount Double, Paid Boolean
+Warehouse: Address String
+
+Customer 1 -- 0..* Order
+Order 1 -- 0..* OrderLine
+Order 1 -- 0..* Invoice
+Product 1 -- 0..* OrderLine
+Customer 1 -- 0..* Warehouse
+Order 1 -- 0..* Shipment
+Shipment: Status String, PackingDate Date, ShippingDate Date, ReceivedDate Date
+OrderLine 0..* -- 0..* Shipment

@@ -1,0 +1,50 @@
+@startuml
+
+class Hospital {
+    String Name
+    String Location
+    List<ExaminationType> AllowedExaminationTypes
+}
+
+class Doctor {
+    String Name
+    String Specialization
+    String AffiliatedHospital
+}
+
+class Patient {
+    String Name
+    String ID
+    String Problem
+}
+
+class ExaminationType {
+    String TypeName
+    String Description
+}
+
+class TreatmentPlan {
+    String Problem
+    List<ExaminationType> AdvisedExaminations
+}
+
+class ActualTreatment {
+    String PatientID
+    List<Examination> PerformedExaminations
+    List<String> MedicalActions
+}
+
+class Examination {
+    String ID
+    String Type
+    String Result
+}
+
+Hospital "1" *-- "0..*" Doctor : affiliated to
+Hospital "1" *-- "0..*" Patient : visits
+Doctor "1" -- "1" Patient : diagnoses
+TreatmentPlan "1" ..> "0..*" ActualTreatment : based on
+ExaminationType "1" -- "0..*" Examination : is of type
+ActualTreatment "1" *-- "0..*" Examination : includes
+
+@enduml

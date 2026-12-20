@@ -1,0 +1,12 @@
+Song: Title String, Year Int, Length Double, Genre String
+Artist: Name String, DateOfBirth Date, URL String
+User: ID Int, Name String, Address String
+Album: TrackNumber Int
+Invoice: TotalPrice Double
+Suggestion
+
+Song 1 -- 0..* Artist
+Artist 1 -- 0..* Song
+User 1 -- 0..* Album
+Album 1 -- 0..* Invoice
+User 1 -- 0..* Suggestion

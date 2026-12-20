@@ -1,0 +1,39 @@
+Person: Name String, Email String
+Student: StudentID String
+Tutor: BankAccount String, ExpertiseLevel String, HourlyPrice Decimal, WeeklyAvailability List<String>
+Subject: SubjectName String
+TutoringOffer: Subject Subject, ExpertiseLevel String, HourlyPrice Decimal
+TutoringRequest: TargetDateTime DateTime, TutoringLevel String, Status String
+TutoringSession: SessionDateTime DateTime, Status String, FinalPrice Decimal
+PaymentMethod: MethodType String
+Award: AwardName String
+
+Student ISA Person
+Tutor ISA Person
+Tutor 1..1 -- 0..* TutoringOffer
+TutoringOffer 1..* -- 1..1 Subject
+Student 1..1 -- 0..* TutoringRequest
+Tutor 1..1 -- 0..* TutoringRequest
+TutoringRequest 1..1 -- 0..* TutoringSession
+TutoringSession 1..1 -- 1..1 PaymentMethod
+Tutor 1..1 -- 0..* Award
+Subject 1..1 -- 0..* Award
+Person: Name String, Email String
+Student: StudentID String
+Tutor: BankAccount String, ExpertiseLevel String, HourlyPrice Decimal, WeeklyAvailability List<String>
+Subject: SubjectName String
+TutoringOffer: Subject Subject, ExpertiseLevel String, HourlyPrice Decimal
+TutoringRequest: TargetDateTime DateTime, TutoringLevel String, Status String
+TutoringSession: SessionDateTime DateTime, Status String, FinalPrice Decimal
+PaymentMethod: MethodType String
+Award: AwardName String
+Student ISA Person
+Tutor ISA Person
+Tutor 1..1 -- 0..* TutoringOffer
+TutoringOffer 1..* -- 1..1 Subject
+Student 1..1 -- 0..* TutoringRequest
+Tutor 1..1 -- 0..* TutoringRequest
+TutoringRequest 1..1 -- 0..* TutoringSession
+TutoringSession 1..1 -- 1..1 PaymentMethod
+Tutor 1..1 -- 0..* Award
+Subject 1..1 -- 0..* Award

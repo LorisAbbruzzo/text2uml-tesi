@@ -1,0 +1,23 @@
+CLASSES
+School: Name String
+Person: FirstName String, LastName String
+Teacher: Email String
+Student: ClassGroupId Int
+ClassGroup: Name String
+Room: Name String
+Classroom: Capacity Int
+Gym: Size Double
+RELATIONS
+Teacher 0..* -- 0..3 School
+Teacher 1 -- 1 School
+Student 0..* -- 1 School
+Student 0..* -- 1 ClassGroup
+ClassGroup 1 -- 1 Classroom
+Classroom 1 -- 1 ClassGroup
+Room 1 -- 0..* Classroom
+Room 1 -- 0..* Gym
+Teacher ISA Person
+Student ISA Person
+Classroom ISA Room
+Gym ISA Room
+END

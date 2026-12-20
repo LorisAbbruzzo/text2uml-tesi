@@ -1,0 +1,18 @@
+CLASSES
+User: Name String, Birthday Date, Address String
+BusinessOwner: LinkedIn String
+PizzaRestaurant: ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: Name String, CrustStructure String, Price Float
+Order: ID String, OrderDateTime DateTime, LatestDeliveryTime DateTime, NumberOfPeople Int
+EntertainmentOrder: EntertainmentType String, Duration Int
+Entertainer: StageName String, Bio String, PricePer30Minutes Float
+RELATIONS
+User 1..1 -- 0..* BusinessOwner
+BusinessOwner 1..* -- 0..* PizzaRestaurant
+PizzaRestaurant 1..* -- 0..* Pizza
+User 1..1 -- 0..* Order
+Order 1..* -- 0..* Pizza
+Order 1..1 -- 0..1 EntertainmentOrder
+EntertainmentOrder 1..1 -- 1..1 Entertainer
+Entertainer 1..* -- 0..* PizzaRestaurant
+END

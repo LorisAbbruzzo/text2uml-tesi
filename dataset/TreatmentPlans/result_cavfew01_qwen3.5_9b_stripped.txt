@@ -1,0 +1,34 @@
+@startuml
+
+class Hospital {
+  Name : String
+  HasPermissionForExamination : Boolean
+}
+class Doctor {
+  Name : String
+  AffiliatedHospital : Hospital
+}
+class Patient {
+  Name : String
+  Problem : String
+}
+class TreatmentPlan {
+  Problem : String
+  AdvisedExaminations : List<ExaminationType>
+}
+class Treatment {
+  Patient : Patient
+  Doctor : Doctor
+  ActualExaminations : List<Examination>
+  MedicalActions : List<String>
+}
+class Examination {
+  Type : String
+  PerformedAt : Hospital
+}
+class ExaminationType {
+  TypeName : String
+}
+
+
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+class SmartHome {
+    String Address
+}
+class Room {
+    String Name
+}
+class SensorDevice {
+    String DeviceIdentifier
+    String Type
+}
+class ActuatorDevice {
+    String DeviceIdentifier
+    String Type
+}
+class SHAS {}
+class SensorReading {
+    Double MeasuredValue
+    Date Timestamp
+}
+class ControlCommand {
+    String CommandName
+    Date Timestamp
+    String Status
+}
+class ActivityLog {}
+class AutomationRule {
+    Boolean Precondition
+    Sequence Action
+}
+class RuleHierarchy {}
+
+SmartHome "1" -- "0..*" Room
+SmartHome "1" -- "0..*" SensorDevice
+SmartHome "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SHAS
+ActuatorDevice "1" -- "0..*" SHAS
+Room "1" -- "0..*" SensorReading
+Room "1" -- "0..*" ControlCommand
+SensorReading "1" -- "0..*" ActivityLog
+ControlCommand "1" -- "0..*" ActivityLog
+AutomationRule "1" -- "0..*" RuleHierarchy
+SmartHome "0..*" - "0..*" AutomationRule
+
+@enduml

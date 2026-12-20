@@ -1,0 +1,20 @@
+Bus: LineNumber String
+Trajectory: TrajectoryID String, Status String
+Line: LineNumber String, Category String
+MENSOUser: Name String, HomeAddress String, OfficeAddress String, WorkingHours String
+MENSOCard: CardNumber String
+TicketMachine: MachineID String
+Invoice: InvoiceNumber Int, Amount Double, Discount Double
+Payment: PaymentDate Date
+Trip: TripID String, Time DateTime, Date Date, Line String
+MENSOProject: ProjectID String
+
+Line 1 -- 0..* Trajectory
+Bus 0..* -- 0..* Trajectory
+MENSOUser 1 -- 0..* MENSOCard
+MENSOCard 1 -- 0..* Trip
+Trip 0..* -- 0..* Line
+Trip 1 -- 0..* Invoice
+Invoice 1 -- 0..* Payment
+MENSOUser 1 -- 0..* Invoice
+TicketMachine 0..* -- 0..* Trip

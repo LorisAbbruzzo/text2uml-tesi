@@ -1,0 +1,18 @@
+Faculty: Name String
+Institute: Name String, Address String
+University: TotalEmployees Int
+Employee: SSN String, Name String, Email String
+Dean ISA Employee
+ResearchAssistant ISA Employee
+ResearchAssistant: FieldOfResearch String
+Project: Name String, StartDate Date, EndDate Date
+Course: ID Int, Name String, WeeklyDuration Int
+
+Faculty 1 -- 0..* Institute
+Institute 1 -- 0..* ResearchAssistant
+ResearchAssistant 0..* -- 0..* Project
+ResearchAssistant 0..* -- 0..* Course
+University 1 -- 1..1 Dean
+University 1 -- 0..* Employee
+
+This notation captures the structure and relationships described in the specification text, including the hierarchy and attributes of each class, as well as the cardinality of relationships.

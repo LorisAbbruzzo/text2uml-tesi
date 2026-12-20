@@ -1,0 +1,12 @@
+RELATIONS
+GasStation 1..1 -- 1..* Pump
+Pump 1..1 -- 1..1 Reservoir
+Pump 1..1 -- 1..1 Nozzle
+Pump 1..* -- 0..* RefuelTurn
+Customer 1..1 -- 0..* RefuelTurn
+Customer 1..1 -- 0..* Invoice
+Customer 1..1 -- 0..* CreditCard
+Invoice 1..1 -- 0..* Payment
+RefuelTurn 1..* -- 1..1 Invoice
+Payment 0..* -- 1..1 Invoice
+END

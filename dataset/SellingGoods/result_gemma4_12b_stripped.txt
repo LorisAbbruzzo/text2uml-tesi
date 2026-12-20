@@ -1,0 +1,19 @@
+@startuml
+
+class Customer{ String Name, String Address, String VATNumber, String HeadOfficeAddress }
+class Product{ String Name, String Description, Integer CurrentStock }
+class Order{ Date OrderDate, Date PaymentDate, Date ShipmentDate, String Status }
+class OrderLine{ Integer Quantity, String Status }
+class Warehouse{ String LocationAddress }
+class Invoice{ Date IssueDate, Date PaymentDate, String Status }
+class Shipment{ String Status, String DeliveryServiceInfo }
+
+Customer "1..1" -- "0..*" Order
+Order "1..1" -- "1..*" OrderLine
+OrderLine "0..*" -- "1..1" Product
+Order "1..1" -- "0..*" Invoice
+Order "1..1" -- "0..*" Shipment
+Customer "1..1" -- "0..*" Warehouse
+Shipment "1..1" -- "1..*" OrderLine
+
+@enduml

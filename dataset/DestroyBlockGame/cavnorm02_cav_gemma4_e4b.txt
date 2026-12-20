@@ -1,0 +1,20 @@
+User: Username String
+Player
+Admin
+Game: Name String, HallOfFame
+Block: Color String, Points Integer
+Level: Number Integer, StartingArrangement Grid, IsRandom Boolean, NumBlocks Integer
+Grid
+Ball
+Paddle
+User ISA Player
+User ISA Admin
+Game 1..1 -- 0..* Block
+Game 1..* -- 1..* Level
+Game 1..1 -- 1..* HallOfFame
+Game 1..1 -- 1..* Ball
+Game 1..1 -- 1..* Paddle
+Player 1..* -- 0..* Game
+Admin 1..* -- 0..* Game
+Level 1..1 -- 1..* Block
+Level 1..1 -- 1..* Grid

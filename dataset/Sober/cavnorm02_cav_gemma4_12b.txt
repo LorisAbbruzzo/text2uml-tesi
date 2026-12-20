@@ -1,0 +1,17 @@
+Sober
+TaxiService: ServiceType String, PickUpTime DateTime, DropOffTime DateTime, PickUpLocation String, DropOffLocation String, Duration Float, Distance Float, Fee Float
+RideHailing ISA TaxiService
+RideSharing ISA TaxiService
+RideHailing: RequestType String, PassengerCount Int, LeadCustomerName String
+RideSharing: PassengerNames List, NegotiatedFee Float
+Car: LicensePlate String, Model String
+Owner: Name String, ContactInfo String
+Accident: Date Date, Location String, DamageAmount Float
+RequestType: AppRequest, HandWave
+Customer: Name String, ContactInfo String
+
+Car 1..1 -- 0..* Owner
+Car 1..1 -- 0..* TaxiService
+TaxiService 1..* -- 1..* Customer
+RideHailing 1..1 -- 1..1 RequestType
+Car 1..1 -- 0..* Accident

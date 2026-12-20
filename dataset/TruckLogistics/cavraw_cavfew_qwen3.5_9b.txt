@@ -1,0 +1,5 @@
+Driver: FirstName String, LastName String
+Vehicle: VehicleNumber String, Type String, Weight Double, Seats Int
+Location: Address String
+Order: Origin Location, Destination Location, ExecutionDate Date
+Assignment

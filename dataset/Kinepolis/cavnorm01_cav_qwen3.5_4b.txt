@@ -1,0 +1,25 @@
+Cinema: Name String, Location String
+Theatre: Name String, Capacity Integer
+Show: Title String, StartTime Time, EndTime Time, MovieRef Ref
+Movie: Title String, CopyCount Integer
+Copy: Location String, ShowRef Ref
+Reservation: CustomerRef Ref, ShowRef Ref, Status String
+Customer: Name String
+Ticket: SeatNumber String, ShowRef Ref
+
+Cinema 1..* -- 1..* Theatre
+Theatre 1..1 -- 1..* Show
+Show 1..1 -- 1..* Copy
+Copy 1..1 -- 1..* Show
+Show 0..* -- 1..* Reservation
+Reservation 1..1 -- 1 Customer
+Cinema 0..* -- 1 Movie
+Movie 1..* -- 1..* Copy
+Customer 0..* -- 1 Ticket
+Show 0..* -- 1 Ticket
+
+abstract Show: Title String, StartTime Time, EndTime Time, MovieRef Ref
+Copy: Location String, ShowRef Ref
+Reservation: CustomerRef Ref, ShowRef Ref, Status String
+Customer: Name String
+Ticket: SeatNumber String, ShowRef Ref

@@ -1,0 +1,18 @@
+Company: Name String, Address String
+Customer: ID String, Name String, ContactInfo String
+Broker: ID String, Name String, Email String
+InsurancePolicy: PolicyNumber String, Type String, PremiumAmount Currency, StartDate Date, EndDate Date
+Contract: ContractID String, Status String, SignedDate Date, PaymentFrequency String
+ClaimCase: ClaimID String, Description String, Status String, OpenedDate Date
+Estimator: ID String, Name String, AreaOfExpertise String, Email String
+CompensationDecision: DecisionID String, Amount Currency, EligibleCosts List<String>, PaidDate Date
+Document: DocumentID String, Type String, Content String, StorageDate Date
+Customer 1..* -- 0..1 Company
+Customer 1..1 -- 1..1 Broker
+Customer 1..* -- 0..* InsurancePolicy
+InsurancePolicy 1..1 -- 1..1 Contract
+Customer 1..* -- 0..* ClaimCase
+ClaimCase 1..1 -- 0..* Estimator
+Estimator 1..* -- 0..* Document
+CompensationDecision 1..1 -- 1..1 ClaimCase
+Document 1..* -- 0..1 CompensationDecision

@@ -1,0 +1,14 @@
+CLASSES
+City: name String, inhabitants Integer
+Attraction: name String, address String
+GuidedTour: duration Integer, number Integer
+Visitor: name String
+Guide: name String
+Discount: amount Float
+RELATIONS
+City 1..* -- 1..* Attraction
+Attraction 1..* -- 1..* GuidedTour
+GuidedTour 1..* -- 1..* Visitor
+GuidedTour 1..1 -- 1..* Guide
+Visitor 1..* -- 1..* Discount
+END

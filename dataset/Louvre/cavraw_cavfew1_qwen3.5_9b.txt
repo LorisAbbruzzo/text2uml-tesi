@@ -1,0 +1,17 @@
+CLASSES
+Location: Name String
+Exhibition: Title String, OpeningDate Date, Status String
+Coordinator: EmployeeID String
+Employee: Name String, Role String, CoachID String
+ExhibitionItem: Description String
+Collector: Name String
+CandidatePiece: PieceName String, Artist String, Period String
+RELATIONS
+Location 1 -- 0..* Exhibition
+Exhibition 1 -- 1 Coordinator
+Coordinator 1 -- 0..* Employee
+Employee 0..1 -- 0..1 CoachID
+Exhibition 1 -- 0..* ExhibitionItem
+ExhibitionItem 1 -- 0..* CandidatePiece
+CandidatePiece 1 -- 0..* Collector
+END

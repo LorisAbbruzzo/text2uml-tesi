@@ -1,0 +1,23 @@
+CLASSES
+OilCompany: Name String
+GasStation: Location String, OilCompany 1..1
+Pump: GasType String, GasStation 1..1, ReservoirLevel Float, ReorderLevel Float, CriticalLevel Float
+Customer: Name String, Email String, RefuelCard 0..1
+RefuelCard: Customer 1..1
+RefuelTurn: Date Date, Amount Float, Pump 1..1, PaymentMethod String, Invoice 0..1
+Invoice: Date Date, Customer 1..1, RefuelTurns List<RefuelTurn>, Discount Float, Status String
+Payment: Date Date, Amount Float, Invoice 1..1
+DiscountPolicy: Threshold Float, Slack Float
+Gasoline: Type String
+
+RELATIONS
+OilCompany 1..* -- 1..* GasStation
+GasStation 1..* -- 1..* Pump
+Customer 0..* -- 1..1 RefuelCard
+RefuelTurn 1..1 -- 0..1 Invoice
+Invoice 1..* -- 1..* RefuelTurn
+Invoice 1..1 -- 1..1 Payment
+Customer 1..* -- 1..* Invoice
+Pump 1..1 -- 1..* RefuelTurn
+Gasoline 1..* -- 1..* Pump
+END

@@ -1,0 +1,16 @@
+Home
+Department
+Room
+Bed: Category String
+Category: Price Decimal
+Inhabitant: Name String, RegistrationDate Date
+Stay: Type String, Status String, IntakeDate Date
+Assessment: Abilities String
+Invoice: Amount Decimal, Status String
+Home 1..1 -- 1..* Department
+Department 1..1 -- 1..* Room
+Room 1..1 -- 1..* Bed
+Bed 1..1 -- 1..1 Category
+Inhabitant 1..* -- 0..* Stay
+Inhabitant 1..1 -- 1..* Assessment
+Stay 1..1 -- 0..1 Invoice

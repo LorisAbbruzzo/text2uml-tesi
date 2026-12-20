@@ -1,0 +1,25 @@
+@startuml
+
+class Patient{ String Name, String Symptoms }
+class Doctor{ String Name }
+class Illness{ String Name, String PriorityScore }
+class Treatment{ String Name, String Description }
+class Diagnosis{ String DiagnosisID }
+class TreatmentStage{ String StageName }
+
+Patient "1..*" -- "1..*" Doctor
+Patient "1..*" -- "1..*" Illness
+Illness "1..*" -- "0..*" Diagnosis
+Doctor "1..*" -- "0..*" Diagnosis
+Diagnosis "1..*" -- "1..*" Treatment
+Treatment "1..*" -- "1..*" TreatmentStage
+
+Doctor "1..1" -- "0..*" Diagnosis
+
+TreatmentStage "1" -- "1" Treatment
+
+Treatment "0..*" -- "0..*" Patient
+
+TreatmentStage "1" -- "1" Treatment
+
+@enduml

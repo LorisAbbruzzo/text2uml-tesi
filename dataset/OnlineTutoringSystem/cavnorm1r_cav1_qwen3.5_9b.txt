@@ -1,0 +1,19 @@
+User: Name String, Email String, BankAccount String
+Subject: Name String
+ExpertiseLevel: Level String
+TutoringOffer: Subject String, ExpertiseLevel String, HourlyPrice Float, Availability String
+TutoringRequest: TutoringOffer Reference, TargetDate Date, TargetTime Time, Level String
+TutoringSession: Student Reference, Tutor Reference, OfferedSlot DateTime, FollowUpSlot DateTime, Price Float, PaymentMethod String
+Award: Subject String, Tutor Reference
+User 1..* -- 0..* TutoringOffer
+User 1..* -- 0..* TutoringSession
+TutoringOffer 1..1 -- 1..* ExpertiseLevel
+TutoringOffer 1..1 -- 1..* Subject
+TutoringRequest 1..1 -- 1..1 TutoringOffer
+TutoringRequest 1..1 -- 0..1 TutoringSession
+TutoringSession 1..1 -- 1..1 Student
+TutoringSession 1..1 -- 1..1 Tutor
+Award 1..1 -- 1..* Subject
+Award 1..1 -- 1..* Tutor
+User ISA Student
+User ISA Tutor

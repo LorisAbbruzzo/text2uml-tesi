@@ -1,0 +1,138 @@
+== Aggregato ICSOC per modello, tecnica e versione (crash = 0 in tutto) ==
+version                diretto  cav v0  cav v0.1  v0.1 - dir  v0 - dir
+tech      model                                                       
+two-shot  gemma4-12b     0.540   0.530     0.530      -0.010    -0.010
+          gemma4-e4b     0.508   0.439     0.461      -0.048    -0.069
+          phi4-14b       0.418   0.437     0.478       0.060     0.019
+          qwen3.5-9b     0.448   0.396     0.394      -0.055    -0.052
+          qwen3.5-4b     0.387   0.394     0.389       0.003     0.008
+          gpt-4o-mini    0.465   0.447     0.462      -0.003    -0.018
+zero-shot gemma4-12b     0.514   0.516     0.539       0.025     0.002
+          gemma4-e4b     0.482   0.420     0.465      -0.016    -0.061
+          phi4-14b       0.450   0.395     0.460       0.009    -0.055
+          qwen3.5-9b     0.409   0.404     0.412       0.002    -0.006
+          qwen3.5-4b     0.399   0.304     0.391      -0.007    -0.095
+          gpt-4o-mini    0.475   0.423     0.450      -0.025    -0.052
+
+crash:
+version                diretto  cav v0  cav v0.1
+tech      model                                 
+two-shot  gemma4-12b         0       0         0
+          gemma4-e4b         1       0         0
+          phi4-14b           2       0         0
+          qwen3.5-9b         0       0         0
+          qwen3.5-4b         4       0         0
+          gpt-4o-mini        0       0         0
+zero-shot gemma4-12b         0       0         0
+          gemma4-e4b         4       0         0
+          phi4-14b           0       0         0
+          qwen3.5-9b         3       0         0
+          qwen3.5-4b         3       0         0
+          gpt-4o-mini        0       0         0
+
+== Per categoria (media sui 6 modelli) ==
+                    f1_class  f1_rel   card  f1_attr_llm  f1_attr_naive  f1_inh  icsoc
+tech      version                                                                     
+two-shot  cav v0       0.718   0.378  0.273        0.394          0.264   0.437  0.441
+          cav v0.1     0.740   0.387  0.285        0.398          0.267   0.448  0.452
+          diretto      0.740   0.412  0.295        0.397          0.273   0.452  0.461
+zero-shot cav v0       0.650   0.359  0.251        0.381          0.230   0.445  0.410
+          cav v0.1     0.724   0.404  0.290        0.394          0.233   0.469  0.453
+          diretto      0.729   0.414  0.290        0.387          0.249   0.493  0.455
+
+== Per categoria e modello, zero-shot e two-shot ==
+-- zero-shot
+              card                  f1_attr_llm                  f1_class                  f1_inh                  f1_rel                 
+version     cav v0 cav v0.1 diretto      cav v0 cav v0.1 diretto   cav v0 cav v0.1 diretto cav v0 cav v0.1 diretto cav v0 cav v0.1 diretto
+model                                                                                                                                     
+gemma4-12b    0.40     0.42    0.41        0.40     0.43    0.38     0.76     0.79    0.77   0.53     0.53    0.52   0.50     0.52    0.50
+gemma4-e4b    0.27     0.30    0.34        0.40     0.40    0.43     0.61     0.73    0.71   0.46     0.48    0.48   0.39     0.43    0.45
+phi4-14b      0.26     0.32    0.27        0.38     0.40    0.37     0.60     0.72    0.76   0.40     0.49    0.58   0.34     0.39    0.40
+qwen3.5-9b    0.22     0.22    0.23        0.38     0.39    0.37     0.66     0.69    0.69   0.42     0.42    0.43   0.35     0.35    0.34
+qwen3.5-4b    0.12     0.22    0.21        0.32     0.34    0.35     0.58     0.68    0.68   0.42     0.45    0.45   0.19     0.32    0.34
+gpt-4o-mini   0.24     0.26    0.29        0.40     0.40    0.41     0.68     0.74    0.76   0.43     0.45    0.49   0.38     0.41    0.44
+-- two-shot
+              card                  f1_attr_llm                  f1_class                  f1_inh                  f1_rel                 
+version     cav v0 cav v0.1 diretto      cav v0 cav v0.1 diretto   cav v0 cav v0.1 diretto cav v0 cav v0.1 diretto cav v0 cav v0.1 diretto
+model                                                                                                                                     
+gemma4-12b    0.41     0.41    0.41        0.42     0.41    0.44     0.78     0.79    0.80   0.49     0.49    0.45   0.51     0.51    0.52
+gemma4-e4b    0.28     0.30    0.36        0.37     0.38    0.42     0.70     0.75    0.78   0.43     0.46    0.52   0.40     0.41    0.47
+phi4-14b      0.28     0.33    0.23        0.40     0.42    0.37     0.69     0.75    0.72   0.44     0.48    0.54   0.39     0.42    0.35
+qwen3.5-9b    0.19     0.19    0.26        0.40     0.40    0.42     0.73     0.73    0.73   0.42     0.42    0.38   0.27     0.26    0.39
+qwen3.5-4b    0.22     0.21    0.21        0.36     0.37    0.38     0.68     0.68    0.65   0.43     0.43    0.38   0.31     0.30    0.30
+gpt-4o-mini   0.25     0.27    0.30        0.41     0.41    0.35     0.73     0.75    0.77   0.40     0.41    0.44   0.40     0.42    0.44
+
+== Confronti appaiati (stessi casi), Wilcoxon; Bonferroni su tutti i confronti di questa tabella ==
+(soglia di Bonferroni 0,05/36 = 0.0014)
+     tech       model                conf   n      A      B    diff  vince  perde      p  sig_bonf
+zero-shot  gemma4-12b cav v0.1 vs diretto  45 0.5395 0.5144  0.0251     29     16 0.0589     False
+zero-shot  gemma4-12b   cav v0 vs diretto  45 0.5159 0.5144  0.0015     22     23 0.8170     False
+zero-shot  gemma4-12b  cav v0.1 vs cav v0  45 0.5395 0.5159  0.0236     18      6 0.0072     False
+zero-shot  gemma4-e4b cav v0.1 vs diretto  45 0.4653 0.4816 -0.0163     18     27 0.1403     False
+zero-shot  gemma4-e4b   cav v0 vs diretto  45 0.4201 0.4816 -0.0615     14     31 0.0190     False
+zero-shot  gemma4-e4b  cav v0.1 vs cav v0  45 0.4653 0.4201  0.0451     18      9 0.0028     False
+zero-shot    phi4-14b cav v0.1 vs diretto  45 0.4596 0.4505  0.0091     20     25 0.8878     False
+zero-shot    phi4-14b   cav v0 vs diretto  45 0.3951 0.4505 -0.0554     14     31 0.0032     False
+zero-shot    phi4-14b  cav v0.1 vs cav v0  45 0.4596 0.3951  0.0645     25      6 0.0000      True
+zero-shot  qwen3.5-9b cav v0.1 vs diretto  45 0.4115 0.4091  0.0024     19     26 0.6970     False
+zero-shot  qwen3.5-9b   cav v0 vs diretto  45 0.4036 0.4091 -0.0056     18     27 0.4394     False
+zero-shot  qwen3.5-9b  cav v0.1 vs cav v0  45 0.4115 0.4036  0.0080     11     11 0.3464     False
+zero-shot  qwen3.5-4b cav v0.1 vs diretto  45 0.3913 0.3988 -0.0075     17     28 0.3183     False
+zero-shot  qwen3.5-4b   cav v0 vs diretto  45 0.3040 0.3988 -0.0947      8     37 0.0001      True
+zero-shot  qwen3.5-4b  cav v0.1 vs cav v0  45 0.3913 0.3040  0.0872     33      4 0.0000      True
+zero-shot gpt-4o-mini cav v0.1 vs diretto  45 0.4503 0.4754 -0.0250     20     25 0.0915     False
+zero-shot gpt-4o-mini   cav v0 vs diretto  45 0.4233 0.4754 -0.0521     14     31 0.0021     False
+zero-shot gpt-4o-mini  cav v0.1 vs cav v0  45 0.4503 0.4233  0.0270     17      8 0.0335     False
+zero-shot       TUTTI cav v0.1 vs diretto 270 0.4529 0.4550 -0.0020    123    147 0.1830     False
+zero-shot       TUTTI   cav v0 vs diretto 270 0.4103 0.4550 -0.0446     90    180 0.0000      True
+zero-shot       TUTTI  cav v0.1 vs cav v0 270 0.4529 0.4103  0.0426    122     44 0.0000      True
+ two-shot  gemma4-12b cav v0.1 vs diretto  43 0.5305 0.5401 -0.0097     18     25 0.3047     False
+ two-shot  gemma4-12b   cav v0 vs diretto  43 0.5304 0.5401 -0.0098     18     25 0.3588     False
+ two-shot  gemma4-12b  cav v0.1 vs cav v0  43 0.5305 0.5304  0.0001      7      6 0.8613     False
+ two-shot  gemma4-e4b cav v0.1 vs diretto  43 0.4605 0.5084 -0.0479     13     30 0.0032     False
+ two-shot  gemma4-e4b   cav v0 vs diretto  43 0.4390 0.5084 -0.0694     11     32 0.0001      True
+ two-shot  gemma4-e4b  cav v0.1 vs cav v0  43 0.4605 0.4390  0.0215     13     10 0.1070     False
+ two-shot    phi4-14b cav v0.1 vs diretto  43 0.4776 0.4180  0.0597     28     15 0.0096     False
+ two-shot    phi4-14b   cav v0 vs diretto  43 0.4368 0.4180  0.0188     21     22 0.6638     False
+ two-shot    phi4-14b  cav v0.1 vs cav v0  43 0.4776 0.4368  0.0408     15     12 0.1075     False
+ two-shot  qwen3.5-9b cav v0.1 vs diretto  43 0.3938 0.4485 -0.0547     19     23 0.0565     False
+ two-shot  qwen3.5-9b   cav v0 vs diretto  43 0.3961 0.4485 -0.0524     18     24 0.0351     False
+ two-shot  qwen3.5-9b  cav v0.1 vs cav v0  43 0.3938 0.3961 -0.0023      8     10 0.9653     False
+ two-shot  qwen3.5-4b cav v0.1 vs diretto  43 0.3894 0.3866  0.0028     18     25 0.3226     False
+ two-shot  qwen3.5-4b   cav v0 vs diretto  43 0.3942 0.3866  0.0076     20     23 0.4120     False
+ two-shot  qwen3.5-4b  cav v0.1 vs cav v0  43 0.3894 0.3942 -0.0048      8      9 0.5860     False
+ two-shot gpt-4o-mini cav v0.1 vs diretto  43 0.4622 0.4650 -0.0027     22     21 0.8437     False
+ two-shot gpt-4o-mini   cav v0 vs diretto  43 0.4475 0.4650 -0.0175     21     22 0.2563     False
+ two-shot gpt-4o-mini  cav v0.1 vs cav v0  43 0.4622 0.4475  0.0148     15      4 0.0106     False
+ two-shot       TUTTI cav v0.1 vs diretto 258 0.4523 0.4611 -0.0088    118    139 0.0353     False
+ two-shot       TUTTI   cav v0 vs diretto 258 0.4407 0.4611 -0.0204    109    148 0.0004      True
+ two-shot       TUTTI  cav v0.1 vs cav v0 258 0.4523 0.4407  0.0117     66     51 0.0206     False
+
+== Casi in cui il cavernicolo v0.1 cambia di più rispetto al diretto (media sui 6 modelli, zero-shot) ==
+version               cav v0  cav v0.1  diretto   diff
+sub_folder_name                                       
+Facepage               0.376     0.406    0.496 -0.090
+GameArea               0.562     0.650    0.737 -0.087
+OnlineTutoringSystem   0.291     0.319    0.405 -0.086
+ProjectManagement      0.363     0.395    0.478 -0.083
+Musicmatic             0.560     0.581    0.642 -0.062
+School                 0.517     0.577    0.636 -0.059
+...
+version                         cav v0  cav v0.1  diretto   diff
+sub_folder_name                                                 
+Menso                            0.298     0.303    0.259  0.044
+University                       0.578     0.596    0.542  0.054
+PizzaDeliveryWithEntertainment   0.553     0.689    0.630  0.059
+Sightseeing                      0.711     0.737    0.666  0.072
+TransportCompany                 0.477     0.472    0.396  0.076
+Ebike                            0.456     0.545    0.442  0.104
+
+== Numero di classi e relazioni previste rispetto al gold (media per caso) ==
+                    pred_cls_ratio  pred_rel_ratio  precision_class  recall_class  precision_rel  recall_rel
+tech      version                                                                                           
+two-shot  cav v0             0.778           0.728            0.839         0.650          0.473       0.334
+          cav v0.1           0.825           0.788            0.838         0.683          0.473       0.349
+          diretto            0.824           0.700            0.854         0.704          0.525       0.371
+zero-shot cav v0             0.701           0.894            0.797         0.574          0.447       0.327
+          cav v0.1           0.820           0.976            0.830         0.666          0.481       0.375
+          diretto            0.875           0.803            0.839         0.712          0.515       0.387

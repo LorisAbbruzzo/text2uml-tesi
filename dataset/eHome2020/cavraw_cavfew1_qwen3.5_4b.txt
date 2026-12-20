@@ -1,0 +1,18 @@
+CLASSES
+Apartment: Address String
+Room: Description String
+Sensor: VendorId String, Description String, Unit String, MinValue Double, MaxValue Double
+SensorController: Username String, Password String
+EHomeSystem
+EMonitor
+AlertMessage: EmailAddress String
+EnergyValue: Timestamp Date, Value Double
+
+RELATIONS
+Apartment 1 -- 0..* Room
+Room 1 -- 0..* Sensor
+Sensor 1 -- 0..* EnergyValue
+Apartment 1 -- 0..* EHomeSystem
+EHomeSystem 1 -- 0..* AlertMessage
+Sensor 1 -- 0..* EMonitor
+END

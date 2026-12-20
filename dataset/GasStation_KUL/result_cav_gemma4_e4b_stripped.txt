@@ -1,0 +1,13 @@
+@startuml
+
+
+Pump "1..*" -- "1..*" GasolineType
+GasStation "1..*" -- "1..*" Pump
+Customer "1..*" -- "0..*" RefuelTurn
+RefuelTurn "1..1" -- "1..*" Invoice
+Invoice "1..1" -- "0..*" Payment
+Pump "1..1" -- "1..1" Reservoir
+Reservoir "1..1" -- "1..*" GasolineType
+Customer "1..*" -- "0..*" Customer
+
+@enduml

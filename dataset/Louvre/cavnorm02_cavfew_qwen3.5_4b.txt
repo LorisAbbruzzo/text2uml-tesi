@@ -1,0 +1,10 @@
+Exhibition: Title String, OpeningDate Date, CoordinatorName String
+Location: Name String
+ExhibitionItem: ItemDescription String, SourceCollector String
+Coach: CoachName String
+Employee: Name String
+
+Exhibition 1 -- 0..* ExhibitionItem
+Location 1 -- 0..* Exhibition
+ExhibitionItem 1 -- 0..* Employee
+Employee 1 -- 0..* Coach

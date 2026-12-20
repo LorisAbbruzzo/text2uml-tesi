@@ -1,0 +1,31 @@
+@startuml
+
+class Bank {
+  Name : String
+  Address : String
+}
+class Customer {
+  FirstName : String
+  LastName : String
+}
+class Branch {
+  BranchName : String
+}
+class Account {
+  AccountNumber : Int
+  Balance : Double
+}
+class CurrentAccount {
+  OverdraftLimit : Double
+}
+class SavingsAccount
+
+Bank -- "1..*" Branch
+Bank -- "1..*" Customer
+Customer -- "0..1" Bank
+Customer -- "1..5" Account
+Account -- "1..1" Customer
+Account <|-- CurrentAccount
+Account <|-- SavingsAccount
+
+@enduml

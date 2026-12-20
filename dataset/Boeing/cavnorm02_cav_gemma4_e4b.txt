@@ -1,0 +1,11 @@
+Aircraft: Model String, Price Currency, DeliveryDate Date
+Contract: ContractID String
+Salesperson: Name String
+Airline: Name String
+Acquisition: AcquisitionID String, NegotiatedPrice Currency, DeliveryDate Date, Options String
+Boeing
+Airline 1..* -- 1..* Airline
+Contract 1..* -- 1..* Aircraft
+Salesperson 1..* -- 0..* Contract
+Contract 1..* -- 1..* Acquisition
+Aircraft 1..* -- 1..* Acquisition

@@ -1,0 +1,4 @@
+sub_folder_name,model_name,precision_class,recall_class,f1_class,n_classes,n_pred_class,precision_rel,recall_rel,f1_rel,score_rel,max_score,n_rel,n_pred_rel,precision_attr_naive,recall_attr_naive,f1_attr_naive,n_attrs,n_pred_attrs,precision_attr_syn,recall_attr_syn,f1_attr_syn,precision_attr_llm,recall_attr_llm,f1_attr_llm,precision_inh,recall_inh,f1_inh,n_inh,n_pred_inh,exception_occurred
+BankAccount,gemma4-12b,1.0,1.0,1.0,6,6,0.83,1.0,0.91,23,25,5,6,0.5,0.8,0.62,5,8,0.5,0.8,0.62,0.62,1.0,0.77,0.0,0.0,0.0,2,0,False
+GasStation_TUW,gemma4-12b,1.0,1.0,1.0,5,5,1.0,1.0,1.0,28,30,6,6,0.3,0.3,0.3,10,10,0.5,0.5,0.5,0.3,0.3,0.3,1.0,1.0,1.0,0,0,False
+University,gemma4-12b,0.62,0.56,0.59,9,8,0.25,0.2,0.22,9,50,10,8,0.5,0.47,0.48,15,14,0.57,0.53,0.55,0.93,0.87,0.9,0.0,0.0,0.0,3,2,False

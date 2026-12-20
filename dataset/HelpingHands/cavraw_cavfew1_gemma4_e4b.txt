@@ -1,0 +1,23 @@
+CLASSES
+City
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String
+PickupService
+Vehicle
+VolunteerDriver
+DistributionCenter
+Employee
+Article
+Category
+Delivery
+RELATIONS
+City 1 -- 0..* DistributionCenter
+Resident 1 -- 0..* PickupService
+PickupService 1 -- 1..* Article
+Vehicle 1 -- 0..* PickupService
+VolunteerDriver 1 -- 0..* PickupService
+DistributionCenter 1 -- 0..* Employee
+Employee 1 -- 0..* Article
+Article 1 -- 1..* Category
+Resident 1 -- 0..* Delivery
+Employee 1 -- 0..* Delivery
+END

@@ -1,0 +1,19 @@
+@startuml
+
+class Student {
+  Name : String
+}
+class Course {
+  Title : String
+}
+class TeachingAssistant {
+  Name : String
+}
+
+Appointment "1..1" -- "1..1" TeachingAssistant
+Appointment "1..1" -- "1..1" Student
+Appointment "1..1" -- "1..1" Course
+TeachingAssistant "1..*" -- "0..*" Course
+Student "1..*" -- "0..*" Course
+
+@enduml

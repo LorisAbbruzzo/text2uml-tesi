@@ -1,0 +1,15 @@
+GameArea: Name String
+GameElement: X long, Y long
+Shape ISA GameElement
+Object ISA GameElement
+Opponent ISA GameElement
+Enemy ISA Opponent
+Boss ISA Enemy
+GamePiece ISA Opponent
+
+GameArea -- 1..* GameElement
+GameElement -- 0..* Shape
+Shape -- 0..* Shape
+Opponent -- 1 Boss
+Enemy 0..* Lives int
+GameArea -- 1..1 Boss

@@ -1,0 +1,17 @@
+CLASSES
+Museum: Name String
+Location: Name String
+Exhibition: Title String, OpeningDate Date, Status String
+Employee: Name String, Role String
+ExhibitionItem: Description String
+Piece: Title String, Condition String
+Collector: Name String
+RELATIONS
+Museum 1 -- 0..* Location
+Location 1 -- 0..* Exhibition
+Exhibition 1 -- 0..* ExhibitionItem
+Exhibition 0..* -- 0..1 Employee
+ExhibitionItem 0..* -- 0..* Piece
+Piece 0..* -- 0..1 Collector
+Employee 0..* -- 0..1 Employee
+END

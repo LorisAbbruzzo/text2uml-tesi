@@ -1,0 +1,39 @@
+```plantuml
+@startuml
+
+class EBike {
+    String FrameMaterial
+}
+
+class Frame {
+    String Material
+}
+
+class DriveSystem {
+    String MotorType
+}
+
+class Controller {
+    String State
+}
+
+class Battery {
+    int StoredEnergyWh
+}
+
+class BasicController extends Controller
+
+class AdvancedController extends Controller {
+    Date NextMaintenanceDate
+}
+
+EBike *-- Frame
+EBike *-- DriveSystem
+EBike *-- Controller
+EBike *-- Battery
+Frame *-- Wheel
+Controller "1" -- "1" Battery
+Controller "1" -- "1" DriveSystem
+
+@enduml
+```

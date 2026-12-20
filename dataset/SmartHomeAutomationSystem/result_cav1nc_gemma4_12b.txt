@@ -1,0 +1,59 @@
+@startuml
+
+class SmartHome {
+  Address : String
+}
+class Room {
+  RoomID : String
+}
+class Device {
+  DeviceID : String
+}
+class Sensor {
+  DeviceID : String
+}
+class Actuator {
+  DeviceID : String
+}
+class TemperatureSensor {
+  DeviceID : String
+}
+class MovementSensor {
+  DeviceID : String
+}
+class LightController {
+  DeviceID : String
+}
+class LockController {
+  DeviceID : String
+}
+class SensorReading {
+  Value : Float
+  Timestamp : DateTime
+}
+class ControlCommand {
+  CommandType : String
+  Timestamp : DateTime
+  Status : String
+}
+class ActivityLog {
+  LogID : String
+}
+class AutomationRule {
+  RuleID : String
+  Precondition : String
+  Action : List<ControlCommand>
+  IsActive : Boolean
+}
+class Owner {
+  OwnerID : String
+}
+class BooleanOperator {
+  OperatorType : String
+}
+class RelationalTerm {
+  TermContent : String
+}
+
+
+@enduml

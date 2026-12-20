@@ -1,0 +1,48 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  ItemDescription : String
+}
+class PickupVehicle {
+  Capacity : Int
+  Volume : Int
+  WeightLimit : Double
+}
+class VolunteerDriver {
+  AvailableDays : Boolean
+}
+class H2SEmployee {
+  Name : String
+}
+class Category {
+  CategoryName : String
+}
+class DeliveryRoute {
+  StartLocation : String
+  EndLocation : String
+}
+class PickupItem {
+  CategoryName : String
+  Quantity : Int
+}
+
+Resident "1" -- "0..*" PickupItem
+PickupItem "1" -- "0..*" PickupVehicle
+PickupVehicle "1" -- "0..*" VolunteerDriver
+VolunteerDriver "1" -- "0..*" DeliveryRoute
+H2SEmployee "1" -- "0..*" Category
+Category "1" -- "0..*" PickupItem
+H2SEmployee "1" -- "0..*" DeliveryRoute
+Resident "1" -- "0..*" PickupItem
+PickupItem "1" -- "0..*" PickupVehicle
+PickupVehicle "1" -- "0..*" VolunteerDriver
+VolunteerDriver "1" -- "0..*" DeliveryRoute
+H2SEmployee "1" -- "0..*" Category
+Category "1" -- "0..*" PickupItem
+H2SEmployee "1" -- "0..*" DeliveryRoute
+
+@enduml

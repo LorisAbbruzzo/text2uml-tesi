@@ -1,0 +1,16 @@
+CLASSES
+University
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SocialSecurityNumber String, Name String, Email String
+ResearchAssistant: FieldOfResearch String
+Project: Name String, StartDate Date, EndDate Date
+Course: ID String, Name String, WeeklyDurationHours Int
+RELATIONS
+University 1 -- 0..* Faculty
+Faculty 1 -- 0..* Institute
+Faculty 1 -- 1..1 Employee
+Employee 0..* -- 0..* ResearchAssistant
+ResearchAssistant 1 -- 0..* Project
+ResearchAssistant 0..* -- 0..* Course
+END

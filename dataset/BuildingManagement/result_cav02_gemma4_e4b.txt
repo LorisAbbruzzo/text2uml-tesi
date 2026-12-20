@@ -1,0 +1,41 @@
+@startuml
+
+class WebPortal {
+  version : String
+  url : String
+}
+class Building {
+  id : String
+  name : String
+  energyClass : EnergyClass
+  address : String
+  yearOfConstruction : Integer
+}
+class User {
+  username : String
+  email : String
+  password : String
+}
+class Entry {
+  name : String
+}
+class Image {
+  fileName : String
+}
+class EnergyClass {
+  A
+  B
+  C
+  D
+}
+
+User <|-- Administrator
+Building "1..1" -- "0..*" Entry
+Building "1..*" -- "1..*" Image
+User "1..1" -- "0..*" Building
+User "1..*" -- "0..*" Entry
+WebPortal "1..1" -- "0..*" Building
+User "1..1" -- "0..*" WebPortal
+Administrator "1..1" -- "1..*" User
+
+@enduml

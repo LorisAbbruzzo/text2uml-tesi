@@ -1,0 +1,27 @@
+@startuml
+class CityStaff { String Name }
+class Driver { String Name, String ID, Boolean OnSickLeave }
+class Bus { String LicencePlate, Boolean InRepairShop }
+class Route { String Number }
+class Shift { String Type }
+class Schedule { String Date, String RouteNumber, String DriverID, String BusLicencePlate }
+
+class CityStaff { String Name }
+class Driver { String Name, String ID, Boolean OnSickLeave }
+class Bus { String LicencePlate, Boolean InRepairShop }
+class Route { String Number }
+class Shift { String Type }
+class Schedule { String Date, String RouteNumber, String DriverID, String BusLicencePlate }
+
+CityStaff "1..*" -- "0..*" Driver
+CityStaff "1..*" -- "0..*" Bus
+CityStaff "1..*" -- "0..*" Route
+CityStaff "1..*" -- "0..*" Shift
+CityStaff "1..*" -- "0..*" Schedule
+
+Driver "1..*" -- "0..*" Schedule
+Bus "1..*" -- "0..*" Schedule
+Route "1..*" -- "0..*" Schedule
+Shift "1..*" -- "0..*" Schedule
+
+@enduml

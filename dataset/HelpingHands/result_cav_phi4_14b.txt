@@ -1,0 +1,56 @@
+@startuml
+
+class Item {
+  Description : String
+  Dimensions : String
+  Weight : Float
+}
+class PickupRoute {
+  Date : Date
+  Vehicle : Vehicle
+  StorageSpace : Float
+}
+class Vehicle {
+  StorageCapacity : Float
+}
+class VolunteerDriver {
+  AvailableDays : String
+}
+class PickupService {
+  PickupTime : Time
+}
+class DistributionCenter {
+  Location : String
+}
+class Employee {
+  Name : String
+}
+class RFIDDevice {
+  TagID : String
+}
+class Category {
+  Name : String
+}
+class FoodBank {
+  Location : String
+}
+abstract class H2SLocation {
+  Name : String
+}
+
+H2SLocation <|-- Store
+H2SLocation <|-- DistributionCenter
+Resident "1..*" -- "0..*" Item
+PickupRoute "1..1" -- "1..*" Item
+Vehicle "1..1" -- "1..*" PickupRoute
+VolunteerDriver "0..*" -- "1..*" PickupRoute
+PickupService "1..1" -- "1..*" Resident
+PickupService "1..1" -- "1..*" Item
+PickupService "1..1" -- "1..*" VolunteerDriver
+DistributionCenter "1..1" -- "1..*" Employee
+Employee "1..1" -- "1..*" RFIDDevice
+Employee "1..1" -- "1..*" Item
+Item "1..1" -- "1..*" Category
+FoodBank "1..1" -- "1..*" Item
+
+@enduml

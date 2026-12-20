@@ -1,0 +1,37 @@
+@startuml
+
+class OilCompany {
+  GasStations : List<GasStation>
+}
+class GasStation {
+  Pumps : List<Pump>
+}
+class Customer {
+  Name : String
+  InvoiceCount : Integer
+  IsSuspended : Boolean
+}
+class RefuelTurn {
+  Amount : Decimal
+  Date : Date
+}
+class Invoice {
+  Amount : Decimal
+  IsPaid : Boolean
+  Discounts : List<Decimal>
+}
+class Pump {
+  GasolineType : String
+  CurrentLevel : Decimal
+  ReorderLevel : Decimal
+  CriticalLevel : Decimal
+}
+
+OilCompany "1..1" -- "0..*" GasStation
+GasStation "1..1" -- "0..*" Pump
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+RefuelTurn "1..1" -- "1..1" Invoice
+Pump "1..1" -- "0..*" RefuelTurn
+
+@enduml

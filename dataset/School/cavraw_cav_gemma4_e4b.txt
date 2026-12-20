@@ -1,0 +1,20 @@
+School: name String
+Teacher: firstName String, lastName String, email String
+Student: firstName String, lastName String
+Room: name String
+Classroom: name String, capacity Integer
+Gym: name String, size Float
+ClassGroup: name String
+Teacher ISA Person
+Student ISA Person
+Room ISA Room
+Classroom ISA Room
+Gym ISA Room
+
+School 1..1 -- 0..* Teacher
+School 1..* -- 1..1 Teacher
+School 1..1 -- 0..* Room
+Teacher 0..* -- 0..* School
+Student 1..1 -- 1..* ClassGroup
+ClassGroup 1..1 -- 1..1 Classroom
+ClassGroup 1..* -- 1..* Student

@@ -1,0 +1,25 @@
+@startuml
+
+class Car {
+  Owner : CarOwner
+}
+class Customer {
+  Name : String
+}
+class SoberApp
+class RideHailing
+class RideSharing
+class Accident
+enum RequestType {
+  App
+  HandWaving
+}
+
+Customer "1..*" -- "0..*" RideHailing
+Customer "1..*" -- "0..*" RideSharing
+Car "1..*" -- "0..*" Accident
+RideHailing "1..1" -- "1..*" Customer
+RideSharing "1..1" -- "1..*" Customer
+Car "1..1" -- "0..*" CarOwner
+
+@enduml

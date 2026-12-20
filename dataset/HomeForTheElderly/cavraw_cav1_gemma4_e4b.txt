@@ -1,0 +1,29 @@
+CLASSES
+Department:
+Room:
+Bed:
+Inhabitant:
+Category:
+StayType:
+Registration:
+Question:
+WaitingList:
+Invoice:
+CreditNote:
+abstract Person:
+enum StayType: RH, RNH, SF
+RELATIONS
+Department 1..* -- 1..* Room
+Room 1..* -- 1..* Bed
+Inhabitant 1..* -- 0..* Bed
+Bed 1..1 -- 1..1 Category
+Category 1..* -- 1..* StayType
+Inhabitant 1..* -- 0..* StayType
+Inhabitant 1..* -- 0..* Stay
+Registration 1..1 -- 1..* Question
+Person 1..1 -- 1..* Registration
+Inhabitant ISA Person
+StayType 1..* -- 1..* Stay
+Stay 1..1 -- 1..1 Invoice
+Invoice 1..* -- 0..* CreditNote
+END

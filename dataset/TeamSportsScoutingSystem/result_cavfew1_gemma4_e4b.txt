@@ -1,0 +1,30 @@
+@startuml
+
+class Employee {
+  Name : String
+}
+class HeadCoach
+class Director
+class Scout
+class PlayerProfile
+class Player
+class ScoutingAssignment
+class ScoutingReport
+class Shortlist
+class Offer
+
+Employee "1" -- "0..*" Scout
+Employee "1" -- "0..*" HeadCoach
+Employee "1" -- "0..*" Director
+HeadCoach "1" -- "0..*" PlayerProfile
+PlayerProfile "1" -- "0..*" Player
+Scout "1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1" -- "0..*" Player
+ScoutingAssignment "1" -- "0..*" ScoutingReport
+ScoutingReport "1" -- "0..*" Player
+Player "1" -- "0..*" Shortlist
+Shortlist "1" -- "0..*" Player
+Player "1" -- "0..*" Offer
+Director "1" -- "0..*" Offer
+
+@enduml

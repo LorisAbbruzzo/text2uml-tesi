@@ -1,0 +1,23 @@
+CLASSES
+Museum: Name String
+Location: Name String
+Exhibition: Title String, OpeningDate Date, Coordinator Employee
+ExhibitionItem: Description String
+DesiredExhibitionItem: Description String
+ExhibitionItemRequest: Status String
+Collector: Name String
+Piece: Description String
+Employee: Name String
+JuniorEmployee: Name String
+SeniorEmployee: Name String
+RELATIONS
+Museum 1 -- 0..* Location
+Location 1 -- 0..* Exhibition
+Exhibition 1 -- 1..1 Employee
+Exhibition 1 -- 0..* DesiredExhibitionItem
+DesiredExhibitionItem 1 -- 0..* ExhibitionItemRequest
+ExhibitionItemRequest 1 -- 0..1 Collector
+ExhibitionItemRequest 1 -- 0..1 Piece
+Employee 1 -- 0..1 SeniorEmployee
+JuniorEmployee 1 -- 1..1 SeniorEmployee
+END

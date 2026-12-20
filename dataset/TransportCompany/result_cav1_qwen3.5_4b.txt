@@ -1,0 +1,94 @@
+@startuml
+
+class Employee {
+  Name : String
+  SocialSecurityNumber : String
+  Username : String
+  Password : String
+  ActivityType : String
+}
+class Driver {
+  Employee
+}
+class Planner {
+  Employee
+}
+class AdministrativeStaff {
+  Employee
+}
+class Customer {
+  Name : String
+  BillingAddress : Address
+}
+class Vehicle {
+  LicensePlate : String
+  Mileage : Integer
+}
+class RefrigeratedTruck {
+  Vehicle
+}
+class SmallVan {
+  Vehicle
+}
+class LoadingPlatform {
+  Vehicle
+}
+class BoxTruck {
+  Vehicle
+}
+class RepairShop {
+  Name : String
+  Address : Address
+}
+class Order {
+  Customer : String
+  PackageSize : String
+  PickupAddress : Address
+  DeliveryAddress : Address
+  Comment : String
+  StartDateTime : DateTime
+  EndDateTime : DateTime
+  AssignedPlanner : Planner
+  AssignedDriver : Driver
+  AssignedVehicle : Vehicle
+  PartnerCompany : Partner
+}
+class PartnerCompany {
+  Name : String
+  Address : Address
+}
+
+Employee "1..*" -- "0..1" Username
+Employee "1..*" -- "0..1" Password
+Employee "1..*" -- "0..1" ActivityType
+Customer "1..*" -- "0..1" BillingAddress
+Vehicle "1..*" -- "0..1" LicensePlate
+Vehicle "1..*" -- "0..1" Mileage
+Vehicle <|-- RefrigeratedTruck
+Vehicle <|-- SmallVan
+Vehicle <|-- LoadingPlatform
+Vehicle <|-- BoxTruck
+RepairShop "1..*" -- "0..1" Name
+RepairShop "1..*" -- "0..1" Address
+Order "1..*" -- "0..1" Customer
+Order "1..*" -- "0..1" PickupAddress
+Order "1..*" -- "0..1" DeliveryAddress
+Order "1..*" -- "0..1" Comment
+Order "1..*" -- "0..1" StartDateTime
+Order "1..*" -- "0..1" EndDateTime
+Order "1..*" -- "0..1" AssignedPlanner
+Order "1..*" -- "0..1" AssignedDriver
+Order "1..*" -- "0..1" AssignedVehicle
+Order "1..*" -- "0..1" PartnerCompany
+PartnerCompany "1..*" -- "0..1" Name
+PartnerCompany "1..*" -- "0..1" Address
+Driver <|-- Employee
+Planner <|-- Employee
+AdministrativeStaff <|-- Employee
+Driver "1..*" -- "0..1" Order
+Planner "1..*" -- "0..1" Order
+AdministrativeStaff "1..*" -- "0..1" Order
+Vehicle "1..*" -- "0..1" AssignedVehicle
+RepairShop "1..*" -- "0..1" Order
+
+@enduml

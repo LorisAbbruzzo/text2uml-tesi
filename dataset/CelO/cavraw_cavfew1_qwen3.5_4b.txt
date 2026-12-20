@@ -1,0 +1,17 @@
+CLASSES
+Event: Occasion String, Location Name String, StartDateTime DateTime, EndDateTime DateTime
+Location: Name String, Address String
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String
+Task: Description String, AssignedTo Attendee
+Checklist: Task List<Task>
+RELATIONS
+Event 1 -- 0..* Organizer
+Organizer 1 -- 0..* Event
+Event 1 -- 0..* Checklist
+Checklist 1 -- 0..* Task
+Attendee 1 -- 0..* Event
+Event 1 -- 0..* Attendee
+Task 1 -- 0..* Checklist
+Task 0..* -- 0..* Attendee
+END

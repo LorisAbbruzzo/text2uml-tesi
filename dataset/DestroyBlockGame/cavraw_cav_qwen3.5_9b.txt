@@ -1,0 +1,18 @@
+User: Username String, Password String, Role Enum
+Admin ISA User
+Player ISA User
+Role: Admin, Player
+Game: Name String, HallOfFame HallOfFame, MinSpeed Float, SpeedIncreaseFactor Float, MaxPaddleLength Float, MinPaddleLength Float, NumBlocks Int, MaxLevels Int
+HallOfFame: Score Integer
+Block: Color String, Points Int
+Level: LevelNumber Int, IsRandom Boolean, GridPosition Row Int, GridPosition Col Int
+Ball: Position X Float, Position Y Float, Direction X Float, Direction Y Float
+Paddle: Position X Float, Length Float
+GameState: Status Enum, Lives Int, TotalScore Integer
+Status: Playing, Paused, Finished, Lost
+
+Admin 1..1 -- 0..* Game
+Game 1..1 -- 0..* Level
+Level 1..1 -- 0..* Block
+Player 0..* -- 0..* Game
+Game 0..1 -- 0..* HallOfFame

@@ -1,0 +1,48 @@
+```plantuml
+@startuml
+
+class Customer {
+    String Address
+    String VATNumber
+}
+
+class Product {
+    String Name
+    int StockLevel
+}
+
+class Order {
+    Date OrderDate
+    Date PaymentDate
+    Date ShipmentDate
+    boolean IsPaid
+    boolean IsShipped
+}
+
+class OrderLine {
+    int Quantity
+    Product Product
+    boolean IsShipped
+}
+
+class Delivery {
+    String Status
+    Date PackingDate
+    Date ShipmentDate
+    Date DeliveryDate
+}
+
+class Warehouse {
+    String Address
+}
+
+Customer "1" -- "0..*" Order
+Order "1" -- "1..*" OrderLine
+OrderLine "1" -- "1" Product
+Order "1" -- "1" Delivery
+Warehouse "1" -- "0..*" Order
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text, including attributes and cardinalities.

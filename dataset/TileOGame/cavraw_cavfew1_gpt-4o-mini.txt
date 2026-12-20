@@ -1,0 +1,19 @@
+CLASSES
+GameDesigner: Name String
+Game: IsActive Boolean
+Player: Name String, Color String
+Tile: IsHidden Boolean, IsVisited Boolean
+ActionTile: TurnsRemaining Int
+ConnectionPiece
+ActionCard: Type String
+Die: Value Int
+RELATIONS
+GameDesigner 1 -- 0..* Game
+Game 1 -- 2..4 Player
+Game 1 -- 0..* Tile
+Tile 0..1 -- 0..* ConnectionPiece
+Tile 1 -- 0..* ActionTile
+Player 0..* -- 1..* ActionCard
+ActionTile 1 -- 0..* ActionCard
+Player 1 -- 0..1 Die
+END

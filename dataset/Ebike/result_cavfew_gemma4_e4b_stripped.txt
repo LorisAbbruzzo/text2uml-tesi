@@ -1,0 +1,19 @@
+@startuml
+
+class Frame
+class Wheel
+class Battery {
+  StoredEnergy : Double
+}
+
+Controller <|-- BasicController
+Controller <|-- AdvancedController
+EBike "1..1" -- "1..2" Wheel
+EBike "1..1" -- "1..1" Frame
+EBike "1..1" -- "1..1" DriveSystem
+EBike "1..1" -- "1..1" Controller
+Controller "1" -- "0..1" BasicController
+Controller "1" -- "0..1" AdvancedController
+AdvancedController "1" -- "0..*" Date
+
+@enduml

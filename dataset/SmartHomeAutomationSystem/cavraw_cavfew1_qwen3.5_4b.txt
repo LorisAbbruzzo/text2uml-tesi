@@ -1,0 +1,19 @@
+CLASSES
+SmartHome: Address String
+Room: Name String
+SensorDevice: DeviceId String, ReadingValue Double, ReadingTimestamp Date
+ActuatorDevice: DeviceId String, CommandStatus String, CommandTimestamp Date
+SHASActivityLog: EntryType String, Timestamp Date
+AutomationRule: Precondition BooleanExpression String, Action Sequence String, Status String
+RuleHierarchy: ParentRuleId String, ChildRuleId String
+RuleTriggerLog: RuleId String, TriggerTimestamp Date
+
+RELATIONS
+SmartHome 1 -- 0..* Room
+Room 1 -- 0..* SensorDevice
+Room 1 -- 0..* ActuatorDevice
+SensorDevice 1 -- 0..* SHASActivityLog
+ActuatorDevice 1 -- 0..* SHASActivityLog
+AutomationRule 1 -- 0..* RuleHierarchy
+AutomationRule 1 -- 0..* RuleTriggerLog
+END

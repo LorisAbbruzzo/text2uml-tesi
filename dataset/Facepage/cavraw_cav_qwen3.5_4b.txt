@@ -1,0 +1,14 @@
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String, UserType Enum(Business, Personal)
+Company: CompanyName String
+Page: PageName String, VisitCount Integer
+AdvertisementPage: BounceRate Float, ClickThroughRate Float, ConversionRate Float
+FriendRequest: Sender Account, Receiver Account
+
+User 1..1 -- 0..* Account
+Account 1..1 -- 0..* Page
+Account 1..1 -- 0..* Company
+PersonalAccount ISA Account
+BusinessAccount ISA Account
+AdvertisementPage ISA Page
+User 0..* -- 1..* FriendRequest

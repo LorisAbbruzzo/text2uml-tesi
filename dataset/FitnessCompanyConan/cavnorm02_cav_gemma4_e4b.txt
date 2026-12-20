@@ -1,0 +1,16 @@
+Center: name String, address String
+Room: roomNumber Integer, maxCapacity Integer
+Person: firstName String, familyName String, birthDate Date
+Trainer: diploma String
+Session: date Date, startTime Time
+GroupSession: type String
+IndividualSession
+Person 1..* -- 0..* Session
+Trainer 1..* -- 0..* Session
+Center 1..* -- 1..* Room
+Room 1..1 -- 1..* Session
+Session 1..1 -- 1..1 Center
+Session 1..1 -- 1..1 Room
+GroupSession ISA Session
+IndividualSession ISA Session
+Session 1..1 -- 0..1 Trainer

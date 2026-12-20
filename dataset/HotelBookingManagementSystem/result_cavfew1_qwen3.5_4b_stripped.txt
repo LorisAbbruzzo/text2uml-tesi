@@ -1,0 +1,39 @@
+@startuml
+
+class Traveller {
+  Name : String
+  BillingInfo : String
+  TravelPreferences : List<String>
+}
+class Booking {
+  BookingID : String
+  Price : Double
+  CityArea : String
+  HotelRating : Int
+  PaymentType : String
+  CancellationDeadline : Date
+  Status : String
+}
+class Hotel {
+  Name : String
+  Address : String
+  Chain : String
+}
+class RoomType {
+  Type : String
+}
+class Offer {
+  OfferID : String
+  HotelName : String
+  TravellerReliability : Rating
+}
+class City
+
+Traveller "1" -- "0..*" Booking
+Booking "1" -- "0..*" Hotel
+Hotel "1" -- "0..*" RoomType
+Hotel "1" -- "0..*" Offer
+Booking "1" -- "0..*" Offer
+Offer "1" -- "0..*" Traveller
+
+@enduml

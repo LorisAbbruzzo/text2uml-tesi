@@ -1,0 +1,73 @@
+@startuml
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String Email
+    String ItemDescription
+}
+
+class PickupRequest {
+    Date RequestedDate
+    String Status
+}
+
+class Vehicle {
+    String LicensePlate
+    Double StorageCapacity
+    Double MaxWeight
+}
+
+class VolunteerDriver {
+    String Name
+    List AvailableDays
+}
+
+class Route {
+    Date RouteDate
+}
+
+class Article {
+    String Description
+    String Category
+    String RFIDTag
+    Boolean QualityChecked
+}
+
+class FoodItem {
+    String Description
+}
+
+class DistributionCenter {
+    String Location
+}
+
+class Client {
+    String Name
+    String HomeAddress
+    List NeededCategories
+}
+
+class Delivery {
+    Date DeliveryDate
+}
+
+class H2SLocation {
+    String City
+}
+
+Resident "1" -- "0..*" PickupRequest
+PickupRequest "1" -- "0..*" Article
+PickupRequest "1" -- "0..*" FoodItem
+Vehicle "1" -- "0..*" Route
+VolunteerDriver "1" -- "0..*" Route
+Route "1" -- "0..*" PickupRequest
+Article "0..*" -- "1" DistributionCenter
+FoodItem "0..*" -- "1" FoodBank
+DistributionCenter "1" -- "0..*" Article
+Client "1" -- "0..*" Delivery
+Article "1" -- "0..*" Delivery
+H2SLocation "1" -- "0..*" DistributionCenter
+
+@enduml

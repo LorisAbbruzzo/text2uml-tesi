@@ -1,0 +1,14 @@
+Museum: Name String, Location List<Location>
+Location: Name String, Capacity Integer
+Exhibition: Title String, Coordinator Employee, OpeningDate Date, PlannedStartDate Date, Items List<ExhibitionItem>
+Employee: Name String, Role String, Coach Employee
+ExhibitionItem: ItemName String, Description String, Status String
+Collector: Name String, AvailablePieces List<Piece>
+Piece: PieceName String, Owner Collector
+
+Museum 1..1 -- 0..* Location
+Location 1..1 -- 1..* Exhibition
+Exhibition 1..1 -- 1..* ExhibitionItem
+Employee 1..1 -- 1..* Coach
+ExhibitionItem 1..1 -- 0..* Piece
+Collector 1..1 -- 1..* Piece

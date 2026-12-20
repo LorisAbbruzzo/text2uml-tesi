@@ -1,0 +1,41 @@
+```plaintext
+Game: Name String
+Board: Layout String
+Tile: Color String, Hidden Boolean
+ConnectionPiece: Position String
+ActionCard: Description String
+Player: Color String, Position String
+Die: Sides Int
+
+Game 1 -- 1 Board
+Board 1 -- 0..* Tile
+Tile 0..1 -- 1..1 Tile
+Tile 0..1 -- 1..1 ConnectionPiece
+Game 1 -- 0..* ActionCard
+Player 1 -- 1 Game
+Player 1 -- 1 Tile
+Tile 0..1 -- 1..1 ActionCard
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **Game:** Represents the board game, with a name.
+   - **Board:** Represents the layout of the game board.
+   - **Tile:** Represents a tile on the board, with a color and a hidden status.
+   - **ConnectionPiece:** Represents a piece that connects tiles, with a position.
+   - **ActionCard:** Represents an action card, with a description.
+   - **Player:** Represents a player, with a color and a position.
+   - **Die:** Represents a die, with a number of sides.
+
+2. **Relations:**
+   - **Game to Board:** One game has one board.
+   - **Board to Tile:** A board has multiple tiles.
+   - **Tile to Tile:** A tile can connect to up to one tile on each side.
+   - **Tile to ConnectionPiece:** A tile can connect to one connection piece on each side.
+   - **Game to ActionCard:** A game has multiple action cards.
+   - **Player to Game:** Multiple players are associated with one game.
+   - **Player to Tile:** A player is positioned on one tile.
+   - **Tile to ActionCard:** A tile can be associated with one action card if it's an action tile.
+
+This notation captures the structure and relationships described in the specification text.

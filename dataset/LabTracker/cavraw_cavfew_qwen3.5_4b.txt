@@ -1,0 +1,13 @@
+Doctor: PractitionerNumber String, Signature Image, FullName String, Address String, PhoneNumber String, ValidFrom Date
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+TestGroup: Name String
+Test: Duration Double, Repeated Boolean, Interval String
+Requisition: TestGroupRef GroupRef, PatientRef PatientRef, DoctorRef DoctorRef
+Appointment: ConfirmationNumber String, LabRef LabRef, StartTime Time, EndTime Time, Fee Double
+
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Test 0..* Requisition
+Requisition 1 -- 0..* Test
+Lab 1 -- 0..* Appointment
+Appointment 1 -- 0..* Lab

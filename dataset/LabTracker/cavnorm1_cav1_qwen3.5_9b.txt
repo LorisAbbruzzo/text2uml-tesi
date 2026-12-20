@@ -1,0 +1,21 @@
+Doctor: PractitionerNumber String, Signature Image, Name String, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidFrom Date, RepeatedCount Integer, Interval String
+Test: Duration Float, Group String, Result String, Report String
+Appointment: ConfirmationNumber String, StartDateTime DateTime, EndDateTime DateTime, Fee Float, LabRegistrationNumber String
+Lab: Address String, BusinessHours String, RegistrationNumber String
+enum Interval: Weekly, Monthly, HalfYearly, Yearly
+enum TestType: BloodTest, UltrasoundExamination, XRayExamination, UrineSample, StoolSample
+abstract Entity: ID String
+Doctor 1..1 -- 0..* Requisition
+Patient 1..1 -- 0..* Requisition
+Requisition 1..1 -- 0..* Test
+Test 1..1 -- 0..* Appointment
+Lab 1..1 -- 0..* Appointment
+Appointment 1..1 -- 1..1 Lab
+Doctor 0..1 ISA Entity
+Patient 0..1 ISA Entity
+Requisition 0..1 ISA Entity
+Test 0..1 ISA Entity
+Appointment 0..1 ISA Entity
+Lab 0..1 ISA Entity

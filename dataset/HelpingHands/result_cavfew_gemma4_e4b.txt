@@ -1,0 +1,54 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  Description : String
+}
+class Pickup {
+  PickupTime : Time
+}
+class Vehicle {
+  StorageSpace : Int
+}
+class VolunteerDriver {
+  Name : String
+}
+class City {
+  Name : String
+}
+class DistributionCenter {
+  Name : String
+}
+class Employee {
+  Name : String
+}
+class Article {
+  RFID : String
+  Category : String
+}
+class Category {
+  CategoryName
+}
+class FoodBank
+class PickupRoute {
+  RouteDetails
+}
+class Delivery {
+  DeliveryTime : Time
+}
+
+Resident "1" -- "0..*" Pickup
+Pickup "1" -- "1..*" Article
+Vehicle "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "0..*" PickupRoute
+City "1" -- "0..*" DistributionCenter
+DistributionCenter "1" -- "0..*" Employee
+Employee "1" -- "0..*" Article
+Article "1" -- "1..*" Category
+Resident "1" -- "0..*" Delivery
+Employee "1" -- "0..*" Delivery
+
+@enduml

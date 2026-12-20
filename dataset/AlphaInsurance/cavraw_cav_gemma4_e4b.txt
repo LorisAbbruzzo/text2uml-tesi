@@ -1,0 +1,22 @@
+Customer: CustomerID String, Name String
+Broker: BrokerID String, Name String
+Policy: PolicyID String, Type String
+InsuranceProduct: ProductID String, Name String, Price Double
+Contract: ContractID String, DateSigned Date
+Claim: ClaimID String, DateFiled Date
+ClaimCase: CaseID String, Status String
+Estimator: EstimatorID String, Expertise String
+CompensationDecision: DecisionID String, Amount Double
+Invoice: InvoiceID String, Amount Double, Period String
+Customer 1..* -- 1..* Policy
+Broker 1..* -- 0..* Customer
+Customer 1..* -- 0..* Contract
+Policy 1..* -- 1..* InsuranceProduct
+Contract 1..1 -- 1..* Policy
+Customer 1..* -- 0..* Claim
+Claim 1..1 -- 1..* ClaimCase
+ClaimCase 1..* -- 1..* Estimator
+Estimator 1..* -- 1..* ClaimCase
+ClaimCase 1..1 -- 0..1 CompensationDecision
+CompensationDecision 1..1 -- 1..* Invoice
+Customer 1..* -- 0..* Invoice

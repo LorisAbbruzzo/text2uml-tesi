@@ -1,0 +1,19 @@
+CLASSES
+GameDesigner
+Tile
+Player
+Die
+ConnectionPiece
+ActionCard
+Board
+enum TileType: Regular, Action
+RELATIONS
+GameDesigner 1 -- 1 Board
+Board 1..* -- 1..* Tile
+Tile 1..* -- 0..1 Tile
+Tile 1..* -- 0..* ConnectionPiece
+Player 1..* -- 1..* Tile
+Player 1..* -- 1..* Die
+Board 1 -- 1..* ActionCard
+ActionCard 1..* -- 0..* Tile
+END

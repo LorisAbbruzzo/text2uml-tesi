@@ -1,0 +1,13 @@
+RELATIONS
+Game 1..1 -- 4 Player
+Game 1..1 -- 1..1 Deck
+Game 1..1 -- 1..1 ScoringTable
+Deck 1..1 -- 0..48 Card
+Round 1..1 -- 1..* Player
+Round 1..1 -- 1..1 SoloRound
+SoloRound 1..1 -- 1..1 Solo
+SoloRound 1..1 -- 1..1 Player
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+END

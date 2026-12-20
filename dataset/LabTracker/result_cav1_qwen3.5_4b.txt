@@ -1,0 +1,50 @@
+@startuml
+
+class Doctor {
+  PractitionerNumber : String
+  Name : String
+  Address : String
+  PhoneNumber : String
+  Signature : Image
+}
+class Patient {
+  HealthNumber : String
+  FirstName : String
+  LastName : String
+  DateOfBirth : Date
+  Address : String
+  PhoneNumber : String
+}
+class Requisition {
+  ValidFrom : Date
+  RepeatedCount : Integer
+  Interval : Interval
+}
+class Test {
+  Duration : DurationUnit
+  IsWalkIn : Boolean
+  RequiresSample : DropOffType
+}
+class Lab {
+  RegistrationNumber : String
+  BusinessHoursStartHour : Time
+  EndHour : Time
+  Fee : Decimal
+}
+class Appointment {
+  ConfirmationNumber : String
+  StartTime : Time
+  EndTime : Time
+  Lab : Lab
+}
+class Report {
+  Result : ResultType
+}
+
+Doctor "1..1" -- "0..*" Requisition
+Patient "1..1" -- "0..*" Requisition
+Requisition "1..*" -- "0..*" Test
+Lab "1..1" -- "0..*" Appointment
+Appointment "1..1" -- "1..*" Lab
+
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+
+class Employee {
+  Name : String
+  Role : String
+}
+class PlayerProfile {
+  TargetPosition : String
+  Attributes : List
+}
+class ScoutingAssignment {
+  Status : String
+}
+class ScoutingReport {
+  Pros : String
+  Cons : String
+  Recommendation : String
+}
+class Offer {
+  PlayerID : String
+  OfferStatus : String
+}
+
+Employee "0..*" -- "1..*" ScoutingAssignment
+PlayerProfile "1..1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1..1" -- "1..*" ScoutingReport
+ScoutingReport "1..1" -- "0..*" Offer
+
+@enduml

@@ -1,0 +1,18 @@
+CLASSES
+Customer: Name String, Address String, TelephoneNumber String, Email String, ResellCountries List<String>
+Product: Name String, Description String, NetPrice Double, Manufacturer String, Country String
+VATRate: Rate Double
+Currency: Code String, ConversionRateToEuro Double
+Representative: FirstName String, LastName String, SocialSecurityNumber String, TelephoneNumber String, Email String, ResponsibleCountry String
+Order: OrderId String, Quantity Int, OrderDate Date, DeliveryDate Date
+
+RELATIONS
+Customer 1 -- 0..* Representative
+Representative 1 -- 1 Country
+Product 1 -- 0..* VATRate
+VATRate 1 -- 1 Country
+Product 1 -- 0..* Currency
+Currency 1 -- 1 Country
+Product 1 -- 0..* Order
+Order 1 -- 1 Product
+END

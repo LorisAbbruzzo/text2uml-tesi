@@ -1,0 +1,10 @@
+Location: Name String, Description String
+Exhibition: Title String, OpeningDate Date, Coordinator Employee
+Item: DesiredPiece String, Collector String
+Employee: Name String, Role String
+Coach: SeniorEmployee Employee
+
+Location 1..* -- 0..* Exhibition
+Exhibition 1..1 -- 1..1 Item
+Item 1..1 -- 0..* Piece
+Employee 0..* -- 0..* Coach

@@ -1,0 +1,27 @@
+CLASSES
+Employee: Name String
+HeadCoach ISA Employee
+Director ISA Employee
+Scout ISA Employee
+PlayerProfile: TargetPosition String, Attributes List<String>
+Player: Name String, Position String
+ScoutingAssignment: Description String
+ScoutingReport: Pros String, Cons String, Recommendation String
+LongList: Players List<Player>
+ShortList: Players List<Player>
+OfficialOffer: Details String
+
+RELATIONS
+HeadCoach 1..1 -- 1..* PlayerProfile
+PlayerProfile 1..1 -- 1 Player
+Scout 1..1 -- 1..* ScoutingAssignment
+ScoutingAssignment 1..1 -- 1 Player
+ScoutingAssignment 1..1 -- 1 ScoutingReport
+ScoutingReport 1..1 -- 1 Scout
+LongList 1..1 -- 1..* Player
+HeadCoach 1..1 -- 1..* LongList
+Scout 1..1 -- 1..* ShortList
+ShortList 1..1 -- 1..* Player
+Director 1..1 -- 1..* OfficialOffer
+OfficialOffer 1..1 -- 1 Player
+END

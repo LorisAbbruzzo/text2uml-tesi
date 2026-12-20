@@ -1,0 +1,20 @@
+CLASSES
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String, AttendanceStatus String
+Event: StartDateTime DateTime, EndDateTime DateTime, Occasion String, LocationID String
+Location: Name String, Address String
+EventType: Name String
+Task: Description String, Status String
+Invitation: Status String
+RELATIONS
+Organizer 1..* -- 0..* Event
+Organizer 0..* -- 0..* Event
+Attendee 0..* -- 0..* Event
+Organizer 1..* -- 0..* Invitation
+Invitation 1..1 -- 1..1 Attendee
+Event 1..1 -- 0..* Task
+Event 1..1 -- 0..* Invitation
+Location 1..1 -- 0..* Event
+EventType 1..1 -- 0..* Event
+Task 0..* -- 0..* Attendee
+END

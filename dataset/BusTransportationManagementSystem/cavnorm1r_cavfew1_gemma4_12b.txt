@@ -1,0 +1,10 @@
+Driver: Name String, ID Int, IsSick Boolean
+Bus: LicencePlate String, IsInRepair Boolean
+Route: RouteNumber Int
+Shift: ShiftType String
+Schedule: Date Date
+
+Route 1 -- 0..* Schedule
+Bus 1 -- 0..* Schedule
+Driver 1 -- 0..* Schedule
+Schedule 1 -- 1..1 Shift

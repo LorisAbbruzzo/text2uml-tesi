@@ -1,0 +1,14 @@
+CLASSES
+Driver: FirstName String, LastName String
+Vehicle: VehicleNumber String, Weight Double, Seats Int
+Truck: 
+Car: 
+Van: 
+Location: Address String
+Order: Origin Location, Destination Location, ExecutionDate Date
+RELATIONS
+Driver 1 -- 0..* Order
+Order 1 -- 1 Driver
+Vehicle 1 -- 0..1 Driver
+Location 1 -- 0..* Order
+END

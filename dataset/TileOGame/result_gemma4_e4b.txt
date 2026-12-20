@@ -1,0 +1,26 @@
+@startuml
+class Game{ String Name }
+class Designer{ }
+class Player{ String Color }
+class Tile{ String Type }
+class Board{ }
+class ConnectionPiece{ }
+class Die{ }
+class ActionCard{ String Effect }
+
+Designer "1" -- "1..*" Game
+Game "1" -- "1" Board
+Board "1" -- "1..*" Tile
+Tile "0..*" -- "0..*" Tile
+Board "1" -- "0..*" ConnectionPiece
+Game "1" -- "0..*" Player
+Player "1" -- "1..*" Tile
+Game "1" -- "1" Die
+Game "1" -- "1..*" ActionCard
+
+Tile "0..1" -- "0..1" Tile
+Tile "0..1" -- "0..1" Tile
+Tile "0..1" -- "0..1" Tile
+Tile "0..1" -- "0..1" Tile
+
+@enduml

@@ -1,0 +1,23 @@
+```plaintext
+Traveller: Name String, BillingInformation String, TravelPreferences String
+Booking: BookingIdentifier String, Price Double, CityArea String, HotelRating Integer, KeyPreferences String, CancellationDeadline Date
+CreditCard: CardNumber String, ExpiryDate Date, CVV String
+Hotel: Address String, HotelChain String
+City: Name String
+RoomType: Type String
+HotelRating: Stars Integer
+BookingConfirmation: ConfirmationStatus Boolean
+ReliabilityRating: Rating Double
+
+Traveller 1..* -- 1..* Booking
+Booking 1..1 -- 1..1 CreditCard
+Booking 1..* -- 1..* RoomType
+Booking 1..1 -- 1 RoomType
+Hotel 1..* -- 1..* RoomType
+Hotel 1..1 -- 1 City
+Booking 1..1 -- 1 BookingConfirmation
+Traveller 1..* -- 1 ReliabilityRating
+Hotel 1..* -- 1 BookingConfirmation
+```
+
+This notation captures the key entities and their relationships as described in the specification text. Attributes are included where specified, and multiplicity is assigned based on the context provided.

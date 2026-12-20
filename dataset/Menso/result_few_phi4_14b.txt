@@ -1,0 +1,44 @@
+```plantuml
+@startuml
+
+class Bus {
+    Int LineNumber
+}
+
+class Trajectory {
+    String Status
+}
+
+class Line {
+    String Category
+}
+
+class MENSO {
+    String CustomerName
+    String HomeAddress
+    String OfficeAddress
+    String WorkingHours
+}
+
+class Invoice {
+    Int Number
+    Double Discount
+}
+
+class Trip {
+    Date Time
+    Date Date
+    Int LineNumber
+}
+
+Bus "1" -- "0..*" Trajectory
+Trajectory "1" -- "0..*" Bus
+Line "1" -- "0..*" Trajectory
+MENSO "1" -- "0..*" Invoice
+MENSO "1" -- "0..*" Trip
+Trip "1" -- "0..1" Invoice
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for Flander's bus company "De Lijn" and their MENSO project. The classes include `Bus`, `Trajectory`, `Line`, `MENSO`, `Invoice`, and `Trip`, with appropriate attributes and relationships. The cardinalities are assigned based on the context provided.

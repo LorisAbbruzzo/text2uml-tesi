@@ -1,0 +1,13 @@
+@startuml
+class User{ String ID, String Name, String Email, Date BirthDate }
+class Account{ String AccountNumber, String Type }
+class BusinessAccount extends Account{ String CompanyName }
+class PersonalAccount extends Account{}
+class Page{ String Name, Integer Visits }
+class AdvertisementPage extends Page{ Float BounceRate, Float ClickThroughRate, Float ConversionRate }
+
+User "1" -- "0..*" Account
+Account "1" -- "0..*" Page
+PersonalAccount "1" -- "0..*" Page
+AdvertisementPage "1" -- "0..*" Page
+@enduml

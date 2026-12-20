@@ -1,0 +1,16 @@
+Patient: Name String
+Doctor: Name String
+Diagnosis: Description String
+Treatment: Stage Int, Status String
+ConsentForm: Signature Date
+Illness: Name String, PriorityScore String
+TreatmentStage: StageNumber Int
+
+Patient 1..* -- 1..* Doctor
+Patient 1..* -- 0..* Diagnosis
+Doctor 1..* -- 0..* Diagnosis
+Diagnosis 1..* -- 0..* Treatment
+Treatment 1..* -- 0..* ConsentForm
+Treatment 1..* -- 0..* Illness
+Illness 1..* -- 0..* Treatment
+Diagnosis 1..* -- 0..* Treatment

@@ -1,0 +1,6 @@
+RELATIONS
+Driver 1..* -- 0..* Assignment
+Bus 1..* -- 0..* Assignment
+Shift 1..1 -- 1..* Assignment
+BusRoute 1..1 -- 1..* Assignment
+END

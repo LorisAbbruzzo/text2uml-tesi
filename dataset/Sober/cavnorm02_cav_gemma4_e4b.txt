@@ -1,0 +1,15 @@
+Car: String, String
+Customer: String
+Ride: String, String, String, String, String, String, String, String
+RideHailing: String, String, String, String, String, String, String, String
+RideSharing: String, String, String, String, String, String, String
+Accident: String, String, String
+SoberApp: String
+CarOwner: String
+
+Customer 1..* -- 0..* Ride
+Car 1..* -- 0..* Accident
+RideHailing 1..1 -- 1..* Customer
+RideSharing 1..1 -- 1..* Customer
+Car 1..* -- 0..* RideHailing
+Car 1..* -- 0..* RideSharing

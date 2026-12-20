@@ -1,0 +1,12 @@
+GameArea: Name String
+GameElement: XValue long, YValue long
+Shape
+Object
+Opponent: Lives int
+Boss
+GameArea 1 -- 0..* GameElement
+GameElement 1 -- 0..* Shape
+GameElement 1 -- 0..* Object
+GameElement 1 -- 0..* Opponent
+GameArea 1 -- 1 Boss
+Opponent 1 -- 0..* Enemy

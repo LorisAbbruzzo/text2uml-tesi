@@ -1,0 +1,9 @@
+Bus: DriverName String, DriverID String, OnSickLeave Boolean
+Driver: Name String, Bus LicencePlate String, AssignedToShift Shift, IsOnSickLeave Boolean
+Route: RouteNumber Integer
+Shift: Morning, Afternoon, Night
+Bus: LicencePlate String, InRepairShop Boolean, AssignedToRoute Route
+
+Bus 0..* -- 1..* Route
+Driver 0..* -- 1..* Shift
+Shift 1..1 -- 1 Bus

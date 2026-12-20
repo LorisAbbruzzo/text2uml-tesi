@@ -1,0 +1,52 @@
+@startuml
+
+class Game {
+    String name
+    Tile hiddenTile
+    Tile startingPosition1
+    Tile startingPosition2
+    Tile startingPosition3
+    Tile startingPosition4
+    Deck actionCardDeck
+}
+
+class Tile {
+    String color
+    boolean isActionTile
+    int turnsUntilRegular
+    List<Connection> connections
+}
+
+class Connection {
+    String type
+}
+
+class ActionCard {
+    String instruction
+}
+
+class Player {
+    String name
+    Color pieceColor
+    Tile currentPosition
+}
+
+class Deck {
+    List<ActionCard> cards
+}
+
+class Die {
+    int value
+}
+
+Game "1" *-- "0..*" Tile : contains
+Tile "1" -- "0..1" Connection : rightSide
+Tile "1" -- "0..1" Connection : leftSide
+Tile "1" -- "0..1" Connection : topSide
+Tile "1" -- "0..1" Connection : bottomSide
+Game "1" *-- "1" Deck : has
+Deck "1" *-- "32" ActionCard : contains
+Game "1" *-- "2..4" Player : has
+Player "1" --> "1" Tile : occupies
+
+@enduml

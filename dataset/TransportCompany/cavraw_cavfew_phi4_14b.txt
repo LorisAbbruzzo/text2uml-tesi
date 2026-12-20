@@ -1,0 +1,69 @@
+To create a UML class diagram from the given specification text, we will follow the steps outlined in the prompt. Here's the breakdown:
+
+### Step 1: Extract Classes and Attributes
+
+1. **Employee**: Name String, SocialSecurityNumber String
+2. **Planner**: Inherits from Employee
+3. **AdministrativeStaff**: Inherits from Employee, Username String, Password String, FieldOfActivity String
+4. **Customer**: Name String, BillingAddress String
+5. **Vehicle**: LicensePlateNumber String, Mileage Int
+6. **RefrigeratedTruck**: Inherits from Vehicle
+7. **SmallVan**: Inherits from Vehicle
+8. **LoadingPlatform**: Inherits from Vehicle
+9. **BoxTruck**: Inherits from Vehicle
+10. **RepairShop**: Name String, Address String
+11. **Order**: Comment String, StartTime Date, EndTime Date
+12. **Driver**: Inherits from Employee
+13. **PartnerCompany**: Name String, Address String
+
+### Step 2: Extract Relations and Inheritance
+
+1. **Employee ISA AdministrativeStaff**
+2. **Employee ISA Planner**
+3. **Employee ISA Driver**
+4. **Vehicle ISA RefrigeratedTruck**
+5. **Vehicle ISA SmallVan**
+6. **Vehicle ISA LoadingPlatform**
+7. **Vehicle ISA BoxTruck**
+8. **Order 1 -- 1 Driver**
+9. **Order 1 -- 1 Planner**
+10. **Order 1 -- 1 Vehicle**
+11. **Order 1 -- 1 Customer**
+12. **Order 1 -- 0..1 PartnerCompany**
+13. **Order 1 -- 1 PickupAddress**
+14. **Order 1 -- 1 DeliveryAddress**
+15. **Vehicle 0..* -- 1 RepairShop**
+16. **Vehicle 1 -- 1 Employee** (for taking to repair shop)
+17. **Vehicle 1 -- 1 Duration Int** (for repair duration)
+18. **Vehicle 1 -- 1 Cost Double** (for repair cost)
+
+### Step 3: Assign Relations and Cardinality
+
+- **Employee**: Name String, SocialSecurityNumber String
+- **Planner**: Inherits from Employee
+- **AdministrativeStaff**: Inherits from Employee, Username String, Password String, FieldOfActivity String
+- **Customer**: Name String, BillingAddress String
+- **Vehicle**: LicensePlateNumber String, Mileage Int
+- **RefrigeratedTruck**: Inherits from Vehicle
+- **SmallVan**: Inherits from Vehicle
+- **LoadingPlatform**: Inherits from Vehicle
+- **BoxTruck**: Inherits from Vehicle
+- **RepairShop**: Name String, Address String
+- **Order**: Comment String, StartTime Date, EndTime Date
+- **Driver**: Inherits from Employee
+- **PartnerCompany**: Name String, Address String
+
+- Employee 1 -- 0..* Order
+- Order 1 -- 1 Driver
+- Order 1 -- 1 Planner
+- Order 1 -- 1 Vehicle
+- Order 1 -- 1 Customer
+- Order 1 -- 0..1 PartnerCompany
+- Order 1 -- 1 PickupAddress
+- Order 1 -- 1 DeliveryAddress
+- Vehicle 0..* -- 1 RepairShop
+- Vehicle 1 -- 1 Employee
+- Vehicle 1 -- 1 Duration Int
+- Vehicle 1 -- 1 Cost Double
+
+This notation captures the structure and relationships described in the specification text.

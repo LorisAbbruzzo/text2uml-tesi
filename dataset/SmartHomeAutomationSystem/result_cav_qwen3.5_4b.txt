@@ -1,0 +1,32 @@
+@startuml
+
+class Room {
+  Name : String
+  SensorCount : Integer
+  ActuatorCount : Integer
+}
+class SensorDevice {
+  DeviceId : String
+  Type : String
+  ReadingList : Reading
+}
+class ActuatorDevice {
+  DeviceId : String
+  Type : String
+  CommandList : Command
+}
+class SHAS {
+  InfrastructureMap : Map
+  ActivityLog : Log
+}
+class SmartHomeOwner {
+  Name : String
+  AutomationRuleSet : RuleSet
+}
+class Reading {
+  Value : Double
+  Timestamp : DateTime
+}
+
+
+@enduml

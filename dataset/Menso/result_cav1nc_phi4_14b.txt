@@ -1,0 +1,45 @@
+@startuml
+
+class Bus {
+  LineNumber : Integer
+}
+class Line {
+  Category : String
+}
+class Trajectory {
+  ApprovalStatus : String
+  OperationalDate : Date
+}
+class BusLine {
+  Trajectories : List<Trajectory>
+}
+class MENSO {
+  Category : String
+  MonthlyInvoice : List<Invoice>
+}
+class Invoice {
+  Amount : Decimal
+  Discount : Decimal
+}
+class User {
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : String
+}
+class TicketMachine {
+  RegisteredTrips : List<Trip>
+}
+class Trip {
+  Time : DateTime
+  Date : Date
+  Line : Line
+}
+class TownAuthority {
+  Name : String
+}
+class Company {
+  Name : String
+}
+
+
+@enduml

@@ -1,0 +1,10 @@
+RELATIONS
+House 1 -- 0..* Basement
+House 1 -- 0..* ServiceCompany
+House 1 -- 0..* JobLog
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+SemiDetachedHouse ISA House
+Carport 0..2 -- 1 House
+Garage 0..1 -- 1 House
+END

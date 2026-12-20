@@ -1,0 +1,53 @@
+@startuml
+
+class Customer {
+  Address : String
+  VATNumber : String
+}
+class Product {
+  Name : String
+  StockLevel : Integer
+}
+class Order {
+  OrderDate : Date
+  PaymentDate : Date
+  ShipmentDate : Date
+  Paid : Boolean
+  Shipped : Boolean
+}
+class OrderLine {
+  Quantity : Integer
+  Product : Product
+  Order : Order
+}
+class Warehouse {
+  Address : String
+}
+class Supermarket {
+  HeadOfficeAddress : String
+  Warehouses : Warehouse
+}
+class Invoice {
+  Order : Order
+  PaymentDate : Date
+  Paid : Boolean
+}
+abstract class DeliveryStatus {
+  String
+}
+enum DeliveryStatus {
+  Packed
+  Shipped
+  Received
+}
+
+Customer "1..1" -- "1..*" Order
+Order "1..1" -- "1..*" OrderLine
+OrderLine "1..1" -- "1..1" Product
+OrderLine "1..1" -- "1..1" Order
+Supermarket "1..1" -- "1..*" Warehouse
+Warehouse "0..*" -- "1..1" Supermarket
+Order "1..1" -- "1..1" Invoice
+OrderLine "1..1" -- "1" DeliveryStatus
+
+@enduml

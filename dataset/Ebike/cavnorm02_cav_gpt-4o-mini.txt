@@ -1,0 +1,16 @@
+EBike: Frame String, DriveSystem String, Controller String
+Frame: Material String
+Wheel: Size String
+DriveSystem: Motor String
+Battery: StoredEnergy Integer
+Controller: State String, NextInspectionDate Date
+abstract ControllerVariant
+BasicController ISA ControllerVariant
+AdvancedController ISA ControllerVariant
+
+EBike 1..1 -- 2..* Wheel
+EBike 1..1 -- 1..1 Frame
+EBike 1..1 -- 1..1 DriveSystem
+EBike 1..1 -- 0..1 Battery
+DriveSystem 1..1 -- 1..1 Motor
+Controller 1..1 -- 0..1 Battery

@@ -1,0 +1,23 @@
+Bus: LineNumber Integer
+Line: Category String
+Trajectory: ApprovalStatus String, OperationalDate Date
+BusLine: Trajectories List<Trajectory>
+MENSO: Category String, MonthlyInvoice List<Invoice>
+Invoice: Amount Decimal, Discount Decimal
+User: HomeAddress String, OfficeAddress String, WorkingHours String
+TicketMachine: RegisteredTrips List<Trip>
+Trip: Time DateTime, Date Date, Line Line
+TownAuthority: Name String
+Company: Name String
+
+Bus 1..* -- 1..* Line
+Line 1..* -- 1..* Trajectory
+Trajectory 1..1 -- 1..1 BusLine
+BusLine 1..1 -- 1..1 Company
+MENSO 1..* -- 1..* User
+Invoice 1..* -- 1..1 MENSO
+User 1..1 -- 1..* Invoice
+TicketMachine 1..* -- 1..* Trip
+Trip 1..1 -- 1 TicketMachine
+Trajectory 1..* -- 0..1 TownAuthority
+Company 1..1 -- 1..* Trajectory

@@ -1,0 +1,57 @@
+@startuml
+
+class Company {
+  Name : String
+  Address : String
+}
+class Customer {
+  Name : String
+  VATNumber : String
+  HeadOfficeAddress : String
+  DeliveryAddresses : List<String>
+}
+class Product {
+  Name : String
+  StockQuantity : Integer
+}
+class Order {
+  OrderID : String
+  Customer : Customer
+  Status : String
+  InvoiceAmount : Currency
+}
+class OrderLine {
+  OrderLineID : String
+  Product : Product
+  QuantityOrdered : Integer
+  QuantityShipped : Integer
+  ShipmentStatus : String
+}
+class Shipment {
+  ShipmentID : String
+  DeliveryService : String
+  Status : String
+  DatePacked : Date
+  DateShipped : Date
+  DateReceived : Date
+}
+class Invoice {
+  InvoiceID : String
+  Amount : Currency
+  PaymentDate : Date
+}
+class Warehouse {
+  Name : String
+  Address : String
+}
+
+Company "1..1" -- "0..*" Customer
+Customer "1..1" -- "0..*" Order
+Order "1..1" -- "0..*" OrderLine
+OrderLine "1..1" -- "1..1" Product
+OrderLine "0..*" -- "0..*" Shipment
+Shipment "0..*" -- "0..*" Warehouse
+Customer "0..*" -- "0..*" Invoice
+Order "0..*" -- "0..*" Invoice
+
+@enduml

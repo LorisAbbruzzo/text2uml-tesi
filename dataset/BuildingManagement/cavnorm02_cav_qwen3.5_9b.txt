@@ -1,0 +1,27 @@
+WebPortal: VersionNumber String, URLAddress String
+Building: ID String, Name String, EnergyClass String, Address String, YearOfConstruction Integer, Owner User
+Entry: Name String, Content String, Unit String, IsPublic Boolean
+Image: FileName String, ProfilePhoto Boolean
+User: UserName String, EmailAddress String, Password String, AdminIDCardNumber String
+Administrator ISA User
+
+WebPortal 1..* -- 0..* Building
+Building 1..1 -- 0..* Entry
+Building 0..1 -- 0..* Image
+User 1..1 -- 0..* Building
+User 0..* -- 0..* Comment
+
+SearchForBuildings: Query String
+ViewBuildingDetails: BuildingID String
+AddEntryToBuilding: BuildingID String, EntryName String, EntryContent String, EntryUnit String
+PublishEntry: EntryID String
+DeleteComment: CommentID String
+CreateUserAccount: UserName String, EmailAddress String, Password String
+ActivateUser: UserID String
+SetAdminRights: UserID String
+
+SearchForBuildings <<include>> ViewBuildingDetails
+AddEntryToBuilding <<include>> PublishEntry
+ViewBuildingDetails <<include>> SearchForBuildings
+CreateUserAccount <<extend>> ActivateUser
+ActivateUser <<include>> SetAdminRights

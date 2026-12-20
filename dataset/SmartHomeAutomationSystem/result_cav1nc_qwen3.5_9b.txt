@@ -1,0 +1,45 @@
+@startuml
+
+class SmartHome {
+  Address : String
+  InfrastructureMap : Map<String,Object>
+  ActivityLog : List<ActivityRecord>
+}
+class Room {
+  Name : String
+  Owner : String
+}
+class SensorDevice {
+  DeviceID : String
+  Type : String
+  Location : Room
+}
+class ActuatorDevice {
+  DeviceID : String
+  Type : String
+  Location : Room
+}
+class SensorReading {
+  Value : Double
+  Timestamp : DateTime
+}
+class ControlCommand {
+  CommandName : String
+  Status : String
+  Timestamp : DateTime
+}
+class AutomationRule {
+  RuleID : String
+  Precondition : String
+  Action : Sequence<String>
+  IsActive : Boolean
+}
+class ActivityRecord {
+  RecordID : String
+  EntityType : String
+  EntityID : String
+  Timestamp : DateTime
+}
+
+
+@enduml

@@ -1,0 +1,13 @@
+User: ID String, Name String, Address String, Role Enum
+Role Enum: Regular, Business
+Song: Title String, Year Integer, Length Integer, Genre Enum
+Genre Enum: Single, Hit, Album
+Artist: Name String, DateOfBirth Date, URL String
+Album: TrackNumber Integer
+Musicmatic: User 1..*
+
+User ISA Musicmatic
+Song 1..1 -- 1 Artist
+Song 0..* -- 1 Album
+Album 1..* -- 1 Song
+User 0..* -- 1 Role

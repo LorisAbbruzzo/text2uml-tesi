@@ -1,0 +1,22 @@
+CLASSES
+Doctor: practitionerNumber String, signature Image, name String, address String, phoneNumber String
+Patient: healthNumber String, firstName String, lastName String, dateOfBirth Date, address String, phoneNumber String
+Requisition: validFrom Date
+Test: duration Time
+TestGroup
+Appointment: confirmationNumber String, date Date, startTime Time, endTime Time
+Lab: address String, businessHours String, registrationNumber String
+TestResult: result String, report
+RepetitionPattern: count Int, interval String
+RELATIONS
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 1..* Test
+TestGroup 1 -- 1..* Test
+Requisition 1 -- 0..* RepetitionPattern
+Test 1 -- 0..* RepetitionPattern
+Patient 1 -- 0..* Appointment
+Lab 1 -- 0..* Appointment
+Requisition 1 -- 0..* TestResult
+Test 1 -- 0..* TestResult
+END

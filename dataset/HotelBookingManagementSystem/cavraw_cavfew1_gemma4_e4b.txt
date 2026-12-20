@@ -1,0 +1,24 @@
+CLASSES
+Traveller: Name String, billingInfo String, travelPreferences List<String>
+Hotel: Name String, address String
+HotelChain: Name String
+City: Name String
+RoomType: Name String
+Booking: BookingID String, price Double, cityArea String, hotelRating Int, preferences List<String>, status String, cancellationDeadline Date
+PreliminaryBooking: BookingID String, price Double, cityArea String, hotelRating Int, preferences List<String>
+SpecialOffer: BookingID String, price Double
+CreditCardInfo: String
+BookingType: PrePaid, PaidAtHotel
+RELATIONS
+Traveller 1 -- 0..* Booking
+Traveller 1 -- 0..* PreliminaryBooking
+Hotel 1 -- 0..* RoomType
+Hotel 1 -- 0..* Booking
+HotelChain 1 -- 0..* Hotel
+City 1 -- 0..* Hotel
+Booking 1 -- 1..* CreditCardInfo
+Booking 1 -- 1..* BookingType
+PreliminaryBooking 1 -- 0..* SpecialOffer
+SpecialOffer 1 -- 1..* Booking
+Booking 1 -- 0..1 CancellationDeadline
+END

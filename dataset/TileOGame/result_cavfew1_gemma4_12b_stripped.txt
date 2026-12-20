@@ -1,0 +1,48 @@
+@startuml
+
+class Game {
+  GameID : String
+  Layout : String
+}
+class Board {
+  LayoutData : String
+}
+class Tile {
+  TileID : String
+  Color : String
+  IsHidden : Boolean
+  IsAction : Boolean
+  ActionTurns : Int
+}
+class ConnectionPiece {
+  PieceID : String
+}
+class ActionCard {
+  CardID : String
+  Instruction : String
+}
+class PlayingPiece {
+  PieceID : String
+  Color : String
+}
+class Player {
+  PlayerID : String
+  StartingPosition : String
+}
+class Die {
+  Value : Int
+}
+class Deck {
+  CardCount : Int
+}
+
+Game "1" -- "1..*" Board
+Board "1" -- "1..*" Tile
+Tile "1" -- "0..*" ConnectionPiece
+Game "1" -- "1..*" ActionCard
+Deck "1" -- "0..*" ActionCard
+Game "1" -- "0..*" Player
+Player "1" -- "1..1" PlayingPiece
+Player "0..*" -- "0..*" Die
+
+@enduml

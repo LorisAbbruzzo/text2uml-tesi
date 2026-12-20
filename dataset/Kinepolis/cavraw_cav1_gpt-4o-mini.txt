@@ -1,0 +1,16 @@
+CLASSES
+Kinepolis: 
+Cinema: Name String, Location String
+Theatre: Name String, Capacity Integer
+Show: DateTime StartTime, DateTime EndTime, Status String
+Copy: 
+Reservation: CustomerName String, SeatNumber String, PaymentStatus String
+Ticket: SeatNumber String, Issued Boolean
+RELATIONS
+Kinepolis 1..* -- 1..* Cinema
+Cinema 1..* -- 1..* Theatre
+Theatre 1..* -- 0..* Show
+Cinema 1..* -- 1..* Copy
+Show 0..* -- 0..* Reservation
+Show 1..* -- 0..* Ticket
+END

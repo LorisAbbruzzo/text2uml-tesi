@@ -1,0 +1,9 @@
+Student: Name String, Email String, StudentID String
+Course: CourseCode String, CourseName String, Credits Integer
+TeachingAssistant: Name String, Email String, TAID String
+Appointment: AppointmentID String, StartTime DateTime, Status String
+
+Student 1..* -- 0..* Appointment
+Course 1..* -- 0..* TeachingAssistant
+Course 1..* -- 0..* Student
+TeachingAssistant 1..* -- 0..* Appointment

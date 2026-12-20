@@ -1,0 +1,14 @@
+Hospital: 
+Patient: Name String, Symptoms String
+Doctor: Name String, Specialty String
+Illness: Name String, PriorityScore String
+Treatment: Description String, Stage Integer
+Consent: Status Boolean
+Stage: StageNumber Integer
+
+Patient 1..* -- 1..* Doctor
+Patient 1..* -- 0..* Treatment
+Illness 1..1 -- 0..* Treatment
+Treatment 1..1 -- 1..1 Consent
+Illness 1..1 -- 0..* Stage
+Treatment 1..1 -- 0..* Stage

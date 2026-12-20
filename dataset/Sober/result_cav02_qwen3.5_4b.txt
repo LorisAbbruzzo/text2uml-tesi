@@ -1,0 +1,43 @@
+@startuml
+
+class Sober {
+  Name : String
+  FoundedDate : Date
+}
+class Car {
+  OwnerName : String
+  CarType : String
+}
+class RideHailService {
+  StartTime : Time
+  EndTime : Time
+  PickupLocation : Location
+  DropOffLocation : Location
+  Duration : Duration
+  Distance : Distance
+  PassengerCount : Integer
+  Fee : Currency
+  RequestMethod : String
+  LeadCustomerName : String
+}
+class RideShareService {
+  StartTime : Time
+  EndTime : Time
+  PickupLocation : Location
+  DropOffLocation : Location
+  Duration : Duration
+  Distance : Distance
+  CustomerNames : String
+  NegotiatedFee : Currency
+}
+class AccidentRecord {
+  AccidentDate : Date
+  AccidentLocation : Location
+  DamageAmount : Currency
+}
+
+Car -- "1..*" RideHailService
+Car -- "1..*" RideShareService
+Car -- "1..*" AccidentRecord
+
+@enduml

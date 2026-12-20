@@ -1,0 +1,10 @@
+Airline: Name String, ParentAirline Airline
+Contract: ContractID String, DeliveryConditions String, LegalAspects String
+Acquisition: Model String, Price Double, Options List<String>, DeliveryDate Date
+Employee: Name String, EmployeeID String
+Salesperson ISA Employee
+Aircraft: SerialNumber String, Model String
+Airline 0..* -- 0..1 Airline
+Contract 1..1 -- 1..* Acquisition
+Contract 1..* -- 1..1 Salesperson
+Acquisition 1..1 -- 1..1 Aircraft

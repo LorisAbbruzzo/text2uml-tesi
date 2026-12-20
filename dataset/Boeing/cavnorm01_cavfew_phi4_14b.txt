@@ -1,0 +1,35 @@
+Here is the UML class diagram notation based on the provided specification text:
+
+```
+Aircraft: Model String, Price Double, DeliveryDate Date, Options String
+Acquisition: ContractNumber Int
+Contract: DeliveryConditions String, LegalAspects String
+AirlineCompany: Name String, MotherCompany AirlineCompany
+DemoAircraft: Model String
+Salesperson: Name String
+
+Contract 1 -- 0..* Acquisition
+Acquisition 1 -- 1 Aircraft
+AirlineCompany 0..1 -- 1..* AirlineCompany
+Contract 1 -- 0..* Salesperson
+Salesperson 0..* -- 0..* Contract
+```
+
+### Explanation:
+
+Classes and Attributes:
+Aircraft: Attributes include Model, Price, DeliveryDate, and Options.
+Acquisition: Contains a ContractNumber attribute.
+Contract: Includes DeliveryConditions and LegalAspects.
+AirlineCompany: Has a Name attribute and a self-referencing relationship to track mother-daughter relationships.
+DemoAircraft: Inherits from Aircraft (not explicitly shown in notation but implied by context).
+Salesperson: Contains a Name attribute.
+
+Relationships and Cardinalities:
+Contract to Acquisition: A contract can have multiple acquisitions (1 to many).
+Acquisition to Aircraft: Each acquisition is linked to exactly one aircraft (1 to 1).
+AirlineCompany to AirlineCompany: An airline can have zero or one mother company and can have multiple daughter companies (0..1 to 1..*).
+Contract to Salesperson: A contract can be managed by multiple salespersons over time, and a salesperson can manage multiple contracts (1 to many).
+Salesperson to Contract: A salesperson can manage multiple contracts (0..* to 0..*).
+
+This notation captures the relationships and attributes as described in the specification text.

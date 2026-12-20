@@ -1,0 +1,8 @@
+Driver: Name String, ID String
+Bus: LicencePlate String
+Route: Number String
+Shift: Time String
+
+Route 1..1 -- 0..* Bus
+Bus 1..1 -- 0..* Shift
+Driver 1..1 -- 0..* Shift

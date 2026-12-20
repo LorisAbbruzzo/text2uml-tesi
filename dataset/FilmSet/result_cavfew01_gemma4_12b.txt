@@ -1,0 +1,59 @@
+@startuml
+
+class Employee {
+  Name : String
+  SSN : String
+}
+class Actor {
+  Education : String
+}
+class Director {
+  AssistantName : String
+}
+class Technician {
+  FieldOfActivity : String
+}
+class Screenwriter {
+  Name : String
+  MostSuccessfulFilm : String
+}
+class Film {
+  Title : String
+  YearOfRelease : Int
+}
+class FilmSet {
+  Location : String
+}
+class Genre {
+  Thriller
+  Action
+  Horror
+  Comedy
+}
+class Novel {
+  Title : String
+  Author : String
+}
+class Concept
+class Screenplay {
+  Title : String
+  Version : String
+  Date : Date
+  NumberOfScenes : Int
+  Plot : String
+}
+class Report
+
+Employee <|-- Actor
+Employee <|-- Director
+Employee <|-- Technician
+Employee <|-- Screenwriter
+Film "0..*" -- "0..*" FilmSet
+Film "1" -- "0..*" Genre
+Screenwriter "1" -- "1..*" Screenplay
+Screenplay "0..*" -- "1..1" Novel
+Screenplay "0..*" -- "1..1" Concept
+Film "1" -- "1..1" Screenplay
+Actor "0..*" -- "0..*" Screenplay
+
+@enduml

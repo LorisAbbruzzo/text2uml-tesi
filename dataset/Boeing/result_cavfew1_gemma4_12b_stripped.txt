@@ -1,0 +1,32 @@
+@startuml
+
+class Aircraft {
+  Model : String
+  Price : Double
+  DeliveryDate : Date
+  Options : List<String>
+}
+class Airline {
+  Name : String
+}
+class Contract {
+  DeliveryConditions : String
+  LegalAspects : String
+}
+class Acquisition {
+  Model : String
+  Price : Double
+  DeliveryDate : Date
+  Options : List<String>
+}
+class Salesperson {
+  Name : String
+}
+
+Airline "1" -- "0..*" Contract
+Contract "1" -- "1..*" Acquisition
+Acquisition "1" -- "1..1" Aircraft
+Salesperson "1" -- "0..*" Contract
+Airline "0..*" -- "0..*" Airline
+
+@enduml

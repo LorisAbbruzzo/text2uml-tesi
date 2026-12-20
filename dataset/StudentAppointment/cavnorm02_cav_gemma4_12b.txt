@@ -1,0 +1,13 @@
+Student: ID String, Name String
+Course: CourseCode String, Title String
+TeachingAssistant: Name String, ID String
+Appointment: Date DateTime, Time Time
+Registration: RegistrationID String
+
+Student 1..* -- 1..* Course
+TeachingAssistant 1..* -- 1..* Course
+Student 1..1 -- 0..* Appointment
+TeachingAssistant 1..1 -- 0..* Appointment
+Appointment 0..* -- 1..1 Course
+Registration 0..* -- 1..1 Student
+Registration 0..* -- 1..1 Course

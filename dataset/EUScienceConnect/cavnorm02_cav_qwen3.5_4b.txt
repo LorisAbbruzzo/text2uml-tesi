@@ -1,0 +1,14 @@
+Researcher: PersonID String, Phone String, Keywords String, Institution Ref
+Institution: InstCode String, Name String
+Article: DOI String, Title String, AuthorCount Integer, Position List<String>, Reviewer String, CitationCount Integer, Type Enum
+PeerReview ISA Article
+TechnicalReport ISA Article
+Publisher: Name String
+Journal: JournalName String, ImpactFactor Float, Publisher Ref
+
+Researcher 1..* -- 0..* Institution
+Article 1..* -- 1..* Researcher
+PeerReview 1..* -- 1..* Reviewer
+TechnicalReport 1..1 -- 1..* Institution
+Publisher 1..* -- 1..* Journal
+Journal 1..* -- 1..* Publisher

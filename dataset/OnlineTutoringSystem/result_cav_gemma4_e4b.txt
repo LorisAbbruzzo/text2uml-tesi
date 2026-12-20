@@ -1,0 +1,41 @@
+@startuml
+
+class Student {
+  name : String
+  email : String
+}
+class Tutor {
+  name : String
+  email : String
+  bankAccount : String
+}
+class Subject {
+  name : String
+}
+class ExpertiseLevel {
+  name : String
+}
+class TutoringOffer {
+  hourlyPrice : Float
+  weeklyAvailability : String
+}
+class TutoringRequest {
+  targetDate : Date
+  targetTime : Time
+  requestedLevel : ExpertiseLevel
+}
+class TutoringSession {
+  sessionDate : Date
+  sessionTime : Time
+  price : Float
+}
+class Payment {
+  paymentMethod : String
+}
+class TutorOfTheMonth {
+  name : String
+  subject : Subject
+}
+
+
+@enduml

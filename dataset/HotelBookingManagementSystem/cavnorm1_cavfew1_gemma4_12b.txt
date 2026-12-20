@@ -1,0 +1,26 @@
+Traveller: Name String, BillingInfo String, TravelPreferences String, ReliabilityRating Double
+Hotel: Name String, Address String, Rating Int
+HotelChain: Name String
+RoomType: Type String, Capacity Int
+Offer: Price Double, CityArea String, KeyPreferences String, UniqueID String
+Booking: BookingID String, Status String, CancellationDeadline Date, IsPrePaid Boolean
+PreliminaryBooking: BookingID String
+FinalizedBooking: BookingID String
+SpecialOffer: Price Double, KeyPreferences String
+City: Name String
+CreditCard: Number String
+Confirmation: ConfirmationDate Date
+Compensation: Amount Double
+
+Traveller 1 -- 0..* Booking
+Traveller 1 -- 0..* CreditCard
+Hotel 1 -- 0..* RoomType
+Hotel 0..* -- 0..1 HotelChain
+Hotel 1 -- 0..* Offer
+City 1 -- 0..* Hotel
+Booking 1 -- 0..* Offer
+PreliminaryBooking ISA Booking
+FinalizedBooking ISA Booking
+FinalizedBooking 1 -- 0..1 Confirmation
+FinalizedBooking 1 -- 0..1 Compensation
+Offer 1 -- 0..* PreliminaryBooking

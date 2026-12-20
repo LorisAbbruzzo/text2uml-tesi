@@ -1,0 +1,16 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupVehicle: StorageSpace Double
+Route: Day String, StartTime Time, EndTime Time
+Employee: Name String
+Article: Description String, Quality String, Category String
+Category: Name String
+Delivery: DeliveryAddress String
+
+Resident 1 -- 0..* PickupRequest
+PickupVehicle 1 -- 0..* Route
+Route 1 -- 0..* PickupRequest
+Employee 0..* -- 0..* Article
+Article 1 -- 0..* Category
+Resident 1 -- 0..* Delivery
+Employee 0..* -- 0..* Delivery
+Delivery 1 -- 0..* Article

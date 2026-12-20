@@ -1,0 +1,57 @@
+To create a UML class diagram from the given specification text, we will follow the outlined steps:
+
+Extract Classes and Attributes:
+Person: FirstName String, LastName String, BirthDate Date
+Trainer: Diploma String
+Member: Inherits from Person
+Prospect: Inherits from Person
+Intern: Inherits from Trainer
+Center: Name String, Address String
+Room: Number Int, MaxCapacity Int
+Session: Date Date, StartTime Time
+GroupSession: Inherits from Session, Type String
+
+Extract Relations and Inheritance:
+Person ISA Trainer
+Person ISA Member
+Person ISA Prospect
+Trainer ISA Intern
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Member 0..* -- 0..* Session
+Trainer 0..* -- 0..* GroupSession
+GroupSession 1 -- 1 Trainer
+
+Assign Relations and Cardinality:
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Member 0..* -- 0..* Session
+Trainer 0..* -- 0..* GroupSession
+GroupSession 1 -- 1 Trainer
+
+Output the Notation:
+
+```plaintext
+Person: FirstName String, LastName String, BirthDate Date
+Trainer: Diploma String
+Member: Inherits from Person
+Prospect: Inherits from Person
+Intern: Inherits from Trainer
+Center: Name String, Address String
+Room: Number Int, MaxCapacity Int
+Session: Date Date, StartTime Time
+GroupSession: Type String
+
+Person ISA Trainer
+Person ISA Member
+Person ISA Prospect
+Trainer ISA Intern
+
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Member 0..* -- 0..* Session
+Trainer 0..* -- 0..* GroupSession
+GroupSession 1 -- 1 Trainer
+```
+
+This notation captures the classes, their attributes, and the relationships between them, including inheritance and cardinality.

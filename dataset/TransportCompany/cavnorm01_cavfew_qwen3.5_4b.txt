@@ -1,0 +1,22 @@
+Employee: Name String, SocialSecurityNumber String
+Planner: Name String, Username String, Password String, ActivityArea String
+AdministrativeStaff: Name String, Username String, Password String, ActivityArea String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlate String, Mileage Int
+RepairShop: Name String, Address String
+Order: CustomerName String, PickupAddress String, DeliveryAddress String, PartnerCompany String
+DriverAssignment: DriverName String, OrderNumber Int, VehicleNumber Int, StartDate Date, EndDate Date
+Repair: RepairShopName String, EmployeeName String, Duration Int, Cost Double
+
+Employee 1 -- 0..* Planner
+Employee 1 -- 0..* AdministrativeStaff
+Planner 1 -- 0..* Order
+AdministrativeStaff 1 -- 0..* Order
+Customer 1 -- 0..* Order
+Vehicle 1 -- 0..* DriverAssignment
+DriverAssignment 1 -- 0..* Order
+Order 1 -- 0..* Customer
+Order 1 -- 0..* PartnerCompany
+Order 1 -- 0..* DriverAssignment
+RepairShop 1 -- 0..* Repair
+Employee 1 -- 0..* Repair

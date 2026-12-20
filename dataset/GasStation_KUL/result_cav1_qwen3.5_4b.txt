@@ -1,0 +1,58 @@
+@startuml
+
+class GasStation {
+  Name : String
+  Location : String
+}
+class Customer {
+  Name : String
+  CreditCard : Boolean
+  FuelCard : Boolean
+  Status : Enum
+}
+class RefuelTurn {
+  Amount : Double
+  Date : Date
+}
+class Invoice {
+  TotalAmount : Double
+  DueDate : Date
+  Status : Enum
+}
+class Payment {
+  Amount : Double
+  Date : Date
+}
+class Pump {
+  PumpNumber : Integer
+  GasolineLevel : Double
+  ReorderLevel : Double
+  CriticalLevel : Double
+  Blocked : Boolean
+}
+class Nozzle {
+  PumpNumber : Integer
+  Occupied : Boolean
+}
+class GasType {
+  Type : String
+}
+class Reservoir {
+  Capacity : Double
+  CurrentVolume : Double
+}
+enum Status {
+  Active
+  Suspended
+  Blocked
+}
+
+GasStation "1..*" -- "0..*" Pump
+Customer "1..*" -- "0..*" RefuelTurn
+RefuelTurn "1..1" -- "1..1" Invoice
+Invoice "1..1" -- "0..*" Payment
+Pump "1..*" -- "0..*" Nozzle
+Nozzle "1..1" -- "1" Pump
+GasStation "1..*" -- "0..*" Customer
+
+@enduml

@@ -1,0 +1,13 @@
+Cinema: Name String, Town String
+Theatre: SeatCount Integer
+Show: StartTime DateTime, MovieID String
+MovieCopy: ID String
+Reservation: ReservationID String, CustomerName String, PaymentMethod String, SeatNumber String
+Ticket: TicketID String, SeatNumber String, ShowID String
+
+Cinema 1..* -- 0..* Theatre
+Theatre 1..1 -- 0..* Show
+Show 1..1 -- 0..* MovieCopy
+MovieCopy 1..1 -- 0..* Show
+Reservation 0..* -- 1..1 Show
+Ticket 0..* -- 1..1 Show

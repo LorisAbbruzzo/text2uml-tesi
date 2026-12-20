@@ -1,0 +1,19 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, EmailAddress String, PickupDescription String
+Vehicle: Capacity Float, Dimensions String, WeightLimit Float
+Driver: Name String, AvailableDays List<String>
+Route: Date Date, StartTime Time, EndTime Time
+PickupItem: Description String, Category String, RFIDTag String, Weight Float, Dimensions String
+DistributionCenter: Location String
+FoodBank: Location String
+ClientRequest: NeededCategories List<String>, DeliveryAddress String
+Employee: Name String
+Category: Name String
+
+Resident 1..* -- 0..* PickupItem
+PickupItem 1..1 -- 0..1 RFIDTag
+PickupItem 1..1 -- 0..1 Category
+Vehicle 1..1 -- 0..* Route
+Driver 1..1 -- 0..* Vehicle
+Route 1..1 -- 0..* PickupItem
+Employee 1..* -- 0..* ClientRequest
+ClientRequest 1..1 -- 0..* DeliveryAddress

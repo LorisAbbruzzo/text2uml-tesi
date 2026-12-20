@@ -1,0 +1,14 @@
+BusCompany: Name String
+Bus: LineNumber String
+Trajectory: ApprovalStatus String, IsOperational Boolean, IsSuspended Boolean
+Line: Category String, Price Double
+MensoTicket: ValidityPeriod String
+Invoice: Amount Double, Discount Double, Status String
+Trip: Time Date, Date Date, Line String
+
+BusCompany 1 -- 0..* Bus
+Bus 1 -- 0..* Trajectory
+Line 1 -- 0..* Trajectory
+MensoTicket 1 -- 0..* Invoice
+Trip 1 -- 0..* Invoice
+Invoice 0..* -- 0..* Trajectory

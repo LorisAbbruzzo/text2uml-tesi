@@ -1,0 +1,59 @@
+```plantuml
+@startuml
+
+class GameArea {
+    String Name
+}
+
+class GameElement {
+    long x
+    long y
+}
+
+class Shape {
+}
+
+class Object {
+}
+
+class Opponent {
+    int Lives
+}
+
+class Boss {
+}
+
+GameArea "1" -- "1..*" GameElement
+GameArea "1" -- "1" Boss
+GameElement <|-- Shape
+GameElement <|-- Object
+GameElement <|-- Opponent
+Shape "1" -- "0..*" Shape : connectedTo
+Opponent "1" -- "1" Boss
+
+@enduml
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - `GameArea` has a `String Name`.
+   - `GameElement` has `long x` and `long y`.
+   - `Shape` inherits from `GameElement`.
+   - `Object` inherits from `GameElement`.
+   - `Opponent` inherits from `GameElement` and has `int Lives`.
+   - `Boss` is a specific type of `Opponent`.
+
+2. **Relationships:**
+   - A `GameArea` consists of at least one `GameElement` and exactly one `Boss`.
+   - `GameElement` is a base class for `Shape`, `Object`, and `Opponent`.
+   - `Shape` can be connected to any number of other `Shapes`.
+   - `Opponent` has a special relationship with `Boss` as exactly one `Boss` is known to the `GameArea`.
+
+3. **Cardinality:**
+   - `GameArea` to `GameElement`: "1" to "1..*"
+   - `GameArea` to `Boss`: "1" to "1"
+   - `Shape` to `Shape`: "1" to "0..*"
+   - `Opponent` to `Boss`: "1" to "1"
+
+This UML diagram captures the relationships and attributes as described in the specification.

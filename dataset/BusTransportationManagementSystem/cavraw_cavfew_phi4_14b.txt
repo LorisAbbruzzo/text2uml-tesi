@@ -1,0 +1,60 @@
+To create a UML class diagram from the given specification text, we will follow the outlined steps:
+
+1. **Extract Classes and Attributes:**
+   - **City**: (No attributes specified)
+   - **BusRoute**: RouteNumber Int
+   - **Bus**: LicencePlate String
+   - **Driver**: Name String, ID Int, OnSickLeave Boolean
+   - **Shift**: (No attributes specified)
+   - **Assignment**: (No attributes specified)
+
+2. **Extract Relations and Inheritance:**
+   - A bus route is identified by a unique number.
+   - A bus is identified by its unique licence plate.
+   - A driver is assigned to a shift for a particular bus on a particular day.
+   - A bus serves at most one route per day.
+   - Several buses may be assigned to a route per day.
+   - A driver can be assigned to multiple shifts per day.
+   - A driver or bus can be on sick leave or in the repair shop, respectively.
+
+3. **Assign Relations to Classes:**
+   - **BusRoute** 1 -- 0..* Assignment
+   - **Bus** 1 -- 0..* Assignment
+   - **Driver** 1 -- 0..* Assignment
+   - **Shift** 1 -- 0..* Assignment
+   - **Assignment** 1 -- 1 BusRoute
+   - **Assignment** 1 -- 1 Bus
+   - **Assignment** 1 -- 1 Driver
+   - **Assignment** 1 -- 1 Shift
+
+4. **Add Cardinality to Relations:**
+   - **BusRoute** 1 -- 0..* Assignment
+   - **Bus** 1 -- 0..* Assignment
+   - **Driver** 1 -- 0..* Assignment
+   - **Shift** 1 -- 0..* Assignment
+   - **Assignment** 1 -- 1 BusRoute
+   - **Assignment** 1 -- 1 Bus
+   - **Assignment** 1 -- 1 Driver
+   - **Assignment** 1 -- 1 Shift
+
+5. **Output the Notation:**
+
+```
+City
+BusRoute: RouteNumber Int
+Bus: LicencePlate String
+Driver: Name String, ID Int, OnSickLeave Boolean
+Shift
+Assignment
+
+BusRoute 1 -- 0..* Assignment
+Bus 1 -- 0..* Assignment
+Driver 1 -- 0..* Assignment
+Shift 1 -- 0..* Assignment
+Assignment 1 -- 1 BusRoute
+Assignment 1 -- 1 Bus
+Assignment 1 -- 1 Driver
+Assignment 1 -- 1 Shift
+``` 
+
+This notation captures the classes, their attributes, and the relationships between them, including cardinality, as described in the specification text.

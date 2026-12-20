@@ -1,0 +1,23 @@
+CLASSES
+GameDesigner
+BoardGame: Name String
+GameBoard: Layout String
+Tile: Color String, Hidden Boolean, Visited Boolean
+ConnectionPiece
+ActionCard: Type String
+DeckOfActionCards: NumberOfCards Int
+Player: Color String
+PlayingPiece: Color String
+Die: Sides Int
+RELATIONS
+GameDesigner 1 -- 1 BoardGame
+BoardGame 1 -- 0..* GameBoard
+GameBoard 1 -- 0..* Tile
+Tile 0..1 -- 1..1 ConnectionPiece
+Tile 0..* -- 0..1 ActionCard
+DeckOfActionCards 1 -- 32 ActionCard
+Player 1 -- 1 PlayingPiece
+PlayingPiece 1 -- 1 Tile
+GameBoard 1 -- 0..* Player
+GameBoard 1 -- 0..* Die
+END

@@ -1,0 +1,10 @@
+ResearchGroup: Name String, Department String
+Department: Name String
+Researcher: Name String, ResearchGroup Ref
+WorkPackage: Name String, ResearchGroup Ref
+Project: Name String, WorkPackage Ref
+
+ResearchGroup 1..* -- 0..* Department
+Researcher 1..1 -- 1..* ResearchGroup
+WorkPackage 1..1 -- 1..* ResearchGroup
+Project 1..* -- 1..* WorkPackage

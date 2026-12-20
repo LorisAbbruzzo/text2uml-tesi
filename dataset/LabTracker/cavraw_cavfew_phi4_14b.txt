@@ -1,0 +1,25 @@
+```plaintext
+Doctor: PractitionerNumber Int, Signature Image, FullName String, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidFromDate Date, Signature Image
+Test: Duration Int, Group String, RepeatTimes Int, RepeatInterval String
+Appointment: ConfirmationNumber Int, Date Date, StartTime Time, EndTime Time, ChangeCancellationFee Double
+Lab: Address String, BusinessHours String, RegistrationNumber Int
+RequisitionLine: Test Group String
+AppointmentConfirmation: ConfirmationNumber Int, Date Date, StartTime Time, EndTime Time, Lab RegistrationNumber Int
+
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 0..* RequisitionLine
+RequisitionLine 1 -- 0..* Test
+Doctor 1 -- 0..* Test
+Patient 0..* -- 1 Appointment
+Appointment 1 -- 1 Lab
+Appointment 1 -- 0..* AppointmentConfirmation
+Lab 1 -- 0..* BusinessHours
+Requisition 1 -- 0..* Appointment
+Appointment 0..* -- 1 Patient
+Appointment 0..* -- 1 Requisition
+```
+
+This notation captures the classes, attributes, and relationships described in the specification text, with appropriate multiplicities assigned to each relationship.

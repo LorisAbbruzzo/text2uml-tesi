@@ -1,0 +1,22 @@
+Car
+Customer: Name String
+RideHailing: Fee Double, RideDuration Time, Distance Double, NumberPassengers Int, FeeType String
+RideSharing: Fee Double, RideDuration Time, Distance Double, NumberCustomers Int
+Accident: AccidentDate Date, Location String, DamageAmount Double
+SoberApp
+HandWaving
+Taxi
+selfDrivingCar
+CarOwner
+RideRequest
+RideHailing ISA RideRequest
+RideSharing ISA RideRequest
+
+Customer 1 -- 0..* RideRequest
+CarOwner 1 -- 0..* Car
+Car 1 -- 0..* RideRequest
+RideRequest 1 -- 0..* Accident
+RideHailing 1 -- 0..* Customer
+RideSharing 1 -- 0..* Customer
+RideRequest 1 -- 0..1 SoberApp
+RideRequest 1 -- 0..1 HandWaving

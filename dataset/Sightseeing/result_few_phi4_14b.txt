@@ -1,0 +1,35 @@
+```plantuml
+@startuml
+
+class City {
+    String Name
+    Int NumberOfInhabitants
+}
+class Attraction {
+    String Name
+    String Address
+}
+class GuidedTour {
+    Int Duration
+    Int NumberOfVisitors
+}
+class Visitor {
+    String Name
+}
+class Guide {
+    String Name
+}
+class Discount {
+    Double Amount
+}
+
+City "1" -- "0..*" Attraction
+Attraction "1" -- "0..*" GuidedTour
+GuidedTour "1" -- "0..20" Visitor
+Visitor "0..*" - "0..*" Discount
+GuidedTour "1" -- "1" Guide
+
+@enduml
+```
+
+This UML diagram represents the relationships and attributes described in the specification text. Each class has its attributes, and the relationships between classes are defined with appropriate cardinalities.

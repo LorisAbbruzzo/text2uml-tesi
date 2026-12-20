@@ -1,0 +1,19 @@
+Game
+Designer
+Player: Color String
+Board
+Tile
+ConnectionPiece
+ActionCard: Type String
+Deck
+Die
+Game 1..1 -- 1..1 Designer
+Game 1..1 -- 1..* Player
+Board 1..1 -- 1..1 Game
+Tile 1..* -- 0..1 Tile
+Tile 0..1 -- 1..1 Board
+ConnectionPiece 0..1 -- 1..1 Tile
+ConnectionPiece 0..1 -- 1..1 Tile
+ActionCard 1..* -- 1..1 Deck
+Player 1..1 -- 1..1 Die
+Tile 0..1 -- 1..1 ActionCard

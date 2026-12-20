@@ -1,0 +1,52 @@
+```plantuml
+@startuml
+
+class Patient {
+    String Name
+}
+
+class Doctor {
+    String Name
+}
+
+class Illness {
+    String Name
+    String PriorityScore
+}
+
+class Treatment {
+    String Name
+    Int Stage
+}
+
+class Consent {
+    Date SignedDate
+}
+
+Patient "1" -- "0..*" Doctor
+Patient "1" -- "0..*" Treatment
+Illness "1" -- "0..*" Treatment
+Doctor "1" -- "0..*" Treatment
+Consent "1" -- "0..*" Treatment
+
+@enduml
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **Patient**: Represents a patient with a `Name`.
+   - **Doctor**: Represents a doctor with a `Name`.
+   - **Illness**: Represents an illness with a `Name` and `PriorityScore`.
+   - **Treatment**: Represents a treatment with a `Name` and `Stage`.
+   - **Consent**: Represents a consent form with a `SignedDate`.
+
+2. **Relationships:**
+   - A **Patient** can be assigned to one or more **Doctors**.
+   - A **Patient** can have one or more **Treatments**.
+   - An **Illness** can have multiple **Treatments**.
+   - A **Doctor** can be responsible for multiple **Treatments**.
+   - A **Consent** is associated with one or more **Treatments**.
+
+3. **Cardinality:**
+   - The relationships are bi-directional with appropriate cardinalities based on the specification. For example, a patient can have multiple treatments, and a treatment can be associated with multiple patients.

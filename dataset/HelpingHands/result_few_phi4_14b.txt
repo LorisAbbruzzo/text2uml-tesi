@@ -1,0 +1,71 @@
+```plantuml
+@startuml
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String Email
+    String ItemDescription
+}
+
+class PickupRoute {
+    Date ScheduledDate
+    String VehicleId
+}
+
+class Vehicle {
+    String VehicleId
+    Int StorageCapacity
+}
+
+class VolunteerDriver {
+    String Name
+    List<String> AvailableDays
+}
+
+class Pickup {
+    Int PickupNumber
+    Date PickupTime
+}
+
+class DistributionCenter {
+    String Location
+}
+
+class SecondHandArticle {
+    String Description
+    String Category
+    String RFIDTag
+}
+
+class NonPerishableFood {}
+
+class FoodBank {}
+
+class Client {
+    String Name
+    String HomeAddress
+    List<String> NeededCategories
+}
+
+class Delivery {
+    Date DeliveryTime
+}
+
+Resident "1" -- "0..*" Pickup
+Pickup "1" -- "1" Vehicle
+Vehicle "1" -- "0..*" VolunteerDriver
+PickupRoute "1" -- "0..*" Pickup
+VolunteerDriver "1" -- "0..*" PickupRoute
+Pickup "1" -- "1" DistributionCenter
+DistributionCenter "1" -- "0..*" SecondHandArticle
+DistributionCenter "1" -- "0..*" NonPerishableFood
+NonPerishableFood "1" -- "1" FoodBank
+Client "1" -- "0..*" Delivery
+SecondHandArticle "1" -- "0..*" Delivery
+
+@enduml
+```
+
+This UML diagram represents the Helping Hands Store (H2S) system based on the provided specification text. It includes classes for residents, pickup routes, vehicles, volunteer drivers, pickups, distribution centers, second-hand articles, non-perishable foods, food banks, clients, and deliveries. The relationships and cardinalities are defined according to the described interactions and processes.

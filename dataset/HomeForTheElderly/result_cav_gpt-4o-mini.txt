@@ -1,0 +1,24 @@
+@startuml
+
+class Category {
+  Price : Decimal
+}
+class Inhabitant {
+  Name : String
+  RegistrationDate : Date
+  AssessmentResults : String
+}
+class Stay {
+  StartDate : Date
+  EndDate : Date
+  IsActive : Boolean
+}
+
+Category "1..1" -- "0..*" Bed
+Room "1..1" -- "0..*" Bed
+Department "1..*" -- "0..*" Room
+Home "1..1" -- "1..*" Department
+Inhabitant "0..*" -- "0..*" Stay
+Stay "1..1" -- "1..1" Category
+
+@enduml

@@ -1,0 +1,14 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+Vehicle: ID String, StorageCapacity Integer, Dimensions String, WeightLimit Integer
+Driver: Name String, AvailableDays List<String>
+Route: Day Date, VehicleID String, ScheduleStartTime Time, ScheduleEndTime Time
+Article: RFIDTag String, Category String, Description String, Weight Integer, Dimensions String
+Client: Name String, Address String, NeededCategories List<String>
+Delivery: ArticleID String, ClientID String, DeliveryTime Time
+
+Resident 1..* -- 0..* Route
+Vehicle 1..1 -- 1..* Route
+Driver 1..1 -- 1..* Vehicle
+Route 1..1 -- 0..* Article
+Article 1..1 -- 0..* Client
+Client 1..* -- 0..* Delivery

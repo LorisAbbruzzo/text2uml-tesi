@@ -1,0 +1,20 @@
+Cinema: Name String
+Theatre: Name String
+Movie: Title String
+Show: StartTime Time, Duration Time
+Copy: Location String
+Reservation: PaymentMethod PaymentMethod, CancellationDeadline Time
+Ticket: SeatNumber Int
+Customer: Name String
+CreditCard: CardNumber String
+
+Cinema 1 -- 1..* Theatre
+Theatre 1 -- 1..* Show
+Show 1 -- 1..* Copy
+Copy 1 -- 1..* Theatre
+Show 1 -- 0..* Reservation
+Show 1 -- 0..* Ticket
+Customer 1 -- 0..* Reservation
+Customer 1 -- 0..* Ticket
+Reservation 1 -- 1 CreditCard
+Ticket 0..* -- 1 Theatre

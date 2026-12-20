@@ -1,0 +1,40 @@
+@startuml
+
+class Home{ String Name }
+class Department{ String Name }
+class Room{ String RoomNumber }
+class Bed{ String BedNumber }
+class Category{ String Name, Double Price }
+class Stay{ String StayType, Date StartDate, Date EndDate, Boolean IsSuspended, Double Discount }
+class Inhabitant{ String Name, String ID }
+class Registration{ Date RegistrationDate, String Status }
+class Question{ String Text }
+class Assessment{ String Result, Date AssessmentDate }
+class WaitingList{ Integer Position }
+class Proposal{ Date ProposalDate, Boolean IsAccepted }
+class Invoice{ Double Amount, Double OutstandingAmount, String Status }
+class CreditNote{ Double Amount }
+
+Stay "1..1" -- "0..*" Inhabitant
+Stay "1..1" -- "1..1" Category
+Bed "1..1" -- "1..1" Category
+Bed "1..1" -- "0..*" Inhabitant
+Room "1..1" -- "1..*" Bed
+Department "1..1" -- "1..*" Room
+Home "1..1" -- "1..*" Department
+Inhabitant "1..1" -- "1..*" Registration
+Registration "1..1" -- "1..*" Question
+Inhabitant "1..1" -- "1..*" Assessment
+Assessment "1..1" -- "1..1" Stay
+Inhabitant "1..1" -- "0..*" WaitingList
+WaitingList "1..1" -- "1..1" Stay
+Inhabitant "1..1" -- "0..*" Proposal
+Proposal "1..1" -- "1..1" Stay
+Stay "1..1" -- "0..*" Invoice
+Invoice "1..1" -- "0..*" CreditNote
+
+Stay <|-- RestHome
+Stay <|-- RestNursingHome
+Stay <|-- ServiceFlat
+
+@enduml

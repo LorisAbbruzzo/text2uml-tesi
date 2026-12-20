@@ -1,0 +1,15 @@
+@startuml
+
+class Company { String Name }
+class Customer { String Address, String VATNumber, String HeadOfficeAddress }
+class Product { String Name, Integer CurrentStock }
+class Order { String OrderID, Date PaymentDate, Date ShippedDate }
+class OrderLine { String LineID, Integer QuantityOrdered, Boolean IsShipped }
+class Delivery { String TrackingNumber, String Status, String DeliveryService, String ReceivedDate }
+
+Company "1" *-- "*" Customer
+Customer "1" *-- "*" Order
+Order "1" *-- "*" OrderLine
+OrderLine "1" -- "0..*" Delivery
+
+@enduml

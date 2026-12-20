@@ -1,0 +1,24 @@
+@startuml
+
+class House {
+  Address : String
+  BuildingMaterial : String
+}
+class Basement {
+  Size : String
+  Name : String
+}
+class Company {
+  Name : String
+  Address : String
+}
+class JobLog {
+  Hours : Integer
+  Price : Double
+}
+
+Basement <|-- EarthBasement
+Basement <|-- ConcreteBasement
+House <|-- SemiDetachedHouse
+
+@enduml

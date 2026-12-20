@@ -1,0 +1,20 @@
+Sensor: vendorId String, description String, unit Unit
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor
+Room: description String
+Apartment: address String
+Value: timestamp DateTime, value Float
+SensorController:
+Unit: CELSIUS | WATT
+SensorController 1..* -- 1..* Sensor
+SensorController 1..1 -- 1..* Apartment
+Apartment 1..* -- 1..* Room
+Sensor 1..1 -- 1..* Room
+Sensor 1..* -- 0..* Value
+SensorController 1..* -- 0..* Inhabitant
+Inhabitant: username String, password String
+Inhabitant 1..* -- 0..* Sensor
+SensorController 1..* -- 1..* Threshold
+Sensor 1..1 -- 0..* Threshold
+EMonitor:
+SensorController 1..1 -- 0..* EMonitor

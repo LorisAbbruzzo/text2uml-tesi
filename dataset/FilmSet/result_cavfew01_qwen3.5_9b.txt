@@ -1,0 +1,44 @@
+@startuml
+
+class Employee {
+  Name : String
+  SocialSecurityNumber : String
+}
+class Director {
+  AssistantName : String
+}
+class Actor {
+  Education : String
+  OscarWinner : Boolean
+}
+class Technician {
+  FieldOfActivity : String
+}
+class FilmSet {
+  Location : String
+}
+class Film {
+  Title : String
+  ReleaseYear : Int
+  Genre : String
+}
+class Screenwriter {
+  MostSuccessfulFilmTitle : String
+}
+class Screenplay {
+  Version : String
+  Date : String
+  NumberOfScenes : Int
+  Plot : String
+  BasedOnType : String
+}
+class Novel {
+  Title : String
+  Author : String
+}
+class Concept
+class CashTurn
+
+Employee <|-- CreativeEmployee
+
+@enduml

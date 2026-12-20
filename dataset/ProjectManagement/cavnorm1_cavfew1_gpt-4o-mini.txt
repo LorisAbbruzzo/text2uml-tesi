@@ -1,0 +1,9 @@
+ResearchGroup: Name String
+Researcher: Name String, Email String
+Project: Title String, StartDate Date, EndDate Date
+WorkPackage: Title String
+Department: Name String
+ResearchGroup 1 -- 0..* WorkPackage
+ResearchGroup 1 -- 0..* Researcher
+Researcher 1 -- 0..* WorkPackage
+Department 1 -- 0..* ResearchGroup

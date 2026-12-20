@@ -1,0 +1,11 @@
+Employee: Name String
+HeadCoach ISA Employee
+Director ISA Employee
+Scout ISA Employee
+PlayerProfile: TargetPosition String, Attributes Map
+Player: Name String, Attributes Map
+LongList: Player
+ScoutingAssignment: Player, PlayerProfile
+ScoutingReport: Player, Pros String, Cons String, Recommendation String
+ShortList: Player
+Offer: Player

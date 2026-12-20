@@ -1,0 +1,23 @@
+Doctor: practitionerNumber String, name String, address String, phoneNumber String, signature Image
+Patient: healthNumber String, firstName String, lastName String, dateOfBirth Date, address String, phoneNumber String
+Requisition: validityDate Date, repetitionCount Integer, repetitionInterval RepetitionInterval
+Test: duration Integer
+Appointment: confirmationNumber String, appointmentDate Date, startTime Time, endTime Time
+Lab: address String, businessHours BusinessHours, registrationNumber String
+RepetitionInterval: Weekly, Monthly, HalfYearly, Yearly
+TestGroup: name String
+TestType: TestTypeEnum
+TestTypeEnum: BloodTest, UltrasoundExamination, UrineSample, StoolSample
+Doctor 1..* -- 0..* Requisition
+Patient 1..* -- 0..* Requisition
+Requisition 1..* -- 1..* Test
+TestGroup 1..* -- 1..* Test
+Test 1..* -- 1..* TestGroup
+Patient 1..* -- 0..* Appointment
+Lab 1..* -- 0..* Appointment
+Requisition 1..* -- 0..* Appointment
+Test 1..* -- 0..* TestType
+Lab 1..* -- 0..* Test
+TestTypeEnum 0..* -- 1..* Test
+BusinessHours: startTime Time, endTime Time
+Lab 1..* -- 0..* BusinessHours

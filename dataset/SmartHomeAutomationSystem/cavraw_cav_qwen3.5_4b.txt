@@ -1,0 +1,26 @@
+SmartHome: Address String, Owner Reference SmartHomeOwner
+Room: Name String, SensorCount Integer, ActuatorCount Integer
+SensorDevice: DeviceId String, Type String, ReadingList Reading
+ActuatorDevice: DeviceId String, Type String, CommandList Command
+SHAS: InfrastructureMap Map, ActivityLog Log
+SmartHomeOwner: Name String, AutomationRuleSet RuleSet
+AutomationRule: Precondition BooleanExpression, Action Sequence, Status Enum(Active, Inactive)
+BooleanExpression: Operator Enum(AND, OR, NOT), Term List AtomicTerm
+AtomicTerm: ReferenceType Enum(Room, SensorDevice, ActuatorDevice, Reading, Command)
+Sequence: CommandList List(Command)
+Reading: Value Double, Timestamp DateTime
+Command: Type String, Status Enum(Requested, Completed, Failed), Timestamp DateTime
+RuleSet: RuleList List(AutomationRule)
+
+SmartHome 1..* Room
+Room 0..* SensorDevice
+Room 0..* ActuatorDevice
+SensorDevice 1..1 Reading
+ActuatorDevice 1..* Command
+SHAS 1..* SmartHome
+SHAS 1..* ActivityLog
+SmartHomeOwner 1..* SmartHome
+SmartHomeOwner 1..* AutomationRule
+AutomationRule 0..* AtomicTerm
+AutomationRule 1..* Sequence
+AutomationRule 0..* AutomationRule

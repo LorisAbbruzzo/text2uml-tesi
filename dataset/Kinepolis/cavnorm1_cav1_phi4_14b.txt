@@ -1,0 +1,18 @@
+Kinepolis: Name String
+Cinema: Name String, Location String
+Theatre: Name String
+Show: Title String, StartTime DateTime, Movie String
+MovieCopy: Movie String, Location Cinema
+Reservation: StartTime DateTime, Customer String, SeatNumber Integer, CreditCardNumber String
+Ticket: Show Show, SeatNumber Integer
+Program: WeekStart DateTime, Shows List<Show>
+Display: AvailableSeats Integer
+
+Kinepolis 1..* -- 1..* Cinema
+Cinema 1..* -- 1..* Theatre
+Cinema 1..* -- 1..* MovieCopy
+MovieCopy 1..1 -- 1..* Show
+Show 1..* -- 1..* Reservation
+Show 1..* -- 1..* Ticket
+Cinema 1..* -- 1..* Program
+Theatre 1..1 -- 1 Display

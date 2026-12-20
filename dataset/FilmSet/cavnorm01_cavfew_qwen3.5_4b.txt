@@ -1,0 +1,20 @@
+Screenplay: Title String, Version String, Date String, NumberOfScenes Int, Plot String
+Novel: Title String, Author String
+Concept
+Film: Title String, ReleaseYear Int, Genre String
+Genre: Thriller, Action, Horror, Comedy
+Director: Name String, IsOscarWinner Boolean
+Actor: Name String, Education String, IsOscarWinner Boolean
+Screenwriter: Name String, MostSuccessfulFilm String
+Technician: FieldOfActivity String
+FilmSet: Location String
+Role
+
+Screenplay 1 -- 0..* Film
+Film 1 -- 0..* FilmSet
+Director 1 -- 0..* Film
+Actor 1 -- 0..* Film
+Screenwriter 1 -- 0..* Screenplay
+Screenplay 1 -- 0..* Novel
+Screenplay 1 -- 0..* Concept
+Film 1 -- 0..* Role

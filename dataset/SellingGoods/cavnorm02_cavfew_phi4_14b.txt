@@ -1,0 +1,26 @@
+To create a UML class diagram from the given specification text, we will follow the steps outlined in the prompt. Here's the notation output:
+
+### Classes and Attributes
+
+Customer: Address String, VATNumber String
+Product: Name String, StockLevel Int
+Order: OrderDate Date
+OrderLine: Quantity Int
+Payment: PaymentDate Date
+Delivery: DeliveryDate Date
+Warehouse: Address String
+Invoice: InvoiceDate Date
+Shipment: Status String
+
+### Relations and Cardinalities
+
+Customer 1 -- 0..* Order
+Order 1 -- 0..* OrderLine
+OrderLine 1 -- 1 Product
+Order 1 -- 0..1 Payment
+Order 1 -- 0..1 Delivery
+Customer 1 -- 0..* Warehouse
+Order 1 -- 0..* Shipment
+Shipment 1 -- 0..* OrderLine
+
+This notation captures the evolving requirements from STEP 1 to STEP 4, including the addition of warehouses, invoices, and shipment tracking.

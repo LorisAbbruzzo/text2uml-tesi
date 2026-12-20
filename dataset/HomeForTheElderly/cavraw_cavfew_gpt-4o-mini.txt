@@ -1,0 +1,17 @@
+Department: Name String
+Room: Number Int
+Bed: Category String
+Inhabitant: Name String, RegistrationDate Date, OutstandingAmount Double
+Category: Type String, Price Double
+Stay: Type String, StartDate Date, EndDate Date, Status String
+Proposal: Status String, ProposalDate Date
+Invoice: AmountDue Double, PaidStatus String
+
+Department 1 -- 0..* Room
+Room 1 -- 0..* Bed
+Inhabitant 1 -- 1..* Bed
+Category 1 -- 0..* Bed
+Inhabitant 0..* -- 0..* Stay
+Stay 1 -- 1..* Invoice
+Proposal 1 -- 0..1 Stay
+Stay 1 -- 0..* Proposal

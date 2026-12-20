@@ -1,0 +1,14 @@
+Event: Occasion String, LocationName String, LocationAddress String, StartDateTime Date, EndDateTime Date
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String
+Task: TaskDescription String
+Location
+
+Event 1 -- 0..* Organizer
+Event 1 -- 0..* Attendee
+Organizer 1 -- 0..* Event
+Attendee 1 -- 0..* Event
+Organizer 1 -- 0..* Task
+Attendee 1 -- 0..* Task
+Task 1 -- 0..* Organizer
+Task 1 -- 0..* Attendee

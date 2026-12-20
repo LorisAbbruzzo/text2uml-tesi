@@ -1,0 +1,15 @@
+CLASSES
+Car
+Customer: Name String
+SoberApp
+RideHailing
+RideSharing
+Accident
+Ride
+RELATIONS
+Customer 1 -- 0..* Ride
+Car 1 -- 0..* Ride
+RideHailing 1 -- 0..* Ride
+RideSharing 1 -- 0..* Ride
+Ride 1 -- 0..* Accident
+END

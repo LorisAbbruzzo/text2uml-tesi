@@ -1,0 +1,33 @@
+CLASSES
+SmartHomeAutomationSystem
+SmartHome: PhysicalAddress String
+Room
+SensorDevice: DeviceIdentifier String
+ActuatorDevice: DeviceIdentifier String
+SensorReading: MeasuredValue String, Timestamp Date
+ControlCommand: Command String, Timestamp Date, Status String
+ActivityLog
+AutomationRule: Precondition String, Action List<String>
+Owner
+Alert
+RelationalTerm
+BooleanOperator: AND, OR, NOT
+ComplexRuleHierarchy
+TriggeredRuleEvent: Timestamp Date
+
+RELATIONS
+SmartHomeAutomationSystem 1..* -- 1..* SmartHome
+SmartHome 1..* -- 1..* Room
+Room 0..* -- 1..* SensorDevice
+Room 0..* -- 1..* ActuatorDevice
+SensorDevice 1..1 -- 1..* SensorReading
+ActuatorDevice 1..1 -- 1..* ControlCommand
+SmartHomeAutomationSystem 1..* -- 1..* ActivityLog
+SmartHomeAutomationSystem 1..* -- 1..* AutomationRule
+Owner 1..* -- 1..* AutomationRule
+AutomationRule 0..* -- 0..* AutomationRule
+AutomationRule 1..1 -- 1..* RelationalTerm
+RelationalTerm 0..* -- 0..* BooleanOperator
+AutomationRule 1..1 -- 1..* ComplexRuleHierarchy
+SmartHomeAutomationSystem 1..* -- 1..* TriggeredRuleEvent
+END

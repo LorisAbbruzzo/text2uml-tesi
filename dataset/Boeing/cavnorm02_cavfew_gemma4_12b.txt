@@ -1,0 +1,15 @@
+AirlineCompany: Name String
+Aircraft: Model String, Price Double, DeliveryDate Date
+SalesAgreement: AgreementID String
+Contract: ContractID String, DeliveryConditions String, LegalAspects String
+Acquisition: AcquisitionID String, Options String, Customizations String
+Employee: Name String
+Salesperson ISA Employee
+
+AirlineCompany 0..* -- 0..* AirlineCompany
+AirlineCompany 1 -- 0..* Contract
+Contract 1 -- 0..* Acquisition
+Acquisition 1 -- 1 Acquisition
+Acquisition 1 -- 1 Aircraft
+Contract 0..* -- 0..1 Employee
+SalesAgreement 1 -- 0..* Contract

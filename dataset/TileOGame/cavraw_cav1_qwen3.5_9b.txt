@@ -1,0 +1,18 @@
+CLASSES
+Game: Title String, Designer String, Status String
+Tile: Color String, Position String, IsHidden Boolean, IsAction Boolean, Visited Boolean
+ConnectionPiece: Type String
+ActionCard: Instruction String
+Player: Name String, CurrentPosition Tile
+Deck: ActionCards List<ActionCard>
+Board: Tiles List<Tile>, Connections List<ConnectionPiece>
+abstract GamePhase: PhaseType String
+RELATIONS
+Game 1..1 -- 1..* Player
+Game 1..1 -- 1..* Tile
+Game 1..1 -- 1..* ConnectionPiece
+Game 1..1 -- 1..* Deck
+Tile 0..1 -- 0..1 ConnectionPiece
+Player 1..1 -- 0..1 CurrentPosition
+Deck 1..1 -- 32 ActionCard
+END

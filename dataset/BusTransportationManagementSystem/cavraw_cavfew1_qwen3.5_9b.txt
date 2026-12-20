@@ -1,0 +1,12 @@
+CLASSES
+Driver: Name String, SickLeave Boolean, ID String
+Bus: LicencePlate String, InRepairShop Boolean
+Route: RouteNumber Int
+Shift
+Assignment
+RELATIONS
+Driver 0..* -- 0..* Assignment
+Bus 0..* -- 0..* Assignment
+Route 1 -- 0..* Assignment
+Shift 1 -- 0..* Assignment
+END

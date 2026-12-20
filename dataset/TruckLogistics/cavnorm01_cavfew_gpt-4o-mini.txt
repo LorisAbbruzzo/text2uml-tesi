@@ -1,0 +1,12 @@
+Location: Address String
+Driver: FirstName String, LastName String
+Vehicle: VehicleNumber String
+Truck: Weight Double
+Car: Seats Int
+Van
+Order: ExecutionDate Date
+
+Driver 0..* -- 0..1 Vehicle
+Order 1..* -- 1..1 Driver
+Order 1 -- 1..1 Location
+Order 1 -- 1..1 Location

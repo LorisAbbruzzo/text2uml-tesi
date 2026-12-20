@@ -1,0 +1,12 @@
+ResearchGroup: Name String, Department String  
+Researcher: Name String  
+Project: Title String  
+WorkPackage: Title String  
+
+ResearchGroup 1 -- 1..* Researcher  
+ResearchGroup 1 -- 0..* WorkPackage  
+Project 1 -- 0..* WorkPackage  
+WorkPackage 1 -- 1..* ResearchGroup  
+Researcher 0..* -- 0..* WorkPackage  
+
+This notation captures the relationships and attributes described in the specification text for research project management. Each class is defined with its attributes, and relationships are established with appropriate multiplicities to reflect the described interactions and constraints.

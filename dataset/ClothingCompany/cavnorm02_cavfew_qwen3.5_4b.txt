@@ -1,0 +1,15 @@
+Product: Name String, Description String, NetPrice Double, Manufacturer String, Country String
+VATRate: Rate Double
+Currency: Currency String
+ConversionRate: Rate Double
+Representative: FirstName String, LastName String, SocialSecurityNumber String, TelephoneNumber String, EmailAddress String, Country String
+Customer: Name String, Address String, PhoneNumber String, EmailAddress String, ResellCountry String
+Order: OrderId String, Quantity Int, OrderDate Date, DeliveryDate Date
+
+Product 1 -- 0..* VATRate
+Product 1 -- 0..* Currency
+Product 1 -- 0..* ConversionRate
+Representative 1 -- 0..* Country
+Customer 1 -- 0..* ResellCountry
+Representative 1 -- 0..* Order
+Order 1 -- 0..* Product

@@ -1,0 +1,14 @@
+Game: Title String, Designer String, HiddenTile Tile, StartingPositions List(Player), ActionTiles List(Tile)
+Player: Name String, Color String, CurrentPosition Tile
+Tile: Position Coordinate, IsHidden Boolean, IsAction Boolean, Visited Boolean
+ConnectionPiece: Type String
+ActionCard: Instruction String
+Deck: Cards List(ActionCard)
+
+Game 1..1 -- 0..* Player
+Game 1..1 -- 0..* Tile
+Game 1..1 -- 0..* ConnectionPiece
+Game 1..1 -- 0..* ActionCard
+Player 1..4 -- 1 CurrentPosition
+Tile 0..* -- 0..* ConnectionPiece
+Deck 1..1 -- 0..* ActionCard

@@ -1,0 +1,35 @@
+@startuml
+
+class HospitalHouseMD
+class Patient
+class Doctor
+class Diagnosis
+class Treatment {
+  Stage : Integer
+}
+class Illness {
+  PriorityScore : String
+}
+class Database {
+  Treatment : List<Treatment>
+}
+class Consent
+class Nurse
+
+Treatment <|-- Stage1Treatment
+Treatment <|-- Stage2Treatment
+Treatment <|-- Stage3Treatment
+Doctor <|-- HeadDoctor
+HospitalHouseMD "1..*" -- "1..*" Patient
+Patient "1..*" -- "1..*" Doctor
+Patient "1..*" -- "1..*" Diagnosis
+Doctor "1..*" -- "1..*" Diagnosis
+Diagnosis "1..*" -- "1..*" Treatment
+Illness "1..*" -- "1..*" Treatment
+Database "1..1" -- "1..*" Treatment
+Consent "1..1" -- "1" Treatment
+Patient "1..*" -- "1..*" Consent
+Doctor "1..*" -- "1..*" Treatment
+Nurse "1..*" -- "1..*" Patient
+
+@enduml

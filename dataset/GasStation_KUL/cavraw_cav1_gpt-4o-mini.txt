@@ -1,0 +1,15 @@
+CLASSES
+OilCompany: GasStations List<GasStation>
+GasStation: Pumps List<Pump>
+Customer: Name String, InvoiceCount Integer, IsSuspended Boolean
+RefuelTurn: Amount Decimal, Date Date
+Invoice: Amount Decimal, IsPaid Boolean, Discounts List<Decimal>
+Pump: GasolineType String, CurrentLevel Decimal, ReorderLevel Decimal, CriticalLevel Decimal
+RELATIONS
+OilCompany 1..1 -- 0..* GasStation
+GasStation 1..1 -- 0..* Pump
+Customer 1..1 -- 0..* RefuelTurn
+Customer 1..1 -- 0..* Invoice
+RefuelTurn 1..1 -- 1..1 Invoice
+Pump 1..1 -- 0..* RefuelTurn
+END

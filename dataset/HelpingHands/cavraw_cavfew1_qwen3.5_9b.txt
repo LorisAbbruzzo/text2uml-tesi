@@ -1,0 +1,9 @@
+CLASSES
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, PickupDescription String
+PickupVehicle: VehicleID String, StorageCapacity Int
+VolunteerDriver: Name String, AvailableDays List<String>
+PickupRoute: Date Date
+SecondHandArticle: RFIDTag String, Category String, Description String
+FoodItem
+DeliveryOrder: ArticleCategory List<String>, DeliveryDate Date
+END

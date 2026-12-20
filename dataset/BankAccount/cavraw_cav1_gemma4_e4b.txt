@@ -1,0 +1,17 @@
+CLASSES
+Customer: firstName String, lastName String
+Bank
+Branch
+Account: accountNumber int
+CurrentAccount: overdraftLimit double
+SavingsAccount
+RELATIONS
+Bank 1..* -- 1..* Branch
+Customer 1..* -- 1..* Account
+Customer 1..1 -- 0..1 CurrentAccount
+Customer 1..1 -- 0..1 SavingsAccount
+Account 1..1 -- 1..1 CurrentAccount
+Account 1..1 -- 1..1 SavingsAccount
+CurrentAccount ISA Account
+SavingsAccount ISA Account
+END

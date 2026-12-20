@@ -1,0 +1,62 @@
+@startuml
+
+class HomeTec {
+  Name : String
+}
+class Sensor {
+  VendorId : String
+  Description : String
+  Unit : String
+  Room : String
+}
+class TemperatureSensor {
+  VendorId : String
+  Description : String
+  Unit : String
+  Room : String
+  MinValue : Double
+  MaxValue : Double
+}
+class PowerSensor {
+  VendorId : String
+  Description : String
+  Unit : String
+  Room : String
+  CounterReading : Double
+}
+class SensorController {
+  Username : String
+  Password : String
+}
+class Inhabitant {
+  Username : String
+  Password : String
+  Email : String
+  AdminRights : Boolean
+}
+class Apartment {
+  Address : String
+}
+class Room {
+  Description : String
+}
+class SensorValue {
+  Timestamp : Date
+  Value : Double
+}
+class AlertMessage {
+  Content : String
+}
+
+SensorController "1" -- "0..*" Sensor
+SensorController "1" -- "0..*" Apartment
+Apartment "1" -- "1..*" Room
+Room "1" -- "0..*" Sensor
+Inhabitant "1" -- "0..*" SensorController
+Sensor "1" -- "0..*" SensorValue
+SensorValue "1" -- "0..1" Sensor
+Sensor "1" -- "0..1" Inhabitant
+AlertMessage "0..*" -- "1" Apartment
+SensorController "1" -- "0..*" AlertMessage
+
+@enduml

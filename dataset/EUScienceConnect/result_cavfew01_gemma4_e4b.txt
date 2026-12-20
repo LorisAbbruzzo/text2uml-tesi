@@ -1,0 +1,34 @@
+@startuml
+
+class Person {
+  personID : String
+  phoneNumber : String
+  keywords : String
+}
+class Institution {
+  institutionCode : String
+}
+class Article {
+  DOI : String
+  title : String
+}
+class Publisher {
+  name : String
+}
+class Journal {
+  name : String
+  impactFactor : Double
+}
+
+Article <|-- PeerReviewedArticle
+Article <|-- TechnicalReport
+Person "1" -- "0..*" Institution
+Person "1" -- "0..*" Article
+Article "1..*" -- "1..*" Person
+Institution "1" -- "0..*" TechnicalReport
+Publisher "1" -- "0..*" Journal
+Journal "1" -- "0..*" PeerReviewedArticle
+PeerReviewedArticle "1..*" -- "1..*" Person
+TechnicalReport "1" -- "1" Institution
+
+@enduml

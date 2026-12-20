@@ -1,0 +1,20 @@
+```plaintext
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String
+Event: Type String, StartDateTime DateTime, EndDateTime DateTime, Occasion String, Location String
+Location: Name String, Address String
+Task: Description String, Applicable Boolean
+EventChecklist: Task Task
+Invitation: Status String
+
+Organizer 1 -- 0..* Event
+Event 1 -- 0..* Location
+Organizer 1 -- 0..* Invitation
+Attendee 1 -- 0..* Invitation
+Event 1 -- 0..* EventChecklist
+EventChecklist 1..* -- 1..* Task
+Organizer 0..* -- 1..* Task
+Task 0..* -- 1..* Invitation
+```
+
+This notation captures the relationships and attributes described in the specification text for the Celebrations Organization System. It includes classes for organizers, attendees, events, locations, tasks, event checklists, and invitations, along with their attributes and relationships. The multiplicity is assigned based on the context provided.

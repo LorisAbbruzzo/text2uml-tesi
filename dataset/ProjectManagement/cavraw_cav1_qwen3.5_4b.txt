@@ -1,0 +1,14 @@
+CLASSES
+ResearchGroup: Name String, Department String
+Department: Name String
+Researcher: Name String, ResearchGroup Ref<ResearchGroup>
+WorkPackage: Name String, Leader Ref<ResearchGroup>, TeamMembers Ref<Researcher>
+Project: Name String, WorkPackages List<WorkPackage>
+RELATIONS
+University 1..* -- 0..* Department
+Department 1..* -- 1..* ResearchGroup
+Researcher 1..1 -- 1..* ResearchGroup
+WorkPackage 1..1 -- 1..* ResearchGroup
+Project 1..* -- 1..* WorkPackage
+RELATIONS
+END

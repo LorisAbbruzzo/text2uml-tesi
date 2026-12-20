@@ -1,0 +1,18 @@
+University  
+Faculty: Name String  
+Institute: Name String, Address String  
+Employee: SSN String, Name String, Email String  
+ResearchAssistant ISA Employee: FieldOfResearch String, HoursPerProject Integer  
+Lecturer ISA ResearchAssistant  
+Project: Name String, StartDate Date, EndDate Date  
+Course: ID Integer, Name String, WeeklyDuration Integer  
+
+University 1..* -- 1..* Faculty  
+Faculty 1..* -- 1..* Institute  
+Faculty 1..1 -- 1..1 Dean ISA Employee  
+Employee 1..* -- 0..* ResearchAssistant  
+ResearchAssistant 1..* -- 1..* Institute  
+ResearchAssistant 0..* -- 1..* Project  
+ResearchAssistant 0..* -- 1..* Course  
+Project 1..* -- 1..* Lecturer  
+Course 1..* -- 1..* Lecturer

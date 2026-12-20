@@ -1,0 +1,21 @@
+CLASSES
+Song: Title String, Year Int, Length Double, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID Int, Name String, Address String
+RegularUser: PurchaseHistory String
+BusinessUser: VATNumber String
+Single
+Hit: TrackNumber Int
+Album: Title String
+Suggestion
+RELATIONS
+Artist 1 -- 0..* Song
+BusinessUser 1 -- 0..* Song
+RegularUser 0..* -- 0..* BusinessUser
+RegularUser 0..* -- 0..* Song
+Single ISA Song
+Hit ISA Song
+Album 1 -- 1..* Hit
+RegularUser 0..* -- 0..* Album
+Album 0..* -- 0..* Suggestion
+END

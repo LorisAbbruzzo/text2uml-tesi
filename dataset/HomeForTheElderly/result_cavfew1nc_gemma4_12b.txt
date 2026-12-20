@@ -1,0 +1,50 @@
+@startuml
+
+class Department {
+  Name : String
+}
+class Room {
+  RoomNumber : Int
+}
+class Bed {
+  BedNumber : Int
+  Category : Category
+}
+class Category {
+  Name : String
+  Price : Double
+}
+class Stay {
+  StayType : StayType
+  Status : String
+  Discount : Double
+}
+class Inhabitant {
+  Name : String
+  IdentificationData : String
+  AssessmentResult : String
+}
+class Registration {
+  RegistrationDate : Date
+}
+class WaitingList {
+  Position : Int
+}
+class Invoice {
+  InvoiceNumber : Int
+  OutstandingAmount : Double
+  Status : String
+}
+class CreditNote {
+  Amount : Double
+}
+class Payment {
+  Amount : Double
+  PaymentDate : Date
+}
+
+Stay <|-- RestHome
+Stay <|-- RestNursingHome
+Stay <|-- ServiceFlat
+
+@enduml

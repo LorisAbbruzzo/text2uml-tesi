@@ -1,0 +1,22 @@
+CLASSES
+Kinepolis: Name String
+Cinema: Name String, Location String
+Theatre: Name String, Capacity Integer
+Show: Title String, StartTime Time, EndTime Time, Movie String
+MovieCopy: Movie String, Location Cinema
+Reservation: Show String, SeatNumber String, PaymentMethod String, Status String
+Ticket: SeatNumber String, IsAnonymous Boolean
+Offer: Show String, Theatre String, ExpiryTime Time
+Website: URL String
+
+RELATIONS
+Kinepolis 1..* -- 0..* Cinema
+Cinema 1..* -- 0..* Theatre
+Theatre 1..* -- 0..* Show
+Show 1..1 -- 0..* MovieCopy
+Show 1..* -- 0..* Reservation
+Reservation 1..1 -- 0..* Ticket
+Show 1..* -- 0..* Offer
+Offer 1..* -- 0..* Ticket
+Website 1..* -- 0..* Show
+END

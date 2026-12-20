@@ -1,0 +1,64 @@
+```plantuml
+@startuml
+
+class DeLijn {
+}
+class Bus {
+    - lineNumber: String
+}
+class Trajectory {
+    - id: String
+    - status: String
+}
+class Approval {
+    - approvalId: String
+    - decision: String
+}
+class Line {
+    - name: String
+}
+class MENSO {
+    - ticketId: String
+    - category: String
+}
+class Customer {
+    - customerId: String
+    - homeAddress: String
+    - officeAddress: String
+    - workingHours: String
+}
+class Trip {
+    - tripId: String
+    - time: Time
+    - date: Date
+}
+class Invoice {
+    - invoiceId: String
+    - amount: Float
+}
+
+DeLijn "1" -- "*" Bus
+DeLijn "1" -- "*" Trajectory
+DeLijn "1" -- "*" Line
+DeLijn "1" -- "*" MENSO
+
+Trajectory "1" -- "*" Approval
+Approval "0..*" -- "1" Trajectory
+
+Line "1" -- "*" Trajectory
+
+Bus "0..*" -- "1..*" Line
+
+MENSO "1" -- "1" Line
+
+Customer "1" -- "*" MENSO
+Customer "1" -- "*" Trip
+
+Trip "1" -- "1" Line
+Trip "1" -- "1" Bus
+
+Customer "1" -- "*" Invoice
+Invoice "1" -- "1" Customer
+
+@enduml
+```

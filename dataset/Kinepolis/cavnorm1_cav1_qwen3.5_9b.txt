@@ -1,0 +1,17 @@
+Cinema: Name String, Location String
+Theatre: Name String, Capacity Integer
+Show: Title String, StartTime DateTime, Status String
+MovieCopy: MovieID String, CinemaID String, Quantity Integer
+Reservation: ReservationID String, CustomerName String, SeatNumber Integer, PaymentMethod String, Status String
+Ticket: TicketID String, SeatNumber Integer, ShowID String, IsAnonymous Boolean
+
+Cinema 1..* -- 0..* Theatre
+Theatre 1..1 -- 0..* Show
+Show 1..1 -- 0..* MovieCopy
+Reservation 0..* -- 1..1 Show
+Ticket 0..* -- 1..1 Show
+Cinema 1..* -- 0..* Theatre
+Theatre 1..1 -- 0..* Show
+Show 1..1 -- 0..* MovieCopy
+Reservation 0..* -- 1..1 Show
+Ticket 0..* -- 1..1 Show

@@ -1,0 +1,24 @@
+@startuml
+
+class Museum
+class Exhibition {
+  Name : String
+  OpeningDate : Date
+}
+class Location
+class Employee {
+  Name : String
+}
+class ExhibitionItem
+class Collector
+class Piece
+
+Museum "1..*" -- "1..*" Location
+Location "1..*" -- "1..*" Exhibition
+Employee "1..*" -- "1..*" Exhibition
+Exhibition "1..*" -- "1..*" ExhibitionItem
+ExhibitionItem "1..*" -- "1..*" Piece
+Collector "1..*" -- "1..*" Piece
+Employee "1..*" -- "0..*" Employee
+
+@enduml

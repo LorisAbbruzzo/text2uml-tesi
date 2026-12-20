@@ -1,0 +1,13 @@
+CLASSES
+Bank
+Customer: FirstName String, LastName String
+Branch
+Account: AccountNumber int, CurrentBalance double, Owner Customer
+CurrentAccount ISA Account: OverdraftLimit double
+SavingsAccount ISA Account
+RELATIONS
+Bank 1..1 -- 0..* Customer
+Bank 1..1 -- 0..* Branch
+Customer 1..1 -- 1..5 Account
+Account 1..1 -- 1 Account
+END

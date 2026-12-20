@@ -1,0 +1,18 @@
+CLASSES
+BusCompany: Name String
+Bus: LineNumber String
+Trajectory: Status String
+Line: Category String
+MENSOTicket: ValidityPeriod Int, TripPrice Double
+Invoice: TotalAmount Double, Discount Double
+Trip: DateTime DateTime, Line String
+Customer: Name String, HomeAddress String, OfficeAddress String, WorkingHours String
+RELATIONS
+BusCompany 1 -- 0..* Bus
+BusCompany 1 -- 0..* Trajectory
+BusCompany 1 -- 0..* Line
+Line 1 -- 0..* Trajectory
+MENSOTicket 1 -- 0..* Invoice
+Invoice 1 -- 0..* Trip
+Customer 1 -- 0..* MENSOTicket
+END

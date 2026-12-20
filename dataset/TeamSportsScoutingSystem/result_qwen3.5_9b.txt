@@ -1,0 +1,20 @@
+@startuml
+
+class TeamSportsScoutingSystem{ String Name }
+class Employee{ String Name, String Role }
+class HeadCoach{ String Name }
+class Director{ String Name }
+class Scout{ String Name }
+class PlayerProfile{ String Name, String TargetPosition }
+class PlayerAttribute{ String Name, String Value }
+class ScoutingAssignment{ String ID }
+class ScoutingReport{ String ID, String Pros, String Cons, String Recommendation }
+
+TeamSportsScoutingSystem "1" -- "*" Employee
+HeadCoach "1" -- "*" Employee
+Director "1" -- "*" Employee
+Scout "1" -- "*" Employee
+PlayerProfile "1" -- "*" PlayerAttribute
+ScoutingAssignment "1" -- "*" ScoutingReport
+
+@enduml

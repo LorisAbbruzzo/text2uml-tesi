@@ -1,0 +1,19 @@
+CLASSES
+Driver: Name String, SocialSecurityNumber String
+Employee: Name String, SocialSecurityNumber String, Username String, Password String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlate String, Mileage Int
+Order: Size String, Comment String, StartDate Date, EndDate Date
+PlanningEmployee: AreaOfExpertise String
+RepairShop: Name String, Address String
+PartnerCompany: Name String, Address String
+RELATIONS
+Employee 1..* -- 0..* Order
+Customer 1 -- 0..* Order
+Vehicle 1 -- 0..* Order
+PlanningEmployee 1 -- 0..* Order
+Driver 1 -- 0..* Order
+Order 1 -- 0..* RepairShop
+Order 1..1 -- 1..1 Customer
+Order 1..1 -- 0..1 PartnerCompany
+END

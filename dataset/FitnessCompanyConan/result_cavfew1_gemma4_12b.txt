@@ -1,0 +1,40 @@
+@startuml
+
+class Center {
+  Name : String
+  Address : String
+}
+class Room {
+  RoomNumber : Int
+  MaxCapacity : Int
+}
+class Person {
+  FirstName : String
+  FamilyName : String
+  BirthDate : Date
+}
+class Trainer {
+  Diploma : String
+}
+class Member {
+  Person
+}
+class Session {
+  Date : Date
+  StartHour : Int
+}
+class GroupSession {
+  Type : String
+}
+class IndividualSession
+
+Center "1" -- "1..*" Room
+Room "1" -- "0..*" Session
+Trainer "1" -- "0..*" GroupSession
+Person "0..*" -- "0..*" Session
+Person <|-- Trainer
+Person <|-- Member
+Session <|-- GroupSession
+Session <|-- IndividualSession
+
+@enduml

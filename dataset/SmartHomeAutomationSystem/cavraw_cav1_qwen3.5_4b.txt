@@ -1,0 +1,41 @@
+CLASSES
+SmartHome: Address String, Rooms List<Room>
+Room: Name String, Sensors List<Sensor>, Actuators List<Actuator>
+Sensor: DeviceId String, Readings List<SensorReading>
+Actuator: DeviceId String, Commands List<Command>
+SHAS: InfrastructureMap Map<String, Room>, ActivityLog List<ActivityLogEntry>
+SensorReading: Value Double, Timestamp Date
+Command: Status Enum, Timestamp Date
+AutomationRule: Precondition BooleanExpression, Action Sequence<Command>
+Precondition: Terms List<Term>
+Term: Type Enum, Value Object
+BooleanExpression: Operators List<BooleanOperator>
+Sequence: Steps List<Step>
+ActivityLogEntry: Timestamp Date, RuleId String, Triggered Boolean
+Owner: Name String
+RuleHierarchy: ParentRule Reference, ChildRules List<AutomationRule>
+
+RELATIONS
+SmartHome 1..* -- Room
+Room 0..* -- Sensor
+Room 0..* -- Actuator
+Sensor 1..1 -- SensorReading
+Actuator 1..1 -- Command
+SHAS 1..* -- SensorReading
+SHAS 1..* -- Command
+SHAS 1..* -- ActivityLogEntry
+AutomationRule 1..* -- Precondition
+Precondition 0..* -- Term
+Term 1..1 -- Room
+Term 1..1 -- Sensor
+Term 1..1 -- SensorReading
+Term 1..1 -- Command
+AutomationRule 1..* -- Action
+Action 1..* -- Step
+Step 1..1 -- Command
+SHAS 0..* -- AutomationRule
+Owner 1..* -- AutomationRule
+AutomationRule 0..* -- RuleHierarchy
+RuleHierarchy 0..* -- AutomationRule
+
+END

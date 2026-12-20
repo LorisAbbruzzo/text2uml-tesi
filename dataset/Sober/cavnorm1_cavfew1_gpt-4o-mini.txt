@@ -1,0 +1,10 @@
+TaxiCompany: Name String
+Cab: Type String, Owner String
+RideHailService: PickupTime Date, DropoffTime Date, PickupLocation String, DropoffLocation String, RideDuration Double, Distance Double, NumberOfPassengers Int, Fee Double, RequestType String, LeadCustomer String
+RideShareService: PickupTime Date, DropoffTime Date, PickupLocation String, DropoffLocation String, RideDuration Double, Distance Double, NumberOfPassengers Int, Fee Double
+Accident: Date Date, Location String, DamageAmount Double
+TaxiCompany 1 -- 0..* Cab
+Cab 1 -- 0..* RideHailService
+Cab 1 -- 0..* RideShareService
+RideHailService 1 -- 0..* Accident
+RideShareService 1 -- 0..* Accident

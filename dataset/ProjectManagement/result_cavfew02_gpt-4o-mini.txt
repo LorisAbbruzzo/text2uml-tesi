@@ -1,0 +1,20 @@
+@startuml
+
+class ResearchGroup {
+  Name : String
+}
+class Department {
+  Name : String
+}
+class Researcher {
+  Name : String
+}
+class WorkPackage {
+  Title : String
+}
+
+Department "1" -- "0..*" ResearchGroup
+ResearchGroup "1" -- "0..*" WorkPackage
+Researcher "1" -- "0..*" WorkPackage
+
+@enduml

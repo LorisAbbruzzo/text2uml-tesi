@@ -1,0 +1,57 @@
+```plantuml
+@startuml
+
+class Song {
+    String Title
+    int Year
+    int Length
+    String Genre
+}
+
+class Artist {
+    String Name
+    Date DateOfBirth
+    String URL
+}
+
+class User {
+    String ID
+    String Name
+    String Address
+}
+
+class RegularUser {
+}
+
+class BusinessUser {
+    String VATNumber
+}
+
+class Single {
+}
+
+class Hit {
+    int TrackNumber
+}
+
+class Album {
+    List<Hit> Hits
+}
+
+class Suggestion {
+    List<Album> Albums
+}
+
+Artist "1" -- "1..*" Song
+User <|-- RegularUser
+User <|-- BusinessUser
+BusinessUser "1" -- "1..*" Single
+BusinessUser "1" -- "1..*" Hit
+RegularUser "1" -- "1..*" Single
+RegularUser "1" -- "1..*" Album
+Album "1" -- "1..*" Hit
+RegularUser "1" -- "1..*" Suggestion
+Suggestion "1" -- "1..*" Album
+
+@enduml
+```

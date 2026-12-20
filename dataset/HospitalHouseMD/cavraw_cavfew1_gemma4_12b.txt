@@ -1,0 +1,17 @@
+CLASSES
+Patient: Name String
+Doctor: Name String
+Diagnosis: Description String
+Treatment: Stage Int, Status String
+ConsentForm: Signature Date
+Illness: Name String, PriorityScore String
+Database
+RELATIONS
+Patient 1..* -- 1..* Doctor
+Doctor 1..* -- 0..* Diagnosis
+Patient 1..* -- 0..* ConsentForm
+Diagnosis 1..* -- 0..* Treatment
+Treatment 1..* -- 0..* ConsentForm
+Illness 1..* -- 0..* Diagnosis
+Database 1..* -- 0..* Treatment
+END

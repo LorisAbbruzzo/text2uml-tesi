@@ -1,0 +1,10 @@
+RELATIONS
+Line 1 -- 0..* Trajectory
+Bus 0..* -- 0..* Trajectory
+Trajectory 0..* -- 0..* TownAuthority
+MENSOUser 1 -- 0..* MENSOCard
+MENSOCard 1 -- 0..* Trip
+Trip 1 -- 0..* Invoice
+Invoice 1 -- 0..* Payment
+Trip 1 -- 0..* TicketMachine
+END

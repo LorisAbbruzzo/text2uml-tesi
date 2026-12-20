@@ -1,0 +1,13 @@
+CLASSES
+Bank
+Customer: FirstName String, LastName String
+Branch
+Account: AccountNumber Int, Balance Double, Owner Customer
+CurrentAccount: OverdraftLimit Double
+SavingsAccount
+RELATIONS
+Bank 1 -- 0..* Branch
+Customer 1 -- 0..* Account
+Account 1 -- 1..5 CurrentAccount
+Account 1 -- 1..5 SavingsAccount
+END

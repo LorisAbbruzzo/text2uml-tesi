@@ -1,0 +1,18 @@
+EBike
+Frame
+DriveSystem
+Motor
+Wheel
+Battery: StoredEnergy Double
+Controller
+BasicController ISA Controller
+AdvancedController ISA Controller
+
+EBike 1..1 -- 1..2 Wheel
+EBike 1..1 -- 1..1 Frame
+EBike 1..1 -- 1..1 DriveSystem
+EBike 1..0..1 Battery
+EBike 1..1 -- 1..1 Controller
+Controller 1 -- 0..1 BasicController
+Controller 1 -- 0..1 AdvancedController
+AdvancedController 1 -- 0..* Date

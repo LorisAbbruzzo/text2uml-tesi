@@ -1,0 +1,15 @@
+Game: Name String
+Tile: Color String, IsVisited Boolean
+Player: Name String, Color String
+ActionCard: Type String
+ConnectionPiece
+Board: Layout String
+Die
+
+Board 1 -- 0..* Tile
+Game 1..1 -- 2..4 Player
+Player 1 -- 0..* ActionCard
+Tile 0..* -- 0..* ConnectionPiece
+Tile 1 -- 0..* ActionCard
+Tile 0..1 -- 0..1 Tile
+Game 1 -- 0..* Die

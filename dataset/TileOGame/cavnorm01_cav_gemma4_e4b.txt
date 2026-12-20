@@ -1,0 +1,21 @@
+Game: Name String
+Tile: Position String
+Player: Name String, Color String
+Die
+ConnectionPiece
+ActionCard: Name String
+Board
+GameDesigner
+Deck
+Tile ISA Tile
+Player ISA Player
+Game 1..1 -- 1..* Tile
+Tile 0..1 -- 0..1 Tile
+GameDesigner 1..1 -- 1..* Game
+GameDesigner 1..1 -- 1..* Board
+Board 1..1 -- 1..* Tile
+Board 1..* -- 0..* ConnectionPiece
+Tile 0..1 -- 0..1 Tile
+Game 1..1 -- 1..* Player
+Game 1..1 -- 1..* Deck
+Tile 0..1 -- 0..* ActionCard

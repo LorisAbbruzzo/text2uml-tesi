@@ -1,0 +1,15 @@
+City: Name String, Inhabitants Int  
+Attraction: Name String, Address String  
+GuidedTour: Duration Int, NumberOfVisitors Int  
+Person: Name String  
+Guide ISA Person  
+Visitor ISA Person  
+Discount: Amount Double  
+
+City 1 -- 0..* Attraction  
+Attraction 1 -- 0..* GuidedTour  
+GuidedTour 1 -- 0..20 Visitor  
+Visitor 0..* -- 0..* Discount  
+GuidedTour 1 -- 1 Guide  
+
+This notation captures the relationships and attributes described in the specification text, adhering to the compact notation rules provided.

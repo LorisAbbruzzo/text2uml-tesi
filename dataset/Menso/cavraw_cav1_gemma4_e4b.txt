@@ -1,0 +1,18 @@
+CLASSES
+Bus: lineNumber Integer
+Trajectory: approvalStatus ApprovalStatus
+ApprovalStatus: Pending, Approved, Refused
+Line: category LineCategory
+LineCategory: Standard, Premium
+MENSO:
+Customer: name String, homeAddress String, officeAddress String, workingHours String
+TicketMachine
+RELATIONS
+Bus 1..* -- 1..* Trajectory
+Trajectory 1..* -- 0..* ApprovalStatus
+Line 1..* -- 1..* Trajectory
+Line 1..* -- 1..* Bus
+Line 1..* -- 1..* MENSO
+Customer 1..* -- 0..* MENSO
+MENSO 1..* -- 1..* TicketMachine
+END

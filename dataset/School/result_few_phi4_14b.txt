@@ -1,0 +1,44 @@
+```plantuml
+@startuml
+
+class School {
+    String Name
+}
+class Teacher {
+    String FirstName
+    String LastName
+    String Email
+}
+class Student {
+    String FirstName
+    String LastName
+}
+class Principal {
+    String FirstName
+    String LastName
+    String Email
+}
+class Room {
+    String Name
+}
+class Classroom extends Room {
+    Int Capacity
+}
+class OtherRoom extends Room {
+    Double SizeInSquareMeters
+}
+class ClassGroup {
+    String Name
+}
+
+School "1" -- "1" Principal
+Teacher "1" -- "0..3" School
+Student "1" -- "1" School
+Teacher "1" -- "1..1" Principal
+ClassGroup "1" -- "1" Classroom
+ClassGroup "1" -- "1..*" Student
+
+@enduml
+```
+
+This UML diagram represents the relationships and attributes described in the specification text for a school system. It includes classes for `School`, `Teacher`, `Student`, `Principal`, `Room`, `Classroom`, `OtherRoom`, and `ClassGroup`, along with their attributes and relationships.

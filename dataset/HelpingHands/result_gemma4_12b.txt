@@ -1,0 +1,26 @@
+@startuml
+
+class Resident{ String Name, String StreetAddress, String PhoneNumber, String Email }
+class Item{ String Description, Double Weight, Double Dimension, String Category, String Status }
+class FoodItem{ String Description }
+class SecondHandArticle{ String Description, String RFIDTag, String Category }
+class PickupRequest{ Date RequestedDate, Time PickupTime, String Description }
+class Vehicle{ String LicensePlate, Double StorageCapacity }
+class Route{ Date RouteDate }
+class VolunteerDriver{ String Name, List AvailableDays }
+class DistributionCenter{ String Location }
+class Employee{ String Name }
+class Client{ String Name, String HomeAddress, List NeededCategories }
+
+FoodItem -- Resident
+SecondHandArticle -- Resident
+PickupRequest -- Resident
+PickupRequest -- Item
+PickupRequest -- Vehicle
+Route -- Vehicle
+Route -- VolunteerDriver
+SecondHandArticle -- DistributionCenter
+SecondHandArticle -- Client
+Client -- Employee
+
+@enduml

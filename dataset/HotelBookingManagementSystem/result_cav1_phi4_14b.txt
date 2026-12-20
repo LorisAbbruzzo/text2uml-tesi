@@ -1,0 +1,72 @@
+@startuml
+
+class Traveller {
+  Name : String
+  BillingInformation : BillingInfo
+  TravelPreferences : List<String>
+}
+class BillingInfo {
+  CompanyName : String
+  Address : String
+}
+class Booking {
+  City : String
+  ArrivalDate : Date
+  DepartureDate : Date
+  NumberOfRooms : Integer
+  RoomType : String
+  HotelRating : Integer
+  Budget : Double
+  TravelPreferences : List<String>
+  BookingIdentifier : String
+  CreditCardInfo : CreditCard
+  BookingType : String
+  ConfirmationDeadline : Date
+}
+class CreditCard {
+  CardNumber : String
+  ExpiryDate : Date
+  CVV : String
+}
+class Hotel {
+  City : String
+  Address : String
+  HotelChain : String
+}
+class RoomType {
+  Type : String
+}
+class BookingInformation {
+  Price : Double
+  CityArea : String
+  HotelRating : Integer
+  KeyPreferences : List<String>
+}
+class SpecialOffer {
+  OfferDetails : String
+}
+class PastBooking {
+  Booking : Booking
+}
+class ReliabilityRating {
+  Rating : Double
+}
+class HotelChain {
+  ChainName : String
+}
+
+Traveller "1..1" -- "0..*" Booking
+Booking "1..1" -- "1..1" CreditCard
+Booking "1..1" -- "1" BookingInformation
+Booking "1..1" -- "0..*" SpecialOffer
+Booking "1..1" -- "1..*" PastBooking
+PastBooking "1..1" -- "1" Traveller
+PastBooking "1..1" -- "1" ReliabilityRating
+Hotel "1..1" -- "0..*" RoomType
+Booking "1..1" -- "1..*" BookingInformation
+BookingInformation "1..1" -- "1..*" SpecialOffer
+SpecialOffer "1..1" -- "1" Traveller
+SpecialOffer "1..1" -- "1" ReliabilityRating
+Hotel "0..1" -- "1" HotelChain
+
+@enduml

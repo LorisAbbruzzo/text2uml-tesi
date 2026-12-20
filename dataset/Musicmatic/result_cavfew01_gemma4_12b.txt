@@ -1,0 +1,50 @@
+@startuml
+
+class Song {
+  Title : String
+  Year : Int
+  Length : Double
+  Genre : String
+}
+class Artist {
+  Name : String
+  DateOfBirth : Date
+  WebsiteURL : String
+}
+class User {
+  ID : Int
+  Name : String
+  Address : String
+}
+class BusinessUser {
+  VATNumber : String
+}
+class RegularUser {
+  ID : Int
+  Name : String
+  Address : String
+}
+class Single {
+  Title : String
+}
+class Hit {
+  Title : String
+  TrackNumber : Int
+}
+class Album {
+  Title : String
+}
+class Suggestion
+
+Artist "1" -- "0..*" Song
+BusinessUser "1" -- "0..*" Song
+RegularUser "0..*" -- "0..*" BusinessUser
+RegularUser "0..*" -- "0..*" User
+Song <|-- Single
+Song <|-- Hit
+Album "1" -- "1..*" Hit
+RegularUser "0..*" -- "0..*" Album
+Album "0..*" -- "0..*" Suggestion
+RegularUser "0..*" -- "0..*" Suggestion
+
+@enduml

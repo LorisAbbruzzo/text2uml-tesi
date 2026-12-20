@@ -1,0 +1,17 @@
+Patient: Name String
+Doctor: Name String
+Illness: PriorityScore String
+Treatment: Stage Int
+Diagnosis: String
+Nurse
+HeadDoctor
+HospitalHouseMD
+
+Patient 1..* -- 1..* Doctor
+Illness 1..* -- 1..* Diagnosis
+Diagnosis 1..* -- 1..* Treatment
+Treatment 1..* -- 1..* Illness
+Doctor 1..* -- 1..* Diagnosis
+HeadDoctor 1 -- 0..* Diagnosis
+Nurse 0..* -- 0..* Treatment
+HospitalHouseMD 1 -- 0..* Patient

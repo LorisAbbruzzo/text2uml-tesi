@@ -1,0 +1,15 @@
+CLASSES
+Customer: Name String, Address String, VATNumber String, HeadOfficeAddress String
+Product: Name String, CurrentStock Int
+Order: Status String, Paid Boolean, Shipped Boolean
+OrderLine: QuantityOrdered Int
+Invoice: Status String
+Delivery: Status String
+RELATIONS
+Customer 1 -- 0..* Order
+Order 1 -- 1..* OrderLine
+Order 1 -- 0..* Invoice
+OrderLine 1 -- 1 Product
+Order 1 -- 0..* Delivery
+Delivery 1 -- 0..* OrderLine
+END

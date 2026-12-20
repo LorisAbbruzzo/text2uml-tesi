@@ -1,0 +1,18 @@
+Game: GameID String
+Player: Name String, Score Int
+Deck: DeckID String
+Card: Suit String, ComparisonMethod String
+Round: RoundID String, WinningPlayers List<String>, PointValue Int
+SoloRound: SoloType String, SoloPlayerID String
+JackRound
+MandatorySoloRound ISA SoloRound
+ScoringTable: ScoringTableID String
+
+Game 1 -- 4 Player
+Game 1 -- 1..* Deck
+Game 1 -- 1..* Round
+Deck 1 -- 0..48 Card
+Round 1 -- 0..* JackRound
+Round 1 -- 0..* SoloRound
+SoloRound 1 -- 1 SoloPlayer
+ScoringTable 1 -- 0..* Round

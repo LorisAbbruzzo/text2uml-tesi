@@ -1,0 +1,31 @@
+CLASSES
+HospitalHouseMD
+Patient
+Doctor
+Diagnosis
+Treatment: Stage Integer, Patient 1..*, Doctor 1..*
+Illness: PriorityScore String
+Database: Treatment List<Treatment>
+Consent: Patient 1..1
+Stage1Treatment ISA Treatment
+Stage2Treatment ISA Treatment
+Stage3Treatment ISA Treatment
+HeadDoctor ISA Doctor
+Nurse
+RELATIONS
+HospitalHouseMD 1..* -- 1..* Patient
+Patient 1..* -- 1..* Doctor
+Patient 1..* -- 1..* Diagnosis
+Doctor 1..* -- 1..* Diagnosis
+Diagnosis 1..* -- 1..* Treatment
+Illness 1..* -- 1..* Treatment
+Database 1..1 -- 1..* Treatment
+Consent 1..1 -- 1 Treatment
+Stage1Treatment ISA Treatment
+Stage2Treatment ISA Treatment
+Stage3Treatment ISA Treatment
+HeadDoctor ISA Doctor
+Patient 1..* -- 1..* Consent
+Doctor 1..* -- 1..* Treatment
+Nurse 1..* -- 1..* Patient
+END

@@ -1,0 +1,32 @@
+CLASSES
+H2SStore: Name String, Location List<City>
+City: Name String, H2SStores List<H2SStore>
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, PickupDescription String
+PickupRequest: Resident, ScheduledTime Time, Items List<Item>
+Vehicle: VehicleID String, Capacity Int, Dimensions String, WeightLimit Int
+VolunteerDriver: VolunteerID String, AvailableDays List<Date>, AssignedRoutes List<PickupRoute>
+PickupRoute: Day Date, Vehicles List<Vehicle>, Stops List<Resident>
+DistributionCenter: Name String, StorageSpace Int
+H2SEmployee: EmployeeID String, AssignedTasks List<Task>
+Item: ItemID String, Description String, Category String, RFIDTag String
+Category: CategoryID String, Name String
+FoodBank: Name String
+DeliveryRequest: Client, Article, DeliveryTime Time
+Task: TaskType String, AssignedTo H2SEmployee
+
+RELATIONS
+H2SStore 1..* -- 0..* City
+City 1..* -- 1..* H2SStore
+Resident 1..* -- 1..* PickupRequest
+PickupRequest 1..* -- 1..* Vehicle
+Vehicle 1..* -- 1..* VolunteerDriver
+VolunteerDriver 1..* -- 1..* PickupRoute
+PickupRoute 1..* -- 0..* Resident
+DistributionCenter 1..* -- 1..* H2SEmployee
+H2SEmployee 1..* -- 1..* Task
+Item 1..* -- 1..* Category
+Category 1..* -- 1..* Item
+FoodBank 1..* -- 0..* DeliveryRequest
+DeliveryRequest 1..* -- 1..* VolunteerDriver
+VolunteerDriver 1..* -- 1..* PickupRoute
+END

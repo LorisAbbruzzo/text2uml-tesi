@@ -1,0 +1,12 @@
+Driver: ID Integer, Name String
+BusRoute: RouteNumber Integer
+Bus: LicensePlate String
+Shift: ShiftType
+DriverStatus: SickLeave Boolean
+BusStatus: RepairShop Boolean
+
+Driver 0..* -- 0..* Shift
+Bus 0..* -- 0..* Shift
+BusRoute 1 -- 0..* Bus
+BusRoute 1 -- 0..* Shift
+Driver 0..* -- 0..* Shift

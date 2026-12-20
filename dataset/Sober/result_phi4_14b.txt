@@ -1,0 +1,56 @@
+```plantuml
+@startuml
+
+class Sober {
+    String CompanyName
+}
+
+class SelfDrivingCar {
+    String CarID
+    String OwnerName
+}
+
+class RideHailing {
+    Date PickupTime
+    Date DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    int RideDuration
+    double Distance
+    int NumberOfPassengers
+    double Fee
+    String RequestType
+    String LeadCustomerName
+}
+
+class RideSharing {
+    Date PickupTime
+    Date DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    int RideDuration
+    double Distance
+    List<String> CustomerNames
+    double NegotiatedFee
+}
+
+class Accident {
+    Date AccidentDate
+    String Location
+    double DamageAmount
+}
+
+class Customer {
+    String CustomerName
+    int RideSharingUses
+}
+
+Sober "1" -- "1..*" SelfDrivingCar
+SelfDrivingCar "1" -- "0..*" RideHailing
+SelfDrivingCar "1" -- "0..*" RideSharing
+SelfDrivingCar "1" -- "0..*" Accident
+RideHailing "1" -- "1" Customer
+RideSharing "1" -- "1..*" Customer
+
+@enduml
+```

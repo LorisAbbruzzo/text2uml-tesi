@@ -1,0 +1,61 @@
+@startuml
+
+class WebPortal {
+    String versionNumber
+    String urlAddress
+}
+
+class Building {
+    String uniqueID
+    String name
+    String energyClass
+    String address
+    Integer yearOfConstruction
+    User owner
+}
+
+class Entry {
+    String name
+    String content
+    String unit
+    Boolean isPublic
+}
+
+class Image {
+    String fileName
+}
+
+class User {
+    String userName
+    String email
+    String password
+    Boolean isActive
+}
+
+class Administrator {
+    Integer idCardNumber
+}
+
+class Comment {
+    String text
+    User author
+    Building targetBuilding
+}
+
+class SearchQuery {
+    String searchText
+}
+
+class UserProfilePhoto {
+    Image profileImage
+}
+
+WebPortal "1" *-- "0..*" Building : contains
+Building "1" *-- "0..*" Entry : hasEntries
+Building "1" *-- "0..*" Image : hasImages
+User "1" *-- "0..*" Comment : writes
+Administrator "1" --|> User : isSpecializedAs
+
+WebPortal "1" ..> "0..*" SearchQuery : supportsSearchFor
+
+@enduml

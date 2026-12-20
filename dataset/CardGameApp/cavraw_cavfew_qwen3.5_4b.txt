@@ -1,0 +1,21 @@
+CardGame: GameID String
+Deck
+Card: CardHeight ComparisonMethod, Suit String
+Round: PointValue Int
+SoloRound: SoloType String
+JackRound
+QueenRound
+MandatorySoloRound
+TrumpSolo
+SoloPlayer
+ScoringTable: RoundCount Int
+
+Card 1 -- 0..* Deck
+GameID 1 -- 0..* Card
+Round 1 -- 0..* ScoringTable
+ScoringTable 1 -- 0..* Round
+JackRound ISA Round
+QueenRound ISA Round
+MandatorySoloRound ISA SoloRound
+TrumpSolo ISA SoloPlayer
+SoloPlayer 1 -- 1 SoloRound

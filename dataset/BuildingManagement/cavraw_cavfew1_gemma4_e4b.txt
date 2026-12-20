@@ -1,0 +1,25 @@
+CLASSES
+WebPortal: version String, url String
+Building: id String, name String, energyClass String, address String, constructionYear Int
+User: username String, email String, password String
+Administrator: idCardNumber String
+Entry: name String
+Image: fileName String
+Visitor
+WebPortalUser ISA User
+Administrator ISA User
+EntryType: Textual, Numeric
+RELATIONS
+WebPortal 1 -- 0..* Building
+Building 1 -- 0..* Entry
+Building 1 -- 1..* Image
+User 1 -- 0..* Building
+Building 1 -- 1..* User
+User 1 -- 0..* Entry
+Entry 1 -- 1..* EntryType
+User 1 -- 0..* Comment
+Building 1 -- 0..* Comment
+Visitor 1 -- 0..* Building
+User 1 -- 0..* WebPortalUser
+Administrator 1 -- 0..* Administrator
+END

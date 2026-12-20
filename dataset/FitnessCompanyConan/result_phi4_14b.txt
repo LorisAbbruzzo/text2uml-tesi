@@ -1,0 +1,54 @@
+```plantuml
+@startuml
+
+class Center {
+    String Name
+    String Address
+}
+
+class Room {
+    int Number
+    int MaxCapacity
+}
+
+class Person {
+    String FirstName
+    String FamilyName
+    Date BirthDate
+}
+
+class Trainer {
+    String Diploma
+}
+
+class Session {
+    Date Date
+    String StartingHour
+}
+
+class GroupSession extends Session {
+    String Type
+}
+
+class IndividualSession extends Session
+
+class Participant {
+    Person person
+}
+
+class TrainerSupervisor {
+    Trainer trainer
+}
+
+Center "1" -- "1..*" Room
+Room "1" -- "1" Center
+Person "1" -- "0..*" Participant
+Person "1" -- "0..*" TrainerSupervisor
+Trainer "1" -- "0..*" TrainerSupervisor
+Session "1" -- "0..*" Participant
+GroupSession "1" -- "1" TrainerSupervisor
+IndividualSession "1" -- "0..*" Participant
+Center "1" -- "0..*" Session
+
+@enduml
+```

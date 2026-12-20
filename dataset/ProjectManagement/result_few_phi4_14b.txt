@@ -1,0 +1,53 @@
+```plantuml
+@startuml
+
+class University {
+    String Name
+}
+class Department {
+    String Name
+}
+class ResearchGroup {
+    String Name
+}
+class Project {
+    String Title
+}
+class WorkPackage {
+    String Description
+}
+class Researcher {
+    String Name
+}
+
+University "1" -- "0..*" Department
+Department "1" -- "0..*" ResearchGroup
+ResearchGroup "1" -- "1" Researcher
+Project "1" -- "0..*" WorkPackage
+WorkPackage "1" -- "1" ResearchGroup
+WorkPackage "1" -- "0..*" Researcher
+Researcher "0..*" -- "0..*" WorkPackage
+
+@enduml
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **University**: Contains the name of the university.
+   - **Department**: Contains the name of the department.
+   - **ResearchGroup**: Contains the name of the research group.
+   - **Project**: Contains the title of the project.
+   - **WorkPackage**: Contains the description of the work package.
+   - **Researcher**: Contains the name of the researcher.
+
+2. **Relationships:**
+   - A university has many departments.
+   - A department has many research groups.
+   - A research group has exactly one researcher.
+   - A project is decomposed into multiple work packages.
+   - A work package has exactly one research group as its leader.
+   - A work package can have multiple researchers assigned to it.
+   - A researcher can be assigned to multiple work packages.
+
+This UML diagram captures the relationships and cardinalities as described in the specification text.

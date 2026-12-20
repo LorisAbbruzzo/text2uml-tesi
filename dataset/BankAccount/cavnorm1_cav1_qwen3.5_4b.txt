@@ -1,0 +1,13 @@
+Bank: Name String, Branches List<Branch>
+Customer: FirstName String, LastName String, Accounts List<Account>
+Branch: Name String
+Account: AccountNumber int, Balance double, Owner Customer, Type String
+CurrentAccount ISA Account, OverdraftLimit double
+SavingsAccount ISA Account
+
+Bank 1..* -- 0..* Branch
+Customer 1..* -- 0..* Account
+Branch 1..1 -- 1..* Bank
+Account 1..1 -- 1..* Customer
+CurrentAccount ISA Account
+SavingsAccount ISA Account

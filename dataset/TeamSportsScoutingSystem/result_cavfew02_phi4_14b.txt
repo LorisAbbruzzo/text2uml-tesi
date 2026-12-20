@@ -1,0 +1,37 @@
+@startuml
+
+class HeadCoach {
+  Name : String
+}
+class Director {
+  Name : String
+}
+class Scout {
+  Name : String
+}
+class PlayerProfile {
+  Position : String
+  Attributes : Map<String,String>
+}
+class Player {
+  Name : String
+}
+class ScoutingReport {
+  Pros : String
+  Cons : String
+  Recommendation : String
+}
+class ScoutingAssignment {
+  Status : String
+}
+
+Player "1" -- "0..*" PlayerProfile
+PlayerProfile "1" -- "0..*" ScoutingReport
+Scout "1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1" -- "0..1" Player
+ScoutingAssignment "1" -- "0..1" ScoutingReport
+HeadCoach "1" -- "0..*" PlayerProfile
+Scout "1" -- "0..*" Player
+Director "1" -- "0..*" Player
+
+@enduml

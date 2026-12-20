@@ -1,0 +1,18 @@
+CLASSES
+abstract Organizer: Name String, Email String, PostalAddress Address, PhoneNumber String, Password String
+Event: EventKind Enum, StartDateTime DateTime, EndDateTime DateTime, Occasion String, Location Location
+Location: Name String, Address Address
+Task: Description String, AssignedTo Attendee?
+Attendee: Name String, Email String, Password String
+Checklist: Task List<Task>
+enum EventKind: BirthdayParty, GraduationParty
+
+RELATIONS
+Organizer 0..1 -- 1..* Event
+Event 1..1 -- 0..* Location
+Event 1..1 -- 0..* Organizer
+Event 1..1 -- 0..* Checklist
+Checklist 1..1 -- 0..* Task
+Task 0..1 -- 1..* Attendee
+Attendee 0..1 -- 1..* Event
+END

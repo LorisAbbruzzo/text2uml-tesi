@@ -1,0 +1,33 @@
+CLASSES
+Employee: Name String, SocialSecurityNumber String
+CreativeEmployee: Name String
+Director: Name String
+Actor: Name String
+OscarWinner: HasOscar Boolean
+Technician: FieldOfActivity String
+FilmSet: Location String
+Film: Title String, ReleaseYear Date
+Genre: Thriller, Action, Horror, Comedy
+Screenwriter: Name String
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Integer, Plot String
+Novel: Title String, Author String
+Concept: ConceptTitle String
+
+RELATIONS
+Employee 1..* -- 0..* FilmSet
+CreativeEmployee ISA Employee
+Director ISA CreativeEmployee
+Actor ISA CreativeEmployee
+OscarWinner ISA Actor
+Technician 1..* -- 0..* FilmSet
+FilmSet 1..1 -- 1 Location
+Film 1..* -- 0..* FilmSet
+Film 1..1 -- 1 Genre
+Screenwriter 1..* -- 1 Screenplay
+Screenplay 1..1 -- 1 Novel
+Screenplay 1..1 -- 1 Concept
+Screenplay 1..1 -- 1 Film
+Actor 1..* -- 0..* Film
+Film 1..1 -- 1 Director
+
+END

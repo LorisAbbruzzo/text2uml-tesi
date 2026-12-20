@@ -1,0 +1,14 @@
+CLASSES
+GasStation: ID String, Address String
+FuelPump: Number Int, SelfService Boolean
+Fuel: Name String, OctaneRating Double
+DailyPrice: Date Date, PricePerLiter Double
+FuelPurchase: ID String, LitersDispensed Double
+RELATIONS
+GasStation 1..1 -- 1..12 FuelPump
+FuelPump 1 -- 0..* Fuel
+DailyPrice 1 -- 0..* Fuel
+DailyPrice 1 -- 0..* GasStation
+FuelPurchase 1 -- 1 FuelPump
+FuelPurchase 1 -- 1 DailyPrice
+END

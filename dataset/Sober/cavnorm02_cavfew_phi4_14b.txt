@@ -1,0 +1,37 @@
+```plaintext
+Customer: Name String, LeadCustomer Boolean
+CarOwner: Name String
+RideHailService: PickupTime DateTime, DropoffTime DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Double, NumberOfPassengers Int, Fee Double, RequestType String
+RideShareService: PickupTime DateTime, DropoffTime DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Double, NumberOfCustomers Int, NegotiatedFee Double
+Accident: AccidentDate DateTime, Location String, DamageAmount Double
+SelfDrivingCar: Model String, Status String
+SoberCab: CarOwner String
+TaxiService: Type String
+
+Customer 1 -- 0..* RideHailService
+Customer 1 -- 0..* RideShareService
+RideHailService 1 -- 0..1 SelfDrivingCar
+RideShareService 1 -- 0..1 SelfDrivingCar
+SelfDrivingCar 0..1 -- 1 SoberCab
+CarOwner 1 -- 0..* SoberCab
+Accident 1 -- 0..* SelfDrivingCar
+```
+
+### Explanation:
+
+Classes and Attributes:
+Customer: Represents a customer using the service. Attributes include Name and a boolean LeadCustomer to identify the lead customer in a ride-hail service.
+CarOwner: Represents owners who register their cars as Sober cabs.
+RideHailService: Captures details of a ride-hail service, including times, locations, duration, distance, number of passengers, fee, and request type.
+RideShareService: Captures details of a ride-share service, including times, locations, duration, distance, number of customers, and negotiated fee.
+Accident: Stores information about accidents, including date, location, and damage amount.
+SelfDrivingCar: Represents a self-driving car, with attributes for model and status.
+SoberCab: Represents a car registered as a Sober cab, linked to a CarOwner.
+TaxiService: An abstract class to represent the type of service (ride-hail or ride-share).
+
+Customer can have multiple RideHailService and RideShareService instances.
+Each RideHailService and RideShareService is associated with one SelfDrivingCar.
+SelfDrivingCar can optionally be a SoberCab, linked to a CarOwner.
+Accident is associated with one SelfDrivingCar.
+
+RideHailService and RideShareService inherit from TaxiService to represent different types of services offered by Sober.

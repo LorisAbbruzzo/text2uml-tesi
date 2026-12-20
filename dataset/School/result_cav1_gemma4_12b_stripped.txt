@@ -1,0 +1,39 @@
+@startuml
+
+class School {
+  Name : String
+}
+class Person {
+  FirstName : String
+  LastName : String
+}
+class Teacher {
+  Email : String
+}
+class Student
+class Room {
+  Name : String
+}
+class Classroom {
+  Name : String
+  Capacity : Integer
+}
+class Gym {
+  Name : String
+  Size : Float
+}
+class ClassGroup {
+  Name : String
+}
+
+Person <|-- Teacher
+Person <|-- Student
+Room <|-- Classroom
+Room <|-- Gym
+School "1..*" -- "1..*" Teacher
+School "1..1" -- "1..1" Teacher
+Student "1..*" -- "1..1" School
+Student "1..*" -- "1..1" ClassGroup
+ClassGroup "1..*" -- "1..1" Classroom
+
+@enduml

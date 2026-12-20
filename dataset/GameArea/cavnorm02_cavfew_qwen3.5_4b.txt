@@ -1,0 +1,13 @@
+GameArea: Name String
+GameElement
+Shape
+Object
+Opponent
+Enemy
+GamePiece
+
+Shape 0..* -- Shape
+Opponent ISA Enemy
+Enemy 1 -- 1 GamePiece
+GameArea 1 -- 1 Opponent
+GameArea 1 -- 0..* GameElement

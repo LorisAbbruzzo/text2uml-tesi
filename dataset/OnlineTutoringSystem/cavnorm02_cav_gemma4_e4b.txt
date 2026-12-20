@@ -1,0 +1,9 @@
+Student: name String, email String
+Tutor: name String, email String, bankAccount String
+Subject: name String
+ExpertiseLevel: name String
+TutoringOffer: hourlyPrice Float, weeklyAvailability String
+TutoringRequest: targetDate Date, targetTime Time, requestedLevel ExpertiseLevel
+TutoringSession: sessionDate Date, sessionTime Time, price Float
+Payment: paymentMethod String
+TutorOfTheMonth: name String, subject Subject

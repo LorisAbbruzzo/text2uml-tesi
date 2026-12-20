@@ -1,0 +1,15 @@
+CLASSES
+Cab: LicensePlate String, OwnerName String, Model String, Status String
+RideHailRequest: StartTime Date, EndTime Date, PickupLocation String, DropoffLocation String, Duration Double, Distance Double, PassengerCount Integer, Fee Float, RequestType String, LeadCustomerName String
+RideShareBooking: StartTime Date, EndTime Date, PickupLocation String, DropoffLocation String, Duration Double, Distance Double, CustomerNames List<String>, NegotiatedFee Float
+Accident: AccidentDate Date, Location String, DamageAmount Float
+TreePlantingRecord: PlantingDate Date, CustomerName String
+SoberApp: AppVersion String
+ImageRecognitionSystem: Accuracy Float
+RELATIONS
+Cab 1..* -- 0..* RideHailRequest
+Cab 1..* -- 0..* RideShareBooking
+Cab 1..* -- 0..* Accident
+RideHailRequest 1..1 -- 1..1 SoberApp
+RideShareBooking 1..1 -- 0..* TreePlantingRecord
+END

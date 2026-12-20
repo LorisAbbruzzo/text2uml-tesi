@@ -1,0 +1,61 @@
+@startuml
+
+class Game {
+  Player : List<Player>
+  Deck : List<Card>
+  ScoringTable : ScoringTable
+}
+class Player {
+  Name : String
+  ID : String
+}
+class Card {
+  Suit : Enum
+  Height : Int
+  ID : String
+}
+class ScoringTable {
+  Round : List<Round>
+}
+class Round {
+  WinningPlayers : List<Player>
+  PointValue : Int
+  Type : Enum
+}
+class SoloRound {
+  SoloType : Enum
+  SoloPlayer : Player
+}
+class JackRound {
+  Type : Jack
+}
+class TrumpSolo {
+  SoloType : Trump
+}
+class QueenSolo {
+  SoloType : Queen
+}
+class SuitEnum {
+  Diamonds
+  Hearts
+  Spades
+  Clubs
+}
+class TypeEnum {
+  Jack
+  Trump
+  Queen
+}
+
+Game "1..1" -- "0..*" Player
+Game "1..1" -- "0..*" Deck
+Deck "1..1" -- "0..*" Card
+ScoringTable "1..1" -- "0..*" Round
+Round "1..1" -- "0..*" SoloRound
+Round <|-- SoloRound
+Round <|-- JackRound
+SoloRound <|-- TrumpSolo
+SoloRound <|-- QueenSolo
+SoloRound "1..1" -- "1" Player
+
+@enduml

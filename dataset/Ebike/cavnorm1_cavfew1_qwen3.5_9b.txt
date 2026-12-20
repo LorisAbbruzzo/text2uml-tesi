@@ -1,0 +1,14 @@
+EBike: FrameMaterial String, DriveSystem DriveSystem, Controller Controller, Battery Battery
+Frame: Material String
+DriveSystem: Motor Motor
+Motor: Power Double
+Controller: State String, MaintenanceDate Date
+Battery: StoredEnergy Double
+BasicController
+AdvancedController
+EBike 1 -- 0..1 Battery
+EBike 1 -- 1..* Wheel
+Wheel 1 -- 1..1 EBike
+DriveSystem 1 -- 1..1 Motor
+Controller ISA BasicController
+Controller ISA AdvancedController

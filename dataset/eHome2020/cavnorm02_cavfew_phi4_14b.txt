@@ -1,0 +1,27 @@
+Here's the UML class diagram notation based on the provided specification text:
+
+```plaintext
+Apartment: Address String
+Room: Description String
+Sensor: VendorId String, Description String, Unit String, Room Room
+TemperatureSensor ISA Sensor
+TemperatureSensor: Min Double, Max Double
+PowerSensor ISA Sensor
+PowerSensor: CounterReading Double
+SensorController: Username String, Password String
+Inhabitant: Email String, AdminRights Boolean
+Threshold: Value Double
+AlertMessage: Content String
+EMonitor
+
+Apartment 1 -- 0..* Room
+Room 1 -- 0..* Sensor
+SensorController 1 -- 0..* Inhabitant
+Inhabitant 0..* -- 1 SensorController
+Sensor 1 -- 0..* Threshold
+EMonitor 0..* -- 0..* AlertMessage
+Sensor 1 -- 0..* Value
+Value: Timestamp Date, MeasuredValue Double
+```
+
+This notation captures the classes, their attributes, and the relationships between them, including multiplicities and inheritance.

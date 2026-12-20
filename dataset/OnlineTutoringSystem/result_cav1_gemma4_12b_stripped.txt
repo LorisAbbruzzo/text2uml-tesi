@@ -1,0 +1,60 @@
+@startuml
+
+class Person {
+  Name : String
+  Email : String
+}
+class Student {
+  StudentID : String
+}
+class Tutor {
+  BankAccount : String
+  ExpertiseLevel : String
+  HourlyPrice : Decimal
+  WeeklyAvailability : List<String>
+}
+class Subject {
+  SubjectName : String
+}
+class TutoringOffer {
+  Subject : Subject
+  ExpertiseLevel : String
+  HourlyPrice : Decimal
+}
+class TutoringRequest {
+  TargetDateTime : DateTime
+  TutoringLevel : String
+  Status : String
+}
+class TutoringSession {
+  SessionDateTime : DateTime
+  Status : String
+  FinalPrice : Decimal
+}
+class PaymentMethod {
+  MethodType : String
+}
+class Award {
+  AwardName : String
+}
+
+Person <|-- Student
+Person <|-- Tutor
+Tutor "1..1" -- "0..*" TutoringOffer
+TutoringOffer "1..*" -- "1..1" Subject
+Student "1..1" -- "0..*" TutoringRequest
+Tutor "1..1" -- "0..*" TutoringRequest
+TutoringRequest "1..1" -- "0..*" TutoringSession
+TutoringSession "1..1" -- "1..1" PaymentMethod
+Tutor "1..1" -- "0..*" Award
+Subject "1..1" -- "0..*" Award
+Tutor "1..1" -- "0..*" TutoringOffer
+TutoringOffer "1..*" -- "1..1" Subject
+Student "1..1" -- "0..*" TutoringRequest
+Tutor "1..1" -- "0..*" TutoringRequest
+TutoringRequest "1..1" -- "0..*" TutoringSession
+TutoringSession "1..1" -- "1..1" PaymentMethod
+Tutor "1..1" -- "0..*" Award
+Subject "1..1" -- "0..*" Award
+
+@enduml

@@ -1,0 +1,26 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+Item: Description String, Weight Double, Dimensions String
+SecondHandArticle: RFIDTag String
+NonPerishableFood: ExpiryDate Date
+PickupVehicle: LicensePlate String, StorageCapacity Double
+PickupRoute: RouteID String
+VolunteerDriver: Name String, AvailableDays String
+H2SLocation: LocationID String
+DistributionCenter: CenterID String
+Category: CategoryName String
+PickupService: PickupTime Time
+Client: Name String, HomeAddress String
+
+SecondHandArticle ISA Item
+NonPerishableFood ISA Item
+
+Resident 1..1 -- 0..* PickupService
+PickupService 1..1 -- 1..* Item
+PickupVehicle 1..1 -- 0..* PickupRoute
+PickupRoute 1..1 -- 1..* VolunteerDriver
+VolunteerDriver 1..1 -- 0..* PickupRoute
+H2SLocation 1..1 -- 0..* DistributionCenter
+DistributionCenter 1..1 -- 0..* SecondHandArticle
+SecondHandArticle 1..1 -- 1..1 Category
+Client 1..1 -- 0..* Category
+DistributionCenter 1..1 -- 0..* Client

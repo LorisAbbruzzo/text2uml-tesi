@@ -1,0 +1,18 @@
+CLASSES
+Tutor: Name String, Email String, BankAccount String, SubjectOfExpertise String, HourlyPrice Double, WeeklyAvailability List<String>
+Student: Name String, Email String
+TutoringOffer: Subject String, Level String
+TutoringRequest: TargetDate Date, TargetTime Time, Tutor String
+TutoringSession: StartDate Date, StartTime Time, EndDate Date, EndTime Time, Student String, Tutor String, Price Double
+Cancellation: CanceledBy String, Reason String
+Award: Month Int, Subject String, Winner Tutor String
+RELATIONS
+Tutor 0..* -- 1..* TutoringOffer
+Tutor 0..* -- 1..* TutoringSession
+Student 0..* -- 1..* TutoringRequest
+TutoringRequest 1 -- 1 TutoringSession
+TutoringSession 1 -- 1 Student
+TutoringSession 1 -- 1 Tutor
+TutoringSession 1 -- 0..* Cancellation
+Award 1 -- 1 Tutor
+END

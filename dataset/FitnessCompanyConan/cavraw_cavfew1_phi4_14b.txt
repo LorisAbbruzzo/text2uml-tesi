@@ -1,0 +1,23 @@
+CLASSES
+Person: FirstName String, FamilyName String, BirthDate Date
+Trainer: Diploma String
+Center: Name String, Address String
+Room: Number Int, MaxCapacity Int
+Session: Date Date, StartHour Time
+GroupSession: Type String
+IndividualSession
+Participant: FirstName String, FamilyName String, BirthDate Date
+Prospect: FirstName String, FamilyName String, BirthDate Date
+Intern: FirstName String, FamilyName String, BirthDate Date, Diploma String
+RELATIONS
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Session 1 -- 0..1 Trainer
+Session 1 -- 0..* Participant
+GroupSession ISA Session
+IndividualSession ISA Session
+Person ISA Trainer
+Person ISA Participant
+Person ISA Prospect
+Person ISA Intern
+END

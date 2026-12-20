@@ -1,0 +1,26 @@
+Game: ID Int
+Player: ID Int
+Deck: ID Int
+Card: ID Int, Height Int, Suit String
+ScoringTable: ID Int
+Round: ID Int, WinningPlayers Int, PointValue Int
+JackRound: ID Int
+SoloRound: ID Int
+MandatorySoloRound: ID Int
+TrumpSolo: ID Int
+JackSolo: ID Int
+QueenSolo: ID Int
+SoloPlayer: ID Int
+
+Game 1 -- 4 Player
+Game 1 -- 1 Deck
+Game 1 -- 1 ScoringTable
+Deck 1 -- 0..48 Card
+ScoringTable 1 -- 0..* Round
+Round 1 -- 0..1 JackRound
+Round 1 -- 0..1 SoloRound
+SoloRound 1 -- 0..1 TrumpSolo
+SoloRound 1 -- 0..1 JackSolo
+SoloRound 1 -- 0..1 QueenSolo
+SoloRound 1 -- 1 SoloPlayer
+MandatorySoloRound ISA SoloRound

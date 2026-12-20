@@ -1,0 +1,17 @@
+Department: Name String
+Room: Number Int
+Bed: Category String, Price Double
+Inhabitant: Name String, RegistrationDate Date, AssessmentType String
+Stay: Type String, StartDate Date, EndDate Date, Status String, Discount Double
+Invoice: InvoiceNumber Int, AmountDue Double, Status String
+PaymentEvent: PaymentDate Date
+CreditNote: CreditAmount Double
+Proposal: ProposalID String, Valid Boolean
+Department 1 -- 0..* Room
+Room 1 -- 0..* Bed
+Bed 1 -- 0..* Stay
+Inhabitant 1 -- 0..* Stay
+Inhabitant 1 -- 0..* Invoice
+Invoice 1 -- 0..* PaymentEvent
+Invoice 1 -- 0..* CreditNote
+Stay 1 -- 0..* Proposal

@@ -1,0 +1,43 @@
+Here's the UML class diagram notation based on the provided specification text:
+
+```plaintext
+Traveller: Name String, BillingInformation String, CompanyName String, CompanyAddress String, TravelPreferences String
+Booking: BookingIdentifier String, Price Double, CityArea String, HotelRating Int, Preferences String, CancellationDeadline Date
+Hotel: Name String, Address String, HotelChain String, Rating Int
+RoomType: Type String
+City: Name String
+CreditCardInformation: CardNumber String, ExpiryDate Date
+SpecialOffer: OfferDetails String
+
+Traveller 1 -- 0..* Booking
+Booking 1 -- 0..* CreditCardInformation
+Booking 1 -- 0..* SpecialOffer
+Hotel 1 -- 0..* RoomType
+Hotel 1 -- 0..* Booking
+RoomType 1 -- 0..* Booking
+City 1 -- 0..* Hotel
+Booking 1 -- 1 BookingConfirmation
+BookingConfirmation: Status String
+```
+
+### Explanation:
+
+Classes and Attributes:
+Traveller: Includes personal and billing information, and optional travel preferences.
+Booking: Contains details about the booking, including a unique identifier and cancellation deadline.
+Hotel: Represents a hotel with its name, address, possible chain affiliation, and rating.
+RoomType: Specifies the type of room available at a hotel.
+City: Represents the city where a hotel is located.
+CreditCardInformation: Stores credit card details for booking finalization.
+SpecialOffer: Details of special offers provided by competitor hotels.
+BookingConfirmation: Represents the confirmation status of a booking.
+
+A Traveller can have multiple Bookings.
+A Booking requires CreditCardInformation for finalization.
+A Booking can have multiple SpecialOffers.
+A Hotel can offer multiple RoomTypes and have multiple Bookings.
+A RoomType can be part of multiple Bookings.
+A City can have multiple Hotels.
+Each Booking has one BookingConfirmation.
+
+This notation captures the relationships and attributes as described in the specification text.

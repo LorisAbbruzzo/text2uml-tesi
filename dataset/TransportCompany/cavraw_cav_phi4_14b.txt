@@ -1,0 +1,34 @@
+Employee: Name String, SocialSecurityNumber String  
+Driver ISA Employee  
+Planner ISA Employee  
+AdministrativeStaff ISA Employee  
+Planner: Username String, Password String  
+AdministrativeStaff: FieldOfActivity String  
+Customer: Name String, BillingAddress String  
+Vehicle: LicensePlateNumber String, Mileage Integer  
+RefrigeratedTruck ISA Vehicle  
+SmallVan ISA Vehicle  
+LoadingPlatform ISA Vehicle  
+BoxTruck ISA Vehicle  
+RepairShop: Name String, Address String  
+Order: Comment String, StartTime DateTime, EndTime DateTime  
+Order 1..1 -- 1..* Customer  
+Order 1..1 -- 1..* Driver  
+Order 1..1 -- 1..* Vehicle  
+Order 1..1 -- 1..* Planner  
+Order 1..1 -- 1..* RepairShop  
+Order 1..1 -- 1..* Employee  
+Order 1..1 -- 1..* PartnerCompany  
+PartnerCompany: Name String, Address String  
+
+Employee 1..* -- 1..* Order  
+Driver 1..* -- 1..* Order  
+Planner 1..* -- 1..* Order  
+AdministrativeStaff 1..* -- 1..* Order  
+Customer 1..* -- 1..* Order  
+Vehicle 1..* -- 1..* Order  
+RepairShop 1..* -- 1..* Order  
+PartnerCompany 1..* -- 1..* Order  
+Order 1..* -- 1..* RepairShop  
+Order 1..* -- 1..* Employee  
+Order 1..* -- 1..* PartnerCompany

@@ -1,0 +1,23 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, EmailAddress String, ItemDescription String
+City: Name String
+PickupService
+Vehicle
+VolunteerDriver
+PickupRoute
+DistributionCenter
+Employee
+Article
+RFID
+Category
+Client
+
+Resident 1..* -- 0..* PickupService
+City 1..* -- 0..* PickupService
+Vehicle 1..* -- 0..* PickupRoute
+VolunteerDriver 1..* -- 0..* PickupRoute
+DistributionCenter 1..* -- 0..* Employee
+Employee 1..* -- 0..* Article
+Article 1..* -- 0..* RFID
+Article 1..* -- 1..* Category
+Client 1..* -- 0..* Article
+PickupService 1..* -- 1..* Resident

@@ -1,0 +1,17 @@
+CLASSES
+Bus: LineNumber Int
+Trajectory: Status String
+Line: Category String
+MENSOUser: HomeAddress String, OfficeAddress String, WorkingHours String
+MENSOCard: 
+TicketMachine: 
+Invoice: Amount Double, Discount Double
+Trip: Time DateTime, Date DateTime, Line String
+RELATIONS
+Bus 1 -- 0..* Trajectory
+Trajectory 1 -- 0..* Line
+MENSOUser 1 -- 0..* MENSOCard
+MENSOCard 1 -- 0..* Trip
+Trip 1 -- 0..* Invoice
+TicketMachine 1 -- 0..* Trip
+END

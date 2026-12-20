@@ -1,0 +1,26 @@
+CLASSES
+Student: Name String, Email String
+Tutor: Name String, Email String, BankAccount String
+Subject: Name String
+TutoringOffer: Subject Subject, ExpertiseLevel String, HourlyPrice Float, Availability List<String>
+TutoringRequest: Subject Subject, ExpertiseLevel String, TargetDateTime DateTime
+TutoringSession: DateTime DateTime, Tutor Tutor, Student Student, Status String
+CreditCard: Number String, ExpiryDate Date
+WireTransfer: AccountNumber String, BankName String
+TutoringAward: Month String, Subject Subject, Tutor Tutor
+
+RELATIONS
+Student 0..1 -- 1 Tutor
+Tutor 0..1 -- 1 Student
+Tutor 1..* -- 1..* TutoringOffer
+TutoringOffer 1..1 -- 1 TutoringRequest
+TutoringRequest 1..1 -- 1 TutoringSession
+TutoringSession 1..1 -- 1 Tutor
+TutoringSession 1..1 -- 1 Student
+Student 1..* -- 1..* TutoringSession
+Tutor 1..* -- 1..* TutoringSession
+TutoringSession 1..1 -- 1 CreditCard
+TutoringSession 1..1 -- 1 WireTransfer
+Tutor 1..* -- 1 TutoringAward
+TutoringAward 1..1 -- 1 Subject
+END

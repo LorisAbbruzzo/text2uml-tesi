@@ -1,0 +1,23 @@
+Doctor: practitionerNumber String, signature Image, fullName String, address String, phoneNumber String, requisitionValidDate Date
+Patient: healthNumber String, firstName String, lastName String, dateOfBirth Date, address String, phoneNumber String
+Test: duration Time
+Requisition
+Appointment: confirmationNumber String, appointmentDate Date, startTime Time, endTime Time
+Lab: address String, businessHours String, registrationNumber String
+TestGroup
+TestRequisition: repetitionCount Int, repetitionInterval RepetitionInterval
+RepetitionInterval: Weekly, Monthly, HalfYearly, Yearly
+TestType: AppointmentType
+AppointmentType: Appointment, WalkIn, SampleDropOff
+
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 1..* TestRequisition
+TestRequisition 1 -- 1..* Test
+Test 1 -- 1..* TestGroup
+TestGroup 1 -- 1..* Test
+Requisition 1 -- 0..* Appointment
+Patient 1 -- 0..* Appointment
+Lab 1 -- 0..* Appointment
+Test 1 -- 0..* TestType
+TestType 1 -- 1..* Test

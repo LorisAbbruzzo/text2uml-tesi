@@ -1,0 +1,21 @@
+Department:
+Room:
+Bed:
+Inhabitant:
+Category:
+StayType:
+Registration:
+Invoice:
+CreditNote:
+
+Department 1..* -- 1..* Room
+Room 1..* -- 1..* Bed
+Inhabitant 1..* -- 0..* Bed
+Bed 1..1 -- 1..* Category
+Category 1..* -- 1..* StayType
+Inhabitant 1..* -- 0..* StayType
+Inhabitant 1..* -- 0..* Registration
+Registration 1..1 -- 1..* Inhabitant
+Inhabitant 1..* -- 0..* Invoice
+StayType 1..* -- 1..* Invoice
+Invoice 1..* -- 0..* CreditNote

@@ -1,0 +1,58 @@
+@startuml
+
+class Customer {
+    String Name
+    String Address
+    Date RegistrationDate
+}
+
+class Broker {
+    String ID
+    String Name
+    String ContactInfo
+}
+
+class InsurancePolicy {
+    String PolicyNumber
+    String Type
+    Date IssueDate
+    Double Premium
+    Frequency InvoiceFrequency
+}
+
+class Contract {
+    String ContractID
+    Date SigningDate
+    Status
+}
+
+class ClaimCase {
+    String ClaimID
+    Date IncidentDate
+    Description
+    Status
+}
+
+class EstimatorReport {
+    String ReportID
+    String ExpertiseArea
+    Date SubmissionDate
+    AssessmentResult
+}
+
+class CompensationDecision {
+    String DecisionID
+    Double EligibleCost
+    Date PaymentDate
+}
+
+Customer "1" -- "1" Broker : assignedTo
+Broker "1" -- "*" Customer : manages
+Customer "0..*" -- "0..*" InsurancePolicy : holds
+InsurancePolicy "1" -- "1" Contract : defines
+Contract "1" -- "1" CompensationDecision : triggers
+ClaimCase "1" -- "0..*" EstimatorReport : contains
+EstimatorReport "1" -- "1" ClaimCase : belongsTo
+Customer "1" -- "0..*" ClaimCase : files
+
+@enduml

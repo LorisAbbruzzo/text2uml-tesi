@@ -1,0 +1,6 @@
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SocialSecurityNumber String, Name String, Email String
+ResearchAssistant: FieldOfResearch String
+Project: Name String, StartDate Date, EndDate Date
+Course: ID String, Name String, WeeklyDuration Hours

@@ -1,0 +1,14 @@
+Museum
+Exhibition: Name String, OpeningDate Date
+Location
+Employee: Name String
+ExhibitionItem
+Collector
+Piece
+Museum 1..* -- 1..* Location
+Location 1..* -- 1..* Exhibition
+Employee 1..* -- 1..* Exhibition
+Exhibition 1..* -- 1..* ExhibitionItem
+ExhibitionItem 1..* -- 1..* Piece
+Collector 1..* -- 1..* Piece
+Employee 1..* -- 0..* Employee

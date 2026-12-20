@@ -1,0 +1,11 @@
+CLASSES
+Game: id String
+Deck: id String
+Card: id String, suit Suit, rank Rank
+ScoringTable: id String
+Round: id String
+Player: id String
+Suit: Diamond, Heart, Spade, Club
+Rank: CardRank
+CardRank: Jack, Solo
+END

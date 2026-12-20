@@ -1,0 +1,18 @@
+ScoutingSystem
+HeadCoach
+Director
+Scout
+PlayerProfile: Position String, Attributes List<String>
+TargetPosition
+ScoutAssignment: PlayerName String
+ScoutingReport: Pros String, Cons String, Recommendation String
+ShortList
+Offer: Status String
+HeadCoach 1 -- 0..* PlayerProfile
+Scout 1 -- 0..* ScoutingReport
+ScoutingReport 1 -- 0..* ScoutAssignment
+HeadCoach 1 -- 0..* ScoutingReport
+Director 1 -- 0..* Offer
+Offer 1 -- 0..* PlayerProfile
+HEADCOACH 0..* -- 0..* SCOUT
+SCOUT 0..* -- 0..* HEADCOACH

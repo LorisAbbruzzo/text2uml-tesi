@@ -1,0 +1,48 @@
+@startuml
+
+class Game {
+  ID : String
+}
+class Deck {
+  ID : String
+}
+class Card {
+  ID : String
+  Suit : String
+  HeightComparison : Method
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+  WinningPlayers : List<String>
+  PointValue : Int
+}
+class SoloRound {
+  ID : String
+}
+class JackRound {
+  ID : String
+}
+class MandatorySoloRound {
+  ID : String
+}
+class SoloType {
+  Trump
+  Jack
+  Queen
+}
+class SoloPlayer
+
+Game "1" -- "1" Deck
+Game "1" -- "0..*" Round
+Deck "1" -- "0..48" Card
+Round "1" -- "0..*" WinningPlayers
+Round <|-- SoloRound
+Round <|-- JackRound
+SoloRound <|-- MandatorySoloRound
+SoloRound "1" -- "1" SoloType
+SoloRound "1" -- "1" SoloPlayer
+
+@enduml

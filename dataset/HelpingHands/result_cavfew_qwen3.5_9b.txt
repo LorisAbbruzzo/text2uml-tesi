@@ -1,0 +1,39 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  Phone : String
+  Email : String
+  PickupDescription : String
+}
+class PickupRequest {
+  RequestDate : Date
+  TimeWindowStart : Time
+  TimeWindowEnd : Time
+}
+class Vehicle {
+  VehicleID : String
+  StorageCapacity : Int
+}
+class Driver {
+  Name : String
+  AvailableDays : List<Date>
+}
+class Route {
+  RouteID : Date
+}
+class Article {
+  RFIDID : String
+  Category : String
+  Description : String
+}
+class Category
+class FoodBankItem
+class DeliveryOrder {
+  DeliveryDate : Date
+  ClientAddress : String
+}
+
+
+@enduml

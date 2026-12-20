@@ -1,0 +1,36 @@
+WebPortal: VersionNumber String, URL String
+Building: ID String, Name String, EnergyClass EnergyClass, Address String, ConstructionYear Integer
+EnergyClass: A, B, C, D
+User: Username String, Email String, Password String, IsActivated Boolean
+Administrator ISA User
+Administrator: IDCardNumber String
+AdditionalEntry: Name String, IsPublic Boolean
+TextualEntry: Content String
+NumericEntry: Value Float, Unit String
+Image: FileName String
+Comment: Content String
+UseCase: Name String
+RegisterVisitor: Name String
+SetupUser: Name String
+ActivateUser: Name String
+CreateBuilding: Name String
+ManageEntries: Name String
+CommentOnBuilding: Name String
+SearchBuildings: Name String
+DeleteComment: Name String
+WebPortal 1..1 -- 1..* Building
+User 1..1 -- 0..* Building
+Building 1..1 -- 0..* AdditionalEntry
+AdditionalEntry 1..1 -- 0..* Image
+Building 1..1 -- 0..* Image
+Building 1..1 -- 0..* Comment
+TextualEntry ISA AdditionalEntry
+NumericEntry ISA AdditionalEntry
+RegisterVisitor 1..1 -- 1..1 User
+SetupUser 1..1 -- 1..1 User
+ActivateUser 1..1 -- 1..1 User
+CreateBuilding 1..1 -- 1..1 Building
+ManageEntries 1..1 -- 1..* AdditionalEntry
+CommentOnBuilding 1..1 -- 1..* Comment
+SearchBuildings 1..1 -- 1..* Building
+DeleteComment 1..1 -- 1..* Comment

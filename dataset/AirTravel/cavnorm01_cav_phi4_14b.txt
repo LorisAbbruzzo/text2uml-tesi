@@ -1,0 +1,28 @@
+Aircraft: Name String, Type String, YearOfManufacture Integer, NextInspectionDate Date
+Flight: FlightNumber String, Date Date
+Passenger: Name String, PassportNumber String
+Ticket: TicketNumber String, Price Decimal, Upgrade Boolean
+PassengerAircraft ISA Aircraft
+PassengerAircraft: NumberOfSeats Integer
+SeatCategory: Designation String, EntertainmentProgram Boolean, NumberOfSeats Integer
+Airline: Name String
+FlightAttendant: Name String, DateOfEmployment Date, IsChiefSteward Boolean
+Pilot: Name String, DateOfEmployment Date, License String
+Airport: Name String, Address String, NumberOfRunways Integer
+
+Aircraft 1..1 -- 0..* Flight
+Flight 1..1 -- 0..* Passenger
+Flight 1..1 -- 1..* Ticket
+Passenger 1..* -- 1..* Flight
+PassengerAircraft 1..1 -- 0..* SeatCategory
+Ticket 1..1 -- 1..1 SeatCategory
+Aircraft 0..1 -- 1..1 Airline
+Airline 1..* -- 0..* FlightAttendant
+Airline 1..* -- 0..* Pilot
+Flight 1..* -- 0..1 FlightAttendant
+Flight 1..1 -- 1..1 Pilot
+Aircraft 0..1 -- 1..1 Airport
+Flight 1..1 -- 1..1 Airport
+Flight 1..1 -- 1..1 Airport
+
+Note: The relation "Flight 1..1 -- 1..1 Pilot" implies one captain and one or two co-pilots, but for simplicity, it is represented as one pilot per flight.

@@ -1,0 +1,16 @@
+```plaintext
+User: Name String, Birthday Date, Address String, UniqueID String
+BusinessOwner ISA User: LinkedInAccount String
+PizzaRestaurant: ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: Name String, CrustStructure String, Price Decimal
+Order: OrderID String, OrderDate DateTime, LatestDeliveryTime DateTime, NumberOfPeople Integer
+EntertainmentOrder ISA Order: EntertainmentType String, Duration Integer
+HungryCustomer ISA User: DeliveryAddress String
+Entertainer ISA User: StageName String, Bio String, PricePer30Minutes Decimal
+BusinessOwner 1..* -- 0..* PizzaRestaurant
+PizzaRestaurant 1..* -- 0..* Pizza
+HungryCustomer 1..* -- 0..* Order
+Order 1..* -- 0..* Pizza
+EntertainmentOrder 1..1 -- 1..1 Entertainer
+Entertainer 1..* -- 0..* PizzaRestaurant
+```

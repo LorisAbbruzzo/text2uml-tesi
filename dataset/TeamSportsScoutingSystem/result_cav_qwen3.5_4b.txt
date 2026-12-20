@@ -1,0 +1,26 @@
+@startuml
+
+class ScoutingAssignment {
+  AssignmentID : String
+  PlayerName : String
+  AssignedTo : Scout
+  HeadCoach : Boolean
+  HeadScout : Boolean
+  Status : String
+}
+class AttributeValue {
+  Name : String
+  Value : String
+}
+class Scout {
+  Name : String
+  Role : String
+}
+class Offer {
+  OfferID : String
+  PlayerName : String
+  Director : Boolean
+}
+
+
+@enduml

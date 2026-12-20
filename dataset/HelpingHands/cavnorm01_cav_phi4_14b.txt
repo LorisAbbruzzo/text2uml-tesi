@@ -1,0 +1,33 @@
+```
+Resident: Name String, StreetAddress String, PhoneNumber String, Description String
+Item: Description String, Dimensions String, Weight Float
+PickupRoute: Date Date, Vehicle Vehicle, StorageSpace Float
+Vehicle: StorageCapacity Float
+VolunteerDriver: AvailableDays String
+PickupService: PickupTime Time
+DistributionCenter: Location String
+Employee: Name String
+RFIDDevice: TagID String
+Category: Name String
+FoodBank: Location String
+
+abstract H2SLocation: Name String
+
+Store ISA H2SLocation
+DistributionCenter ISA H2SLocation
+
+Resident 1..* -- 0..* Item
+PickupRoute 1..1 -- 1..* Item
+Vehicle 1..1 -- 1..* PickupRoute
+VolunteerDriver 0..* -- 1..* PickupRoute
+PickupService 1..1 -- 1..* Resident
+PickupService 1..1 -- 1..* Item
+PickupService 1..1 -- 1..* VolunteerDriver
+DistributionCenter 1..1 -- 1..* Employee
+Employee 1..1 -- 1..* RFIDDevice
+Employee 1..1 -- 1..* Item
+Item 1..1 -- 1..* Category
+FoodBank 1..1 -- 1..* Item
+```
+
+This notation captures the classes, attributes, and relationships described in the specification text, with appropriate multiplicities assigned to each relationship.

@@ -1,0 +1,71 @@
+```plantuml
+@startuml
+
+class User {
+    String Username
+    String Password
+}
+
+class Admin {
+    Boolean AdminMode
+}
+
+class Player {
+    Int Lives
+    Double TotalScore
+}
+
+class Game {
+    String Name
+    Int MaxLevels
+}
+
+class Block {
+    String Color
+    Int Points
+}
+
+class Level {
+    Int Number
+    Boolean IsRandom
+    GridPosition[] StartingArrangement
+}
+
+class GridPosition {
+    Int Row
+    Int Column
+}
+
+class HallOfFame {
+    String GameName
+}
+
+class Ball {
+    Double Speed
+    Direction Direction
+}
+
+class Paddle {
+    Double Length
+}
+
+class PlayArea {
+    Ball Ball
+    Paddle Paddle
+}
+
+User "1" -- "0..*" Admin
+User "1" -- "0..*" Player
+Admin "1" -- "1" Game
+Game "1" -- "0..99" Level
+Game "1" -- "1" HallOfFame
+Level "1" -- "0..*" Block
+Player "1" -- "0..*" Game
+Player "1" -- "1" PlayArea
+PlayArea "1" -- "1" Ball
+PlayArea "1" -- "1" Paddle
+
+@enduml
+```
+
+This UML diagram captures the relationships and attributes described in the specification text for the DestroyBlock application. It includes classes for users, admins, players, games, blocks, levels, and other components, with appropriate cardinalities and attributes.

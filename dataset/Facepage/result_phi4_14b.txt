@@ -1,0 +1,42 @@
+```plantuml
+@startuml
+
+class User {
+    String ID
+    String Name
+    String Email
+    Date DateOfBirth
+}
+
+class Account {
+    String AccountNumber
+    String Type
+    String CompanyName
+}
+
+class PersonalAccount {
+}
+
+class BusinessAccount {
+}
+
+class Page {
+    String PageName
+    Integer NumberOfVisits
+}
+
+class AdvertisementPage {
+    Double BounceRate
+    Double ClickThroughRate
+    Double ConversionRate
+}
+
+User "1" -- "1" Account
+Account <|-- PersonalAccount
+Account <|-- BusinessAccount
+Account "1" -- "1..*" Page
+Page <|-- AdvertisementPage
+PersonalAccount "1" -- "0..*" Page
+
+@enduml
+```

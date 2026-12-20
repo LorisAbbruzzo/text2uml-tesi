@@ -1,0 +1,43 @@
+@startuml
+class Customer {
+    String Name
+}
+class Car {
+    String OwnerName
+    Boolean IsSelfDriving
+}
+class RideHailRequest {
+    Date PickupTime
+    Date DropOffTime
+    Location PickupLocation
+    Location DropOffLocation
+    Double Duration
+    Double Distance
+    Int PassengerCount
+    Double Fee
+    String RequestType
+    Customer LeadCustomer
+}
+class RideShareRequest {
+    Date PickupTime
+    Date DropOffTime
+    Location PickupLocation
+    Location DropOffLocation
+    Double Duration
+    Double Distance
+    List<String> PassengerNames
+    Double UpfrontFee
+}
+class Accident {
+    Date AccidentDate
+    String AccidentLocation
+    Double DamageAmount
+}
+
+Customer "1" -- "0..*" RideHailRequest
+RideHailRequest "1" -- "0..*" Customer
+Car "1" -- "0..*" RideHailRequest
+Car "1" -- "0..*" Accident
+Customer "1" -- "0..*" RideShareRequest
+RideShareRequest "1" -- "0..*" Customer
+@enduml

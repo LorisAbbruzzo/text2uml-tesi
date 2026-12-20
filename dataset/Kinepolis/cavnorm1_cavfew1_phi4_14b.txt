@@ -1,0 +1,14 @@
+Cinema: Name String
+Theatre: Name String
+Show: StartTime DateTime, Movie String
+MovieCopy: Location Cinema
+Reservation: StartTime DateTime, CreditCard String
+Ticket: SeatNumber Int
+Customer
+Cinema 1 -- 0..* Theatre
+Theatre 1 -- 0..* Show
+Show 1 -- 0..1 MovieCopy
+MovieCopy 1 -- 0..* Show
+Show 1 -- 0..* Reservation
+Reservation 1 -- 0..1 Ticket
+Ticket 1 -- 0..1 Show

@@ -1,0 +1,25 @@
+CLASSES
+Game: Player List<Player>, Deck List<Card>, ScoringTable ScoringTable
+Player: Name String, ID String
+Card: Suit Enum, Height Int, ID String
+ScoringTable: Round List<Round>
+Round: WinningPlayers List<Player>, PointValue Int, Type Enum
+SoloRound: SoloType Enum, SoloPlayer Player
+JackRound: Type Jack
+TrumpSolo: SoloType Trump
+QueenSolo: SoloType Queen
+SuitEnum: Diamonds, Hearts, Spades, Clubs
+TypeEnum: Jack, Trump, Queen
+
+RELATIONS
+Game 1..1 -- 0..* Player
+Game 1..1 -- 0..* Deck
+Deck 1..1 -- 0..* Card
+ScoringTable 1..1 -- 0..* Round
+Round 1..1 -- 0..* SoloRound
+SoloRound ISA Round
+JackRound ISA Round
+TrumpSolo ISA SoloRound
+QueenSolo ISA SoloRound
+SoloRound 1..1 -- 1 Player
+END

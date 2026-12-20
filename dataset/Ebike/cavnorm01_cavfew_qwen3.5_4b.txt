@@ -1,0 +1,17 @@
+EBike: Frame String, DriveSystem DriveSystem, Controller Controller, Battery Battery
+Frame: Material String
+DriveSystem: Motor Motor
+Motor: Power Double
+Battery: EnergyWh Double
+Controller: State Enum, InspectionDate Date
+enum State: On, Off, Charging
+BasicController ISA Controller
+AdvancedController ISA Controller
+
+EBike 1 -- 0..* Battery
+Frame 1 -- 2 Wheel
+Wheel: Diameter Double
+DriveSystem 1 -- 1 Motor
+Controller 1 -- 0..* Battery
+Controller 1 -- 1 DriveSystem
+AdvancedController 1 -- 1 EBike

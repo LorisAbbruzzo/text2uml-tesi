@@ -1,0 +1,36 @@
+@startuml
+
+class Cinema {
+  Name : String
+  Location : String
+}
+class Theatre {
+  Name : String
+  Capacity : Integer
+}
+class Show {
+  Title : String
+  StartTime : DateTime
+  Status : String
+}
+class MovieCopy {
+  MovieID : String
+  CinemaID : String
+  Quantity : Integer
+}
+class Reservation {
+  ReservationID : String
+  CustomerName : String
+  SeatNumber : Integer
+  PaymentMethod : String
+  Status : String
+}
+class Ticket {
+  TicketID : String
+  SeatNumber : Integer
+  ShowID : String
+  IsAnonymous : Boolean
+}
+
+
+@enduml

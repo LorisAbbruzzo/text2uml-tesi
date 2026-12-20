@@ -1,0 +1,25 @@
+Traveller: Name String, BillingInfo BillingInformation, TravelPreferences List<String>, CreditCardInfo CreditCard, ReliabilityRating Double
+Booking: BookingType Type, Price Decimal, CityArea String, HotelRating Integer, UniqueId String, CancellationDeadline Date, ConfirmationStatus Status
+PreliminaryBooking: Booking
+FinalizedBooking: Booking
+Hotel: Address Address, HotelChain Chain, RoomTypes List<String>
+Room: RoomType Type, Availability Boolean
+City: Name String
+BillingInformation: CompanyName String, Address String
+CreditCardInfo: CardNumber String, ExpiryDate Date
+ReliabilityRating: Value Double
+SpecialOffer: Offer
+HotelChain: Name String
+
+Traveller 1..* -- 0..* PreliminaryBooking
+Traveller 1..* -- 0..* FinalizedBooking
+PreliminaryBooking 1..1 -- 0..* SpecialOffer
+FinalizedBooking 1..1 -- 1 Hotel
+Hotel 1..* -- 1 City
+Hotel 1..* -- 1 HotelChain
+Hotel 1..* -- 1..* Room
+Room 1..1 -- 1..* PreliminaryBooking
+Room 1..1 -- 1..* FinalizedBooking
+SpecialOffer 1..* -- 0..* PreliminaryBooking
+FinalizedBooking 1..1 -- 1 Hotel
+Hotel 1..* -- 0..* SpecialOffer

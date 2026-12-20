@@ -1,0 +1,16 @@
+CLASSES
+Customer: name String, address String, telephone String, email String
+Product: name String, description String, netPrice Float
+Manufacturer: name String
+Country: vatRate Float, currency String, conversionRate Float
+Representative: firstName String, lastName String, ssn String, telephone String, email String
+Order: orderId String, quantity Integer, orderDate Date, deliveryDate Date
+RELATIONS
+Customer 1..* -- 0..* Country
+Product 1..* -- 1..* Country
+Product 1..* -- 1..* Manufacturer
+Representative 1..1 -- 1..* Country
+Customer 1..* -- 1..* Representative
+Order 1..1 -- 1..1 Product
+Order 1..1 -- 1..1 Representative
+END

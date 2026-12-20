@@ -1,0 +1,28 @@
+CLASSES
+Person: Name String, email String
+Tutor: Person
+Student: Person
+Subject: Name String
+ExpertiseLevel: Name String
+TutoringOffer: HourlyPrice Double
+TutoringRequest: TargetDate Date, TargetTime Time
+TutoringSession: Status String
+Payment: PaymentMethod String
+TutorOfTheMonth
+RELATIONS
+Tutor ISA Person
+Student ISA Person
+Person 1 -- 0..* Tutor
+Person 1 -- 0..* Student
+Tutor 1 -- 0..* TutoringOffer
+Subject 1 -- 0..* TutoringOffer
+ExpertiseLevel 1 -- 0..* TutoringOffer
+Student 1 -- 0..* TutoringRequest
+Tutor 1 -- 0..* TutoringRequest
+TutoringRequest 1 -- 0..1 TutoringSession
+Tutor 1 -- 0..* TutoringSession
+Student 1 -- 0..* TutoringSession
+TutoringSession 1 -- 0..1 Payment
+Tutor 1 -- 0..* TutorOfTheMonth
+Subject 1 -- 0..* TutorOfTheMonth
+END

@@ -1,0 +1,17 @@
+Song: Title String, Year Int, Length Double
+Artist: Name String, DateOfBirth Date, WebsiteUrl String
+User: ID String, Name String, Address String
+BusinessUser: VATNumber String
+Album: Title String
+Hit: TrackNumber Int
+Single: TrackNumber Int
+Genre: enum Genre: Single, Hit
+
+Song 1..1 -- 0..* Artist
+User 0..* -- 0..* Song
+BusinessUser 1..1 -- 0..* Song
+Album 1 -- 0..* Hit
+RegularUser 0..* -- 0..* Album
+Single 1 -- 0..* User
+Hit 1 -- 0..* Album
+RegularUser 0..* -- 0..* BusinessUser

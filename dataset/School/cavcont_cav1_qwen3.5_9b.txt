@@ -1,0 +1,9 @@
+RELATIONS
+Student 1..1 -- 0..* ClassGroup
+ClassGroup 1..1 -- 1..1 Classroom
+Classroom 1..1 -- 1..1 ClassGroup
+Teacher 0..3 -- 0..* School
+Principal Teacher 1..1 -- 1..1 School
+Room 0..* -- 0..1 Classroom
+Room 0..* -- 0..1 OtherRoom
+END

@@ -1,0 +1,21 @@
+WebPortal: VersionNumber String, URLAddress String
+Building: UniqueID String, Name String, EnergyClass String, Address String, ConstructionYear Integer, Owner User, ProfilePhoto Image, Images List<Image>
+Entry: Name String, Content Type, Unit String, IsPublic Boolean
+User: UserName String, Email String, Password String
+Image: FileName String
+Comment: Text String
+Admin: IDCardNumber String
+Visitor
+TextualEntry ISA Entry
+NumericEntry ISA Entry
+WebPortal 1..1 -- 0..* Building
+Building 1..1 -- 1..1 User
+User 1..1 -- 0..* Building
+User 1..1 -- 0..* Comment
+Building 1..1 -- 0..* TextualEntry
+Building 1..1 -- 0..* NumericEntry
+TextualEntry 1..1 -- 1..1 Entry
+NumericEntry 1..1 -- 1..1 Entry
+User 1..1 -- 0..* Image
+WebPortal 1..1 -- 0..* Visitor
+Admin ISA User

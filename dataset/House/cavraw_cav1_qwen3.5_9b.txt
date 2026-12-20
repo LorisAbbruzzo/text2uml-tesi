@@ -1,0 +1,22 @@
+CLASSES
+House: Address String, BuildingMaterial String, HasBasement Boolean, OwnsGarden Boolean, NumberOfWindows Integer, IsSemiDetached Boolean
+Basement: Size String, Name String, HumidityLevel String
+EarthBasement: InheritsFrom Basement
+ConcreteBasement: InheritsFrom Basement
+SemiDetachedHouse: InheritsFrom House
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: Hours Integer, Price Float
+END
+
+RELATIONS
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+SemiDetachedHouse ISA House
+House 1..1 -- 0..* Basement
+House 1..1 -- 2..* Carport
+House 1..1 -- 0..1 Garage
+House 1..1 -- * Company
+Company 1..1 -- 0..* JobLog
+END

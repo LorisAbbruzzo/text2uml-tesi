@@ -1,0 +1,9 @@
+PlayerProfile: TargetPosition String, Name String, Value String
+ScoutingReport: ProsCons String, Recommendation String
+ScoutingAssignment
+ClubEmployee: Role String
+HeadCoach
+HeadScout
+Director
+ShortListedPlayer
+DesignatedTargetProfile

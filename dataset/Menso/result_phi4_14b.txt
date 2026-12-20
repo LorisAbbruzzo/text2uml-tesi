@@ -1,0 +1,70 @@
+```plantuml
+@startuml
+
+class BusCompany {
+    String Name
+}
+
+class Bus {
+    String LineNumber
+}
+
+class Trajectory {
+    String Description
+}
+
+class Line {
+    String Name
+}
+
+class Approval {
+    Date ApprovalDate
+}
+
+class Category {
+    String Name
+}
+
+class MENSO {
+    Date ValidityStart
+    Date ValidityEnd
+}
+
+class Invoice {
+    Date InvoiceDate
+    Double Amount
+    Double Discount
+}
+
+class User {
+    String Name
+    String HomeAddress
+    String OfficeAddress
+    String WorkingHours
+}
+
+class Trip {
+    Date Date
+    Time Time
+    Line Line
+}
+
+BusCompany "1" -- "1..*" Trajectory
+Trajectory "1" -- "1" Approval
+Approval "1" -- "1" BusCompany
+Trajectory "1" -- "1..*" Line
+Line "1" -- "1..*" Trajectory
+BusCompany "1" -- "1..*" Line
+Line "1" -- "1" Category
+BusCompany "1" -- "1..*" Bus
+Bus "1" -- "1" Line
+BusCompany "1" -- "1..*" User
+User "1" -- "1..*" MENSO
+MENSO "1" -- "1..*" Trip
+Trip "1" -- "1" User
+Trip "1" -- "1" Line
+User "1" -- "1..*" Invoice
+Invoice "1" -- "1..*" Trip
+
+@enduml
+```

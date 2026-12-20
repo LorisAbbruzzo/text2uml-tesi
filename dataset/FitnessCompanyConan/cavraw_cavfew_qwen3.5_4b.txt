@@ -1,0 +1,13 @@
+Member: FirstName String, LastName String, BirthDate Date, Diploma String
+Trainer: Name String
+Center: Name String, Address String
+Room: Number Int, Capacity Int
+Session: Date Date, StartTime Time, Type String
+RefuelTurn: RefuelTurnNumber Int
+CashTurn
+
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Member 1 -- 0..* Session
+Trainer 1 -- 0..* Session
+Session 1 -- 0..* Room

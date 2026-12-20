@@ -1,0 +1,19 @@
+CLASSES
+House: Address String, BuildingMaterial String
+Basement: Size String, Name String
+EarthBasement: HumidityLevel Double
+ConcreteBasement
+SemiDetachedHouse: OwnGarden Boolean, WindowCount Int
+Carport: Double Boolean, FlatRoof Boolean
+Garage: AutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: HoursWorked Int, AgreedPrice Double
+RELATIONS
+House 1 -- 0..* Basement
+House 1 -- 0..* Company
+Company 1 -- 0..* JobLog
+JobLog 1 -- 1..1 House
+SemiDetachedHouse ISA House
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+END

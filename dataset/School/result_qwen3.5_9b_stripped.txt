@@ -1,0 +1,27 @@
+@startuml
+
+class School { String Name }
+class Person { String FirstName, String LastName }
+class Teacher extends Person { String Email }
+class Student extends Person {}
+class Principal { }
+class Room { String Name }
+class Classroom extends Room { Integer Capacity }
+class OtherRoom extends Room { Float Size }
+class ClassGroup { String Name }
+
+School "1" -- "0..3" Teacher : teaches
+Teacher "1" -- "1" School : works at
+Principal "1" -- "1" School : is principal of
+Principal "1" -- "1" Teacher : is a teacher
+Teacher "1" -- "1" Principal : is principal of (max 1)
+
+School "0..*" -- "1" Room : contains
+Room "1" -- "0..*" School : located in
+
+ClassGroup "1" -- "10..31" Student : consists of
+Student "1" -- "1" ClassGroup : belongs to
+ClassGroup "1" -- "1" Classroom : assigned to
+Classroom "1" -- "1" ClassGroup : hosts class group
+
+@enduml

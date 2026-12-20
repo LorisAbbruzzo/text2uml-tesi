@@ -1,0 +1,14 @@
+BusCompany: Name String, Location String
+Trajectory: ID Integer, StartLocation String, EndLocation String, Status String
+Line: ID Integer, Name String, Trajectories 1..*
+MensoTicket: TicketID Integer, ValidFrom Date, ValidTo Date, TotalPrice Decimal
+User: UserID Integer, HomeAddress String, OfficeAddress String, WorkingHours TimeRange
+Invoice: InvoiceID Integer, Amount Decimal, Discount Decimal, Status String
+Payment: PaymentID Integer, Amount Decimal, Method String
+
+BusCompany 1..* Trajectory
+Trajectory 0..* Line
+Line 1..* Trajectory
+User 1..* MensoTicket
+MensoTicket 1..* Invoice
+Invoice 1..* Payment

@@ -1,0 +1,33 @@
+@startuml
+
+class City {
+  name : String
+  inhabitants : Integer
+}
+class Attraction {
+  name : String
+  address : String
+}
+class GuidedTour {
+  duration : Integer
+  numTours : Integer
+}
+class Visitor {
+  name : String
+}
+class Guide {
+  name : String
+}
+class VisitorDiscount {
+  discountAmount : Float
+}
+
+City "1..*" -- "0..*" Attraction
+Attraction "1..*" -- "0..*" GuidedTour
+GuidedTour "1..*" -- "0..*" Visitor
+GuidedTour "1..1" -- "1..*" Guide
+Visitor "0..*" -- "0..*" GuidedTour
+VisitorDiscount "1..1" -- "1..1" Visitor
+VisitorDiscount "1..1" -- "1..1" GuidedTour
+
+@enduml

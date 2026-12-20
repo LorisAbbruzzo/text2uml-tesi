@@ -1,0 +1,49 @@
+@startuml
+
+class Sensor {
+  VendorId : String
+  Description : String
+  Unit : String
+}
+class TemperatureSensor {
+  MinValue : Double
+  MaxValue : Double
+}
+class PowerSensor {
+  TotalPowerCounter : Double
+}
+class Room {
+  Description : String
+}
+class Apartment {
+  Address : String
+}
+class Inhabitant {
+  Username : String
+  Password : String
+}
+class SensorValue {
+  Timestamp : Date
+  Value : Double
+}
+class AlertMessage {
+  Content : String
+}
+class Unit {
+  Name : String
+}
+
+Unit <|-- CELSIUS
+Unit <|-- WATT
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+Sensor "1" -- "0..*" SensorValue
+Sensor "1" -- "0..*" Room
+Apartment "1" -- "1..*" Room
+Apartment "1" -- "0..*" Inhabitant
+Inhabitant "0..*" -- "0..*" Sensor
+Inhabitant "0..*" -- "0..*" SensorValue
+Sensor "0..*" -- "0..1" Apartment
+AlertMessage "0..*" -- "0..1" Apartment
+
+@enduml

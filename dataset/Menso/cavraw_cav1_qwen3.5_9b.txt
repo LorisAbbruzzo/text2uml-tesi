@@ -1,0 +1,15 @@
+CLASSES
+Bus: BusNumber String, Model String, Status String
+Trajectory: ID String, StartLocation String, EndLocation String, ApprovalStatus String, SuspensionDate Date, CancelledDate Date
+Line: LineNumber String, Category String, Trajectories List<Trajectory>
+MENSOUser: UserID String, HomeAddress String, OfficeAddress String, WorkingHours String, DiscountPercentage Float
+Trip: TripID String, Timestamp DateTime, BusID String, LineID String, PaymentMethod String, InvoiceAmount Float
+Invoice: InvoiceID String, UserID String, TotalAmount Float, Status String
+RELATIONS
+Bus 1..* -- 0..* Trajectory
+Trajectory 1..1 -- 0..* Line
+Line 1..1 -- 1..* Trajectory
+MENSOUser 1..1 -- 0..* Trip
+Trip 1..1 -- 0..* Invoice
+Invoice 1..1 -- 1..* MENSOUser
+END

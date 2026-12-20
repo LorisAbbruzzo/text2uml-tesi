@@ -1,0 +1,12 @@
+Employee: Name String, SocialSecurityNumber String
+CreativeEmployee ISA Employee
+Director: AssistantName String
+Actor: Education String, OscarWinner Boolean
+Technician: FieldOfActivity String
+FilmSet: Location String
+Film: Title String, ReleaseYear Int, Genre String
+Screenwriter: MostSuccessfulFilmTitle String
+Screenplay: Version String, Date String, NumberOfScenes Int, Plot String, BasedOnType String
+Novel: Title String, Author String
+Concept
+CashTurn

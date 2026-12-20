@@ -1,0 +1,59 @@
+@startuml
+
+class Provider {
+  Name : String
+  Location : String
+}
+class Cruise {
+  Number : Int
+  Name : String
+  StartDate : Date
+  EndDate : Date
+}
+class Employee {
+  Name : String
+  SocialSecurityNumber : String
+}
+class Guest {
+  Name : String
+  VIP : Boolean
+}
+class Ship {
+  Name : String
+  NumberOfDecks : Int
+  Length : Double
+  NumberOfPassengers : Int
+}
+class Booking {
+  BookingNumber : Int
+  BookingDate : Date
+}
+class TravelAgency {
+  Name : String
+  Address : String
+}
+class DestinationArea {
+  Name : String
+  Sea : String
+}
+class Show {
+  Title : String
+  Duration : Int
+}
+class Ticket
+
+Provider "1" -- "0..*" Cruise
+Cruise "1" -- "0..*" Employee
+Cruise "1" -- "0..*" Guest
+Cruise "1" -- "0..*" Show
+Cruise "1" -- "0..*" Ticket
+Cruise "1" -- "0..*" Ship
+Cruise "1" -- "1..1" DestinationArea
+Guest "1" -- "0..*" Cruise
+Guest "1" -- "0..*" Ticket
+Ticket "1" -- "1..1" Cruise
+Booking "1" -- "0..*" Cruise
+TravelAgency "1" -- "0..*" Booking
+Ship "1" -- "0..*" Cruise
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+
+class Resident {
+  name : String
+  streetAddress : String
+  phoneNumber : String
+  emailAddress : String
+  description : String
+}
+class City
+class PickupService
+class Vehicle
+class VolunteerDriver {
+  availableDays : List<String>
+}
+class PickupRoute
+class DistributionCenter
+class Employee {
+  name : String
+}
+class Article {
+  description : String
+}
+class RFID
+class Category
+class Client
+enum ArticleCategory {
+  BabyClothing
+  WomensWinterBoots
+  Fridge
+  Microwave
+}
+
+Resident "1..1" -- "0..*" PickupService
+City "1..*" -- "1..*" DistributionCenter
+PickupService "1..1" -- "1..*" Resident
+Vehicle "1..*" -- "1..*" PickupRoute
+VolunteerDriver "1..*" -- "1..*" PickupRoute
+PickupRoute "1..1" -- "1..*" Vehicle
+DistributionCenter "1..1" -- "0..*" Employee
+Employee "1..*" -- "0..*" Article
+Article "1..1" -- "1..1" RFID
+Article "1..1" -- "1..1" Category
+Client "1..*" -- "0..*" ArticleCategory
+Employee "1..*" -- "0..*" Client
+
+@enduml

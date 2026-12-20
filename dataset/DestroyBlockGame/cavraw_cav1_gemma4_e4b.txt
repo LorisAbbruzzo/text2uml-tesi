@@ -1,0 +1,21 @@
+CLASSES
+User: username String, password String
+Player:
+Admin:
+Game: name String, hallOfFame HallOfFame
+Block: color String, points Integer
+Level: levelNumber Integer, startingArrangement Grid, isRandom Boolean, numberOfBlocks Integer
+Grid:
+Ball: speed Float, direction String
+Paddle: length Float
+HallOfFame:
+Player ISA User
+Admin ISA User
+Game 1..1 -- 0..* Block
+Game 1..* -- 1..* Level
+Game 1..1 -- 1..* HallOfFame
+Level 1..1 -- 1..* Block
+Level 1..1 -- 1..1 Grid
+Game 1..1 -- 1..1 Ball
+Game 1..1 -- 1..1 Paddle
+END

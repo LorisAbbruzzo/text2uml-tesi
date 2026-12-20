@@ -1,0 +1,19 @@
+@startuml
+class Customer { String Name, Date RegistrationDate }
+class Broker { String Name, String ContactInfo }
+class InsuranceProduct { String ProductType, Price, Duration }
+class Contract { String ContractNumber, Date SigningDate, Boolean IsApproved }
+class ClaimCase { String CaseNumber, Date CreationDate, Status }
+class EstimatorReport { String ReportId, Date IssueDate, CostEstimate }
+class CompensationDecision { String DecisionId, Date RegistrationDate, Amount }
+
+Customer "1..*" -- "0..1" Broker
+Broker "1..*" -- "1..*" Customer
+Customer "1..*" -- "1..*" InsuranceProduct
+InsuranceProduct "1..*" -- "1..*" Contract
+Contract "1..*" -- "1..*" ClaimCase
+ClaimCase "1..*" -- "0..*" EstimatorReport
+EstimatorReport "1..*" -- "1..*" CompensationDecision
+CompensationDecision "1..*" -- "1..*" Customer
+
+@enduml

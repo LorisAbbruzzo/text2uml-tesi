@@ -1,0 +1,16 @@
+CLASSES
+Doctor: PractitionerNumber String, Name String, Address String, PhoneNumber String, Signature Image
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidFrom Date, RepeatedCount Integer, Interval Interval
+Test: Duration DurationUnit, IsWalkIn Boolean, RequiresSample DropOffType
+Lab: RegistrationNumber String, BusinessHours StartHour Time, EndHour Time, Fee Decimal
+Appointment: ConfirmationNumber String, StartTime Time, EndTime Time, Lab Lab
+Report: Result ResultType
+
+RELATIONS
+Doctor 1..1 -- 0..* Requisition
+Patient 1..1 -- 0..* Requisition
+Requisition 1..* -- 0..* Test
+Lab 1..1 -- 0..* Appointment
+Appointment 1..1 -- 1..* Lab
+END

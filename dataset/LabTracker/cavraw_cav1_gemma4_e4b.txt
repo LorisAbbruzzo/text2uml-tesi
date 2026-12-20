@@ -1,0 +1,20 @@
+CLASSES
+Doctor: practitionerNumber String, name String, address String, phoneNumber String, signature Image
+Patient: healthNumber String, firstName String, lastName String, dateOfBirth Date, address String, phoneNumber String
+Requisition: validityDate Date, repetitionCount Integer, repetitionInterval RepetitionInterval
+Test: duration Integer
+Appointment: confirmationNumber String, appointmentDate Date, startTime Time, endTime Time
+Lab: address String, businessHours BusinessHours, registrationNumber String
+TestGroup
+RepetitionInterval: Weekly, Monthly, HalfYearly, Yearly
+BusinessHours
+RELATIONS
+Doctor 1..* -- 0..* Requisition
+Patient 1..* -- 0..* Requisition
+Requisition 1..* -- 1..* Test
+TestGroup 1..* -- 1..* Test
+Requisition 1..1 -- 1..* TestGroup
+Patient 1..* -- 0..* Appointment
+Lab 1..* -- 0..* Appointment
+Requisition 1..* -- 0..* Appointment
+END

@@ -1,0 +1,16 @@
+Employee: Name String
+HeadCoach: DesignatedTargetPosition String
+Scout
+HeadScout
+PlayerProfile: Name String, Value String
+ScoutingReport: Pros String, Cons String, Recommendation String
+ShortList
+
+Employee 0..* -- 0..* ScoutingReport
+HeadCoach 1 -- 0..* PlayerProfile
+Scout 1 -- 0..* PlayerProfile
+HeadScout 0..* -- 0..* ScoutingReport
+PlayerProfile 1 -- 0..* ShortList
+ShortList 0..* -- 0..* ScoutingReport
+HeadScout 1 -- 0..* PlayerProfile
+Director 1 -- 0..* PlayerProfile

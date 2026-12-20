@@ -1,0 +1,25 @@
+Employee: Name String, ID String
+HeadCoach: Name String
+Director: Name String
+Scout: Name String
+PlayerProfile: Name String, TargetPosition String, Attributes Map<String, String>
+ScoutingAssignment: ID String, Status String
+ScoutingReport: Pros String, Cons String, Recommendation String
+LongList: List<PlayerProfile>
+ShortList: List<PlayerProfile>
+OfficialOffer: OfferAmount Double, Date Date
+enum Recommendation: KeyPlayer, FirstTeamPlayer, ReserveTeamPlayer, ProspectivePlayer, NotAGoodSigning
+HeadCoach ISA Employee
+Director ISA Employee
+Scout ISA Employee
+HeadCoach 1..1 -- 0..* PlayerProfile
+Scout 1..* -- 0..* ScoutingAssignment
+ScoutingAssignment 1..1 -- 1..1 PlayerProfile
+ScoutingAssignment 1..1 -- 0..* ScoutingReport
+ScoutingReport 1..1 -- 1..1 PlayerProfile
+HeadCoach 1..1 -- 0..* LongList
+HeadCoach 1..1 -- 0..* ShortList
+LongList 1..1 -- 0..* PlayerProfile
+ShortList 1..1 -- 0..* PlayerProfile
+Director 1..1 -- 0..* OfficialOffer
+OfficialOffer 1..1 -- 1..1 PlayerProfile

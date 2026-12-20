@@ -1,0 +1,10 @@
+Customer: Address String, VATNumber String
+Product: Name String, CurrentStock Integer
+Order: IsPaid Boolean, IsShipped Boolean
+OrderLine: QuantityOrdered Integer
+Delivery: Status String
+
+Customer 1..* -- 0..* Order
+Order 1..1 -- 1..* OrderLine
+Product 1..1 -- 0..* OrderLine
+Order 1..* -- 0..* Delivery

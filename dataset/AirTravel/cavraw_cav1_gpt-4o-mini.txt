@@ -1,0 +1,23 @@
+CLASSES
+Aircraft: Name String, Type String, YearOfManufacture Integer, NextInspectionDate Date
+Flight: FlightNumber String, Date Date
+Passenger: Name String, PassportNumber String
+Ticket: TicketNumber String, Price Decimal, UpgradeDesired Boolean
+PassengerAircraft: NumberOfSeats Integer
+SeatCategory: Designation String, OffersEntertainment Boolean, NumberOfSeats Integer
+Airline: Name String
+FlightAttendant: Name String, DateOfEmployment Date, IsChief Boolean
+Pilot: Name String, DateOfEmployment Date, License String
+Airport: Name String, Address String, NumberOfRunways Integer
+RELATIONS
+Aircraft 1..1 -- 0..* Flight
+Flight 0..* -- 0..* Passenger
+Flight 1..1 -- 1..* Ticket
+PassengerAircraft ISA Aircraft
+PassengerAircraft 1..1 -- 0..* SeatCategory
+Aircraft 0..* -- 1 Airline
+Airline 1..* -- 0..* FlightAttendant
+Airline 1..1 -- 1..* Pilot
+Flight 1..1 -- 1..1 Airport
+Aircraft 1..1 -- 1..1 Airport
+END

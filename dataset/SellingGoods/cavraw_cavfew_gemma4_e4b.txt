@@ -1,0 +1,20 @@
+Customer: Address String, VATNumber String
+Product: Stock Int
+Order: OrderDate Date
+OrderLine: Quantity Int
+Payment: PaymentDate Date
+Shipment: ShipmentDate Date
+Warehouse: Address String
+Invoice: InvoiceDate Date
+Delivery: Status String
+OrderGroup: GroupID Int
+
+Customer 1 -- 0..* Order
+Order 1..* OrderLine
+Product 1 -- 0..* OrderLine
+Order 1 -- 1 Payment
+Order 1 -- 1 Shipment
+Customer 1 -- 1..* Warehouse
+Order 1 -- 0..* Delivery
+OrderLine 1..* OrderGroup
+Delivery 1 -- 0..* OrderGroup

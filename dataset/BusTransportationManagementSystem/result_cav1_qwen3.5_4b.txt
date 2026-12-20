@@ -1,0 +1,38 @@
+@startuml
+
+class Bus {
+  LicencePlate : String
+  Status : Enum
+}
+class Driver {
+  Name : String
+  ID : String
+  Status : Enum
+}
+class Route {
+  RouteNumber : Int
+}
+class Shift {
+  ShiftType : Enum
+}
+class Schedule {
+  Day : Date
+}
+enum StatusEnum {
+  Active
+  SickLeave
+  RepairShop
+}
+enum ShiftTypeEnum {
+  Morning
+  Afternoon
+  Night
+}
+
+Bus "1..*" -- "0..*" Schedule
+Driver "1..*" -- "0..*" Schedule
+Route "1..*" -- "0..*" Schedule
+Schedule "1..1" -- "1..1" Bus
+Schedule "1..1" -- "1..1" Driver
+
+@enduml

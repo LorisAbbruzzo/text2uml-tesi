@@ -1,0 +1,16 @@
+CLASSES
+Aircraft: Model String, Price Double, DeliveryDate Date
+Acquisition: ChosenModel String, NegotiatedPrice Double, Options List<String>, Customizations List<String>, DeliveryDate Date
+Contract: DeliveryConditions String, LegalAspects String
+Salesperson: Name String
+AirlineCompany: Name String
+MotherDaughterRelationship: Mother AirlineCompany, Daughter AirlineCompany
+
+RELATIONS
+Contract 1 -- 0..* Acquisition
+Acquisition 1 -- 1 Contract
+Aircraft 1 -- 1 Acquisition
+Salesperson 0..* -- 0..* Contract
+AirlineCompany 0..* -- 0..* MotherDaughterRelationship
+MotherDaughterRelationship 1..1 -- 1..1 AirlineCompany
+END

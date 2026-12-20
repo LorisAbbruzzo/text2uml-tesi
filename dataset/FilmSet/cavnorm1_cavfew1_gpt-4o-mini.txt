@@ -1,0 +1,22 @@
+Employee: Name String, SocialSecurityNumber String
+CreativeEmployee: OscarWinner Boolean
+Actor: Education String
+Director: AssistantName String
+Technician: FieldOfActivity String
+FilmSet: Location String
+Film: Title String, YearOfRelease Int
+Genre: Thriller, Action, Horror, Comedy
+Screenwriter: Name String, MostSuccessfulFilm String
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Int, Plot String
+Novel: Title String, Author String
+Employee 1..* -- 0..* FilmSet
+CreativeEmployee ISA Employee
+Actor ISA CreativeEmployee
+Director ISA CreativeEmployee
+Technician ISA Employee
+FilmSet 1..* -- 0..* Film
+Film 1 -- 1..* Screenplay
+Screenwriter 1 -- 0..* Screenplay
+Screenplay 1 -- 1 Novel
+Film 1 -- 0..* Actor
+Actor 0..* -- 0..* Screenplay

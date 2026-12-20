@@ -1,0 +1,63 @@
+```plantuml
+@startuml
+
+class Department {
+    String Name
+}
+class Room {
+    Int Number
+}
+class Bed {
+    String Category
+}
+class Inhabitant {
+    String Name
+}
+class Stay {
+    Date StartDate
+    Date EndDate
+    Boolean Suspended
+}
+class Category {
+    String Type
+    Double Price
+}
+class Registration {
+    Date RegistrationDate
+}
+class Assessment {
+    String TypeOfStay
+}
+class Invoice {
+    Date InvoiceDate
+    Double AmountDue
+    String Status
+}
+class Payment {
+    Date PaymentDate
+    Double Amount
+}
+class Proposal {
+    Date ProposalDate
+    Boolean Accepted
+}
+class WaitingList {
+    Date PositionDate
+}
+
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "1" -- "1" Category
+Inhabitant "1" -- "0..*" Stay
+Stay "1" -- "1" Category
+Inhabitant "1" -- "1" Registration
+Inhabitant "1" -- "1" Assessment
+Assessment "1" -- "0..*" WaitingList
+WaitingList "1" -- "0..1" Proposal
+Inhabitant "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for a home for the elderly. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

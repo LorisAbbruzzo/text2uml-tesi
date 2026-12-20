@@ -1,0 +1,40 @@
+@startuml
+
+class Researcher {
+  PersonID : String
+  Phone : String
+  Keywords : String
+  Institution : Ref
+}
+class Institution {
+  InstCode : String
+  Name : String
+}
+class Article {
+  DOI : String
+  Title : String
+  AuthorCount : Integer
+  Position : List<String>
+  Reviewer : String
+  CitationCount : Integer
+  Type : Enum
+}
+class Publisher {
+  Name : String
+}
+class Journal {
+  JournalName : String
+  ImpactFactor : Float
+  Publisher : Ref
+}
+
+Article <|-- PeerReview
+Article <|-- TechnicalReport
+Researcher "1..*" -- "0..*" Institution
+Article "1..*" -- "1..*" Researcher
+PeerReview "1..*" -- "1..*" Reviewer
+TechnicalReport "1..1" -- "1..*" Institution
+Publisher "1..*" -- "1..*" Journal
+Journal "1..*" -- "1..*" Publisher
+
+@enduml

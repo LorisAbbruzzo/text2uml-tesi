@@ -1,0 +1,44 @@
+@startuml
+
+class Organizer {
+  FirstName : String
+  LastName : String
+  Email : String
+  PostalAddress : String
+  PhoneNumber : String
+  Password : String
+}
+class Attendee {
+  FirstName : String
+  LastName : String
+  Email : String
+  Password : String
+}
+class Event {
+  StartDateTime : DateTime
+  EndDateTime : DateTime
+  Occasion : String
+  Location : Location
+}
+class Location {
+  Name : String
+  Address : String
+}
+class Task {
+  Description : String
+  Status : TaskStatus
+}
+class EventTask
+enum TaskStatus {
+  NeedsToBeDone
+  Done
+  NotApplicable
+}
+
+Organizer "1..*" -- "1..*" Event
+Attendee "0..*" -- "0..*" Event
+Organizer "1..*" -- "0..*" Task
+Attendee "0..*" -- "0..*" Task
+Task "0..*" -- "0..*" Attendee
+
+@enduml

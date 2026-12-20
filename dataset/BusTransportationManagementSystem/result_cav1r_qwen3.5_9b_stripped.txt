@@ -1,0 +1,35 @@
+@startuml
+
+class Driver {
+  Name : String
+  DriverID : String
+  IsOnSickLeave : Boolean
+}
+class BusRoute {
+  RouteNumber : Integer
+}
+class Bus {
+  LicencePlate : String
+  IsInRepairShop : Boolean
+}
+class Shift {
+  StartTime : Date
+  EndTime : Date
+}
+class Assignment {
+  DriverID : String
+  BusID : String
+  ShiftID : String
+  RouteNumber : Integer
+}
+
+Driver "1..*" -- "0..*" Assignment
+Bus "1..*" -- "0..*" Assignment
+Shift "1..1" -- "1..*" Assignment
+BusRoute "1..1" -- "1..*" Assignment
+Assignment "1..1" -- "1..1" Driver
+Assignment "1..1" -- "1..1" Bus
+Assignment "1..1" -- "1..1" Shift
+Assignment "1..1" -- "1..1" BusRoute
+
+@enduml

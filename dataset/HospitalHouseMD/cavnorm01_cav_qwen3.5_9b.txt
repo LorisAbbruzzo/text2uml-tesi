@@ -1,0 +1,14 @@
+HospitalHouseMD: Name String
+Patient: Name String, Illness Illness
+Doctor: Name String, Specialty String
+Illness: Name String, PriorityScore PriorityScore
+Treatment: Name String, Consent Boolean
+Nurse: Name String
+
+Patient 0..* -- 0..* Doctor
+Patient 0..* -- 0..* Illness
+Illness 0..* -- 0..* Treatment
+Doctor 0..* -- 0..* Treatment
+Nurse 0..* -- 0..* Treatment
+
+enum PriorityScore: High, Low

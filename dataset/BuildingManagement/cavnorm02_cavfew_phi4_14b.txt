@@ -1,0 +1,39 @@
+WebPortal: VersionNumber String, URL String
+Building: ID Int, Name String, EnergyClass String, Address String, YearOfConstruction Int
+User: UserName String, Email String, Password String
+Image: FileName String
+Entry: Name String, Value Float, Unit String, Public Boolean
+TextEntry ISA Entry
+NumericEntry ISA Entry
+Comment: Content String
+Administrator ISA User
+IDCardNumber String
+
+WebPortal 1 -- 0..* Building
+Building 1 -- 1 User
+Building 1 -- 0..* Entry
+Building 1 -- 0..* Image
+User 1 -- 0..* Building
+User 1 -- 0..* Comment
+Building 1 -- 0..* Comment
+Administrator 1 -- 0..* User
+Administrator 1 -- 0..* Comment
+
+Use Cases:
+Register User: User -> WebPortal
+Confirm Email: User -> WebPortal
+Activate User: WebPortal -> User
+Create Building: User -> Building
+Manage Entries: User -> Entry
+Comment on Building: User -> Comment
+Search Buildings: Visitor -> WebPortal
+Set Up User Account: Administrator -> User
+Delete Comment: Administrator -> Comment
+Add Entry to Building: User -> Entry
+
+Administrator ISA User
+
+User can create and manage buildings and entries.
+Administrator can set up user accounts and delete comments.
+Visitors can search for buildings.
+Users can comment on buildings.

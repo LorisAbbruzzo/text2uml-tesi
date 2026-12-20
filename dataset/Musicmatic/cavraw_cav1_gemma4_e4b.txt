@@ -1,0 +1,23 @@
+CLASSES
+Song: title String, year Integer, length Integer, genre Genre
+Artist: name String, dateOfBirth Date, websiteUrl String
+User: id Integer, name String, address String
+RegularUser:
+BusinessUser: vatNumber String
+Single:
+Hit:
+Album:
+enum Genre: Pop, Rock, Classical
+RELATIONS
+Artist 1..1 -- 0..* Song
+User 1..* -- 0..* RegularUser
+User 1..* -- 0..* BusinessUser
+BusinessUser 1..* -- 0..* Single
+BusinessUser 1..* -- 0..* Hit
+RegularUser 1..* -- 0..* Single
+RegularUser 1..* -- 0..* Album
+Single 1..1 -- 1..* Album
+Hit 1..1 -- 1..* Album
+RegularUser ISA User
+BusinessUser ISA User
+END

@@ -1,0 +1,19 @@
+CLASSES
+EBike:
+Frame: Material String
+DriveSystem:
+Controller:
+Battery: Energy String
+BasicController
+AdvancedController
+Wheel
+RELATIONS
+EBike 1..1 -- 1..2 Wheel
+EBike 1..1 -- 1 DriveSystem
+EBike 1..1 -- 1 Controller
+EBike 0..1 -- 1 Battery
+DriveSystem 1..1 -- 1 Motor
+Controller 1 -- 1 BasicController
+Controller 1 -- 1 AdvancedController
+AdvancedController 1 -- 0..1 Date
+END

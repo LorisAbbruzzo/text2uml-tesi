@@ -1,0 +1,11 @@
+GameArea: name String
+GameElement: x long, y long
+Shape
+Object
+Opponent
+Enemy: lives int
+GameArea 1..* -- 1..2 GameElement
+GameElement 1..* -- 0..* Shape
+GameArea 1 -- 1 Opponent
+Opponent 1 -- 1 Enemy
+Shape 0..* -- 0..* Shape

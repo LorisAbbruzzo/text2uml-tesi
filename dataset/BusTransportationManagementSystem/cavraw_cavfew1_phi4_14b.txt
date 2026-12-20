@@ -1,0 +1,17 @@
+CLASSES
+City: Name String
+BusTransportationManagementSystem: Name String
+Driver: Name String, ID Int, OnSickLeave Boolean
+Bus: LicencePlate String, InRepairShop Boolean
+Route: Number Int
+Shift: Type String
+Assignment: Date Date
+RELATIONS
+Driver 1 -- 0..* Assignment
+Bus 1 -- 0..* Assignment
+Assignment 1 -- 1..* Shift
+Assignment 1 -- 1..* Route
+Assignment 1 -- 1..* Bus
+Assignment 1 -- 1..* Driver
+Route 1 -- 0..* Assignment
+END

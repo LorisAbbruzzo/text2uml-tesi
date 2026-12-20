@@ -1,0 +1,43 @@
+```plantuml
+@startuml
+
+class City {
+    String Name
+}
+
+class BusTransportationManagementSystem {
+    City city
+}
+
+class Driver {
+    String Name
+    String ID
+    boolean OnSickLeave
+}
+
+class Bus {
+    String LicencePlate
+    boolean InRepairShop
+}
+
+class Route {
+    int RouteNumber
+}
+
+class Shift {
+    String TimeOfDay
+}
+
+City "1" -- "1" BusTransportationManagementSystem
+BusTransportationManagementSystem "1" -- "0..*" Driver
+BusTransportationManagementSystem "1" -- "0..*" Bus
+BusTransportationManagementSystem "1" -- "0..*" Route
+BusTransportationManagementSystem "1" -- "0..*" Shift
+
+Driver "1..*" -- "1..*" Shift
+Bus "1..*" -- "1..*" Route
+Route "1..*" -- "1..*" Shift
+Route "1..*" -- "1..*" Bus
+
+@enduml
+```

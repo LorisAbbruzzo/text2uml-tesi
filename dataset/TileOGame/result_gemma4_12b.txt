@@ -1,0 +1,26 @@
+@startuml
+
+class GameDesigner { String Name }
+class BoardGame { String Title, String Layout }
+class Player { String Name, int PlayerNumber, String Color }
+class Tile { String Color, String Type, int ActionDuration }
+class ConnectionPiece { String Type }
+class ActionCard { String InstructionType }
+class Die { int Value }
+class GameSession { Date StartTime }
+
+GameDesigner "1..1" -- "0..*" BoardGame
+BoardGame "1..1" -- "1..1" GameSession
+BoardGame "1..1" -- "0..*" Tile
+Tile "1..1" -- "0..1" Tile
+Tile "1..1" -- "0..1" Tile
+Tile "1..1" -- "0..1" Tile
+Tile "1..1" -- "0..1" Tile
+Tile "1..1" -- "0..*" ConnectionPiece
+BoardGame "1..1" -- "1..1" Die
+BoardGame "1..1" -- "1..1" ActionCard
+GameSession "1..1" -- "2..4" Player
+Player "1..1" -- "1..1" Tile
+ActionCard "1..1" -- "0..*" ConnectionPiece
+
+@enduml

@@ -1,0 +1,25 @@
+```plaintext
+AlphaInsurance: Name String
+Customer: Name String, ContactInfo String
+Broker: Name String
+InsurancePolicy: PolicyType String, CoverageDetails String
+InsuranceOffer: OfferDetails String
+Contract: ContractDetails String
+Invoice: InvoiceDetails String
+Claim: ClaimDetails String
+ClaimCase: CaseDetails String
+Estimator: Name String, ExpertiseArea String
+EstimatorReport: ReportDetails String
+CompensationDecision: DecisionDetails String
+Compensation: CompensationAmount Double
+
+Customer 0..* -- 1..1 Broker
+Broker 0..* -- 1..* InsuranceOffer
+InsuranceOffer 0..* -- 1..1 Contract
+Contract 1..1 -- 1..* Invoice
+Customer 0..* -- 1..* Claim
+Claim 1..1 -- 1..* ClaimCase
+ClaimCase 1..* -- 1..* EstimatorReport
+EstimatorReport 1..1 -- 1..1 CompensationDecision
+CompensationDecision 1..1 -- 1..1 Compensation
+```

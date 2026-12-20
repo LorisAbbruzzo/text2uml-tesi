@@ -1,0 +1,41 @@
+To create a UML class diagram from the given specification text, we will follow the outlined steps:
+
+Extract Classes and Attributes:
+Student: Name String, RegisteredCourses List<Course>
+TeachingAssistant: Name String, Courses List<Course>
+Course: Title String
+Appointment: Date Date, Time Time
+
+Extract Relations and Inheritance:
+A student can request an appointment for a course they are registered for.
+A teaching assistant can only provide help for courses they are teaching.
+An appointment is for one specific course and one particular teaching assistant.
+
+Assign Relations to Classes:
+Student to Appointment: A student can have multiple appointments.
+TeachingAssistant to Appointment: A teaching assistant can have multiple appointments.
+Course to Appointment: An appointment is always for one course.
+Course to Student: A student can be registered for multiple courses.
+Course to TeachingAssistant: A teaching assistant can teach multiple courses.
+
+Add Cardinality to Relations:
+Student 1 -- 0..* Appointment
+TeachingAssistant 1 -- 0..* Appointment
+Course 1 -- 1 Appointment
+Student 1 -- 0..* Course
+TeachingAssistant 1 -- 0..* Course
+
+Here is the notation:
+
+```
+Student: Name String, RegisteredCourses List<Course>
+TeachingAssistant: Name String, Courses List<Course>
+Course: Title String
+Appointment: Date Date, Time Time
+
+Student 1 -- 0..* Appointment
+TeachingAssistant 1 -- 0..* Appointment
+Course 1 -- 1 Appointment
+Student 1 -- 0..* Course
+TeachingAssistant 1 -- 0..* Course
+```

@@ -1,0 +1,21 @@
+CLASSES
+EBike: Frame Frame, DriveSystem DriveSystem, Controller Controller
+Frame: Material String
+DriveSystem: Motor Motor
+Motor: 
+Battery: StoredEnergy Double
+Controller: State String
+BasicController ISA Controller
+AdvancedController ISA Controller
+Wheel: 
+RELATIONS
+EBike 1..1 -- 1..1 Frame
+EBike 1..1 -- 1..1 DriveSystem
+EBike 1..1 -- 1..1 Controller
+Frame 1..1 -- 2..2 Wheel
+DriveSystem 1..1 -- 1..1 Motor
+EBike 0..1 -- 1..1 Battery
+Controller 1..1 -- 1..1 Battery
+Controller 1..1 -- 1..1 DriveSystem
+AdvancedController 1..1 -- 1..1 Date
+END

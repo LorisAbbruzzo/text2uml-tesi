@@ -1,0 +1,9 @@
+Student: Name String, CourseName String
+TeachingAssistant: Name String, CourseName String
+Appointment: Date String, Status String
+Course
+
+Student 1 -- 0..* Appointment
+TeachingAssistant 1 -- 0..* Appointment
+Appointment 1 -- 1 Course
+Appointment 1 -- 1 TeachingAssistant

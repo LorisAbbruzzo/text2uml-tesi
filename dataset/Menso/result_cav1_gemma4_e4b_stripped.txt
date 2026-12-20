@@ -1,0 +1,38 @@
+@startuml
+
+class Bus {
+  lineNumber : Integer
+}
+class Trajectory {
+  approvalStatus : ApprovalStatus
+}
+class ApprovalStatus {
+  Pending
+  Approved
+  Refused
+}
+class Line {
+  category : LineCategory
+}
+class LineCategory {
+  Standard
+  Premium
+}
+class MENSO
+class Customer {
+  name : String
+  homeAddress : String
+  officeAddress : String
+  workingHours : String
+}
+class TicketMachine
+
+Bus "1..*" -- "1..*" Trajectory
+Trajectory "1..*" -- "0..*" ApprovalStatus
+Line "1..*" -- "1..*" Trajectory
+Line "1..*" -- "1..*" Bus
+Line "1..*" -- "1..*" MENSO
+Customer "1..*" -- "0..*" MENSO
+MENSO "1..*" -- "1..*" TicketMachine
+
+@enduml

@@ -1,0 +1,16 @@
+HelpingHandsStore: Name String, Location String
+Resident: Name String, StreetAddress String, PhoneNumber String, EmailAddress String, ItemDescription String
+PickupVehicle: VehicleID String, StorageSpace String
+VolunteerDriver: Name String, AvailableDays String
+ScheduledPickup: PickupTime Time, DayOfWeek String
+Article: Description String, Quality String, Category String
+abstract H2SEmployee: Name String
+Category: Name String
+
+HelpingHandsStore 1..1 -- 0..* Resident
+HelpingHandsStore 1..* -- 0..* PickupVehicle
+PickupVehicle 1..* -- 0..* ScheduledPickup
+ScheduledPickup 1..1 -- 0..* VolunteerDriver
+Article 1..1 -- 1..* H2SEmployee
+H2SEmployee 1..1 -- 0..* Article
+H2SEmployee 1..* -- 0..* Category

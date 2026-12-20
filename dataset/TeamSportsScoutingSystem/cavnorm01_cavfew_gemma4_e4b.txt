@@ -1,0 +1,23 @@
+Employee: Name String
+PlayerProfile
+Scout
+HeadCoach
+Director
+ScoutingAssignment
+ScoutingReport
+Player
+TargetPosition
+ShortList
+LongList
+Offer
+
+HeadCoach 1 -- 0..* PlayerProfile
+PlayerProfile 1 -- 0..* Player
+Scout 1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1 -- 0..* ScoutingReport
+ScoutingReport 1 -- 0..* Player
+HeadCoach 1 -- 0..* ShortList
+Scout 1 -- 0..* LongList
+ShortList 1 -- 0..* Player
+Player 1 -- 0..* Offer
+Director 1 -- 0..* Offer

@@ -1,0 +1,11 @@
+Traveller: Name String, BillingAddress String, CompanyName String, TravelPreferences List<String>, ReliabilityRating Double
+Booking: BookingId String, Status String, PaymentType String, CancellationDeadline Date, Price Double, CityArea String, HotelRating Int
+Hotel: Name String, Address String, ChainName String
+RoomType: Type String
+Offer: OfferPrice Double, ValidUntil Date
+InvoiceLine
+Traveller 1 -- 0..* Booking
+Booking 1 -- 0..* InvoiceLine
+Hotel 1 -- 0..* RoomType
+Hotel 1 -- 0..* Offer
+Traveller 1 -- 0..* Offer

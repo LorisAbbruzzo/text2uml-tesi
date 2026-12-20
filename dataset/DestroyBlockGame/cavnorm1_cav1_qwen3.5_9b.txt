@@ -1,0 +1,19 @@
+User: Username String, Password String, Mode String
+Game: Name String, HallOfFame List<ScoreRecord>
+Block: Color String, Points Integer
+Level: LevelNumber Integer, IsRandom Boolean, SpeedMin Double, SpeedIncreaseFactor Double, PaddleMaxLength Double, PaddleMinLength Double, NumberOfBlocks Integer
+ScoreRecord: Score Integer, PlayerName String
+Ball: PositionX Double, PositionY Double, DirectionX Double, DirectionY Double, Speed Double
+Paddle: PositionX Double, Length Double
+Cell: GridRow Integer, GridCol Integer
+
+User 1..* -- 0..1 Game
+Game 1..1 -- 1..* Level
+Level 1..1 -- 0..* Block
+Level 1..1 -- 0..* Cell
+ScoreRecord 1..1 -- 1..* User
+User 1..* -- 0..1 Game
+Game 1..1 -- 1..* Level
+Level 1..1 -- 0..* Block
+Level 1..1 -- 0..* Cell
+ScoreRecord 1..1 -- 1..* User

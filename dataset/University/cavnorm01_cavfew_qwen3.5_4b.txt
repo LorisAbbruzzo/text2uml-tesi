@@ -1,0 +1,17 @@
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SocialSecurityNumber String, Name String, Email String
+ResearchAssistant: FieldOfResearch String
+Project: ProjectName String, StartDate Date, EndDate Date
+Course: CourseID Int, CourseName String, WeeklyDuration Double
+Dean
+
+Faculty 1 -- 0..* Institute
+Institute 1 -- 0..* ResearchAssistant
+Employee 1 -- 0..* ResearchAssistant
+ResearchAssistant 1 -- 0..* Project
+ResearchAssistant 1 -- 0..* Course
+Course 1 -- 0..* Employee
+
+Faculty ISA Employee
+Dean ISA Employee

@@ -1,0 +1,11 @@
+User: Name String, Email String, DateOfBirth Date, AccountNumber String, BusinessName String
+Account: AccountNumber String, Type String (Business, Personal)
+Page: PageName String, VisitCount Int
+AdvertisementPage: BounceRate Double, ClickThroughRate Double, ConversionRate Double
+VisitLog: PageName String, VisitCount Int
+
+User 1 -- 0..* Account
+Account 1 -- 0..* Page
+PersonalAccount ISA Account
+BusinessAccount ISA Account
+AdvertisementPage ISA Page

@@ -1,0 +1,29 @@
+Department: Name String
+Room: RoomNumber Int
+Bed: BedNumber Int, Category Category
+Category: Name String, Price Double
+Stay: StayType String, Status String, IntakeDate Date, Discount Double
+RestHome ISA Stay
+RestNursingHome ISA Stay
+ServiceFlat ISA Stay
+Inhabitant: Name String, IdentificationData String, AssessmentResult String
+Registration: RegistrationDate Date
+Question: QuestionText String
+WaitingList: Position Int
+Invoice: InvoiceNumber Int, OutstandingAmount Double, Status String
+CreditNote: Amount Double
+Payment: Amount Double, PaymentDate Date
+Proposal: ProposalDate Date, Status String
+
+Department 1 -- 0..* Room
+Room 1 -- 0..* Bed
+Bed 1 -- 0..1 Category
+Inhabitant 1 -- 0..* Stay
+Stay 1 -- 0..* Invoice
+Inhabitant 1 -- 0..* Registration
+Registration 1 -- 0..* Question
+Inhabitant 1 -- 0..* WaitingList
+WaitingList 1 -- 0..* Proposal
+Proposal 1 -- 0..1 Stay
+Invoice 1 -- 0..* CreditNote
+Payment 1 -- 0..* Invoice

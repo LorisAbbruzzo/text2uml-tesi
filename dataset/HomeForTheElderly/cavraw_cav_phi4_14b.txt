@@ -1,0 +1,58 @@
+Home:  
+Department:  
+Room:  
+Bed:  
+Category:  
+Price:  
+Inhabitant:  
+Stay:  
+Registration:  
+Assessment:  
+WaitingList:  
+Invoice:  
+Payment:  
+CreditNote:  
+InhabitantData:  
+InhabitantAbility:  
+
+Home: Department 1..*  
+Department: Room 1..*  
+Room: Bed 1..*  
+Bed: Category 1..1  
+Category: Price 1..1  
+Inhabitant: Bed 0..1  
+Inhabitant: Stay 1..*  
+Stay: Category 1..1  
+Stay: Inhabitant 1..1  
+Stay: Stay 0..*  
+Registration: Inhabitant 1..1  
+Inhabitant: Registration 1..1  
+Inhabitant: Assessment 1..1  
+Assessment: Stay 1..1  
+Assessment: InhabitantAbility 1..*  
+Inhabitant: WaitingList 1..*  
+WaitingList: Stay 1..*  
+Stay: Invoice 1..*  
+Invoice: Payment 0..*  
+Payment: Invoice 1..1  
+Invoice: CreditNote 0..1  
+CreditNote: Payment 1..1  
+
+enum Category: RestHome, RestNursingHome, ServiceFlat
+
+Stay ISA Inhabitant  
+Stay 1..* -- 1..* Stay  
+Stay 1..1 -- 1..1 Category  
+Inhabitant 1..1 -- 1..* Stay  
+Inhabitant 1..1 -- 1..1 Registration  
+Registration 1..1 -- 1..1 Inhabitant  
+Assessment 1..1 -- 1..1 Inhabitant  
+Assessment 1..1 -- 1..1 Stay  
+Assessment 1..1 -- 1..* InhabitantAbility  
+Inhabitant 1..1 -- 1..* WaitingList  
+WaitingList 1..* -- 1..* Stay  
+Stay 1..* -- 1..* Invoice  
+Invoice 1..* -- 0..* Payment  
+Payment 1..* -- 1..1 Invoice  
+Invoice 0..1 -- 1..1 CreditNote  
+CreditNote 1..1 -- 1..1 Payment

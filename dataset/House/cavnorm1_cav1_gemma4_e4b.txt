@@ -1,0 +1,17 @@
+House: address String, material String
+Basement: size String, name String
+EarthBasement: humidityLevel Float
+ConcreteBasement
+SemiDetachedHouse: hasGarden Boolean, windows Integer
+Carport: isDouble Boolean, hasFlatRoof Boolean
+Garage: hasAutomaticDoor Boolean
+Company: name String, address String
+JobLog: hours Integer, price Float
+House 1..1 -- 0..1 Basement
+Basement 1..1 -- 0..1 EarthBasement
+Basement 1..1 -- 0..1 ConcreteBasement
+House 1..1 -- 0..1 SemiDetachedHouse
+SemiDetachedHouse 1..1 -- 2..* Carport
+SemiDetachedHouse 1..1 -- 0..1 Garage
+House 1..* -- 1..* Company
+House 1..1 -- 0..* JobLog

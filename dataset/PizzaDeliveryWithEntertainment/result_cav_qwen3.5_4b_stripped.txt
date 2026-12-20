@@ -1,0 +1,36 @@
+@startuml
+
+class User {
+  Name : String
+  Birthday : Date
+  Address : Address
+}
+class PizzaRestaurant {
+  ZipCode : String
+  Address : Address
+  PhoneNumber : String
+  Website : String
+  OpeningHours : TimeRange
+}
+class Pizza {
+  Name : String
+  CrustStructure : String
+  Price : Decimal
+}
+class Order {
+  OrderID : String
+  PlacedDate : DateTime
+  DeliveryDeadline : Time
+  NumberOfPeople : Integer
+}
+class Entertainer {
+  StageName : String
+  Bio : String
+  PricePerHour : Decimal
+}
+class EntertainerAvailability {
+  DayOfWeek : String
+}
+
+
+@enduml

@@ -1,0 +1,20 @@
+CLASSES
+Customer: Name String, Email String
+RideHailService: PickupTime DateTime, DropoffTime DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Double, NumberOfPassengers Int, Fee Double, RequestType String, LeadCustomerName String
+RideShareService: PickupTime DateTime, DropoffTime DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Double, NumberOfCustomers Int, CustomerNames List<String>, NegotiatedFee Double
+Car: OwnerName String, AccidentDate DateTime, AccidentLocation String, DamageAmount Double
+SelfDrivingCab: Status String
+AppRequest: RequestType String
+HandWaveRequest: GestureRecognition Boolean
+TreePlanting: NumberOfUses Int
+RELATIONS
+Customer 1 -- 0..* RideHailService
+RideHailService 1 -- 0..1 Customer
+Customer 1 -- 0..* RideShareService
+RideShareService 1 -- 0..* Customer
+Car 1 -- 0..* Accident
+SelfDrivingCab ISA Car
+RideHailService 1 -- 0..1 AppRequest
+RideHailService 1 -- 0..1 HandWaveRequest
+Customer 1 -- 0..* TreePlanting
+END

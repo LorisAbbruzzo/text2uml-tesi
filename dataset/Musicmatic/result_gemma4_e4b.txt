@@ -1,0 +1,27 @@
+@startuml
+
+class User{ int ID, String name, String address }
+class RegularUser{ }
+class BusinessUser{ String VATNumber }
+class Song{ String title, Integer year, Integer length, String genre }
+class Artist{ String name, Date dateOfBirth, String websiteURL }
+class Single{ }
+class Hit{ Integer trackNumber }
+class Album{ }
+
+User <|-- RegularUser
+User <|-- BusinessUser
+
+Artist "1" -- "0..*" Song : has
+
+Song "*" -- "1" Artist : belongs_to
+
+BusinessUser "1" -- "0..*" Song : uploads
+
+RegularUser "1" -- "0..*" Single : buys
+
+Album "1" -- "1..*" Hit : consists_of
+
+RegularUser "0..*" -- "0..*" Album : suggests
+
+@enduml

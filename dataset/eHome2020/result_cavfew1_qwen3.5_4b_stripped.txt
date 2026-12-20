@@ -1,0 +1,37 @@
+@startuml
+
+class Apartment {
+  Address : String
+}
+class Room {
+  Description : String
+}
+class Sensor {
+  VendorId : String
+  Description : String
+  Unit : String
+  MinValue : Double
+  MaxValue : Double
+}
+class SensorController {
+  Username : String
+  Password : String
+}
+class EHomeSystem
+class EMonitor
+class AlertMessage {
+  EmailAddress : String
+}
+class EnergyValue {
+  Timestamp : Date
+  Value : Double
+}
+
+Apartment "1" -- "0..*" Room
+Room "1" -- "0..*" Sensor
+Sensor "1" -- "0..*" EnergyValue
+Apartment "1" -- "0..*" EHomeSystem
+EHomeSystem "1" -- "0..*" AlertMessage
+Sensor "1" -- "0..*" EMonitor
+
+@enduml

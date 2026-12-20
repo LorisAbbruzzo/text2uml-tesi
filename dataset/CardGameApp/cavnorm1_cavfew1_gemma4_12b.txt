@@ -1,0 +1,22 @@
+Game: ID String
+Player: ID String
+Card: ID String, Height String
+Suit: Name String
+ScoringTable: ID String
+Round: ID String, PointValue Int, WinningPlayers List<Player>
+SoloRound: SoloType String, SoloPlayer Player
+MandatorySoloRound ISA SoloRound
+JackRound ISA Round
+TrumpSolo ISA SoloRound
+JackSolo ISA SoloRound
+QueenSolo ISA SoloRound
+enum Suit: Diamonds, Hearts, Spades, Clubs
+enum SoloType: Trump, Jack, Queen
+Game 1..1 -- 4..4 Player
+Game 1..1 -- 1..1 Deck
+Game 1..1 -- 1..1 ScoringTable
+Deck 1..1 -- 1..48 Card
+Card 1..1 -- 1..1 Suit
+ScoringTable 1..1 -- 0..* Round
+Round 1..1 -- 0..* WinningPlayers
+SoloRound 1..1 -- 1..1 SoloPlayer

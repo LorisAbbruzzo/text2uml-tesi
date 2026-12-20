@@ -1,0 +1,15 @@
+CLASSES
+Aircraft: Model String, Price Double, Options List<String>, DeliveryDate Date
+SalesAgreement: Customer Name String
+Contract: Status String, SalesPerson Employee
+Acquisition: Aircraft AircraftRef, Price Double, Options List<String>, DeliveryDate Date
+Employee: Name String
+AirlineCompany: Name String
+
+RELATIONS
+SalesAgreement 1 -- 0..* Contract
+Contract 1 -- 0..* Acquisition
+Contract 1 -- 0..* Employee
+Acquisition 1 -- 1 Aircraft
+AirlineCompany 0..* -- 0..* AirlineCompany
+END

@@ -1,0 +1,44 @@
+Bus: LineNumber String  
+Trajectory: Description String  
+Line: Category String  
+MENSO: ValidityDate Date  
+Invoice: Amount Double, Discount Double  
+User: HomeAddress String, OfficeAddress String, WorkingHours String  
+
+Bus 1..* -- 1..* Line  
+Trajectory 0..* -- 1..* Line  
+Line 1..* -- 0..* Trajectory  
+Bus 1..* -- 0..* Trajectory  
+MENSO 1..1 -- 1..* Invoice  
+User 1..1 -- 1..* MENSO  
+User 1..1 -- 0..* Invoice  
+
+Trajectory 0..1 -- 1..* Approval  
+Approval: Status String  
+
+Approval 1..1 -- 1..* Trajectory  
+Trajectory 1..1 -- 0..1 Approval  
+
+Trajectory 1..1 -- 0..1 Suspension  
+Suspension: Reason String  
+
+Trajectory 1..1 -- 0..1 Cancellation  
+CancellingAuthority: Name String  
+
+Trajectory 1..1 -- 0..* Trip  
+Trip: Time DateTime, Date Date, Line String  
+
+User 1..1 -- 0..* Trip  
+Trip 1..1 -- 1..* User  
+
+Invoice 1..1 -- 0..* Payment  
+Payment: Amount Double, Date Date  
+
+User 1..1 -- 0..* Payment  
+Payment 1..1 -- 1..* User  
+
+Trajectory 1..1 -- 0..* Pattern  
+Pattern: Description String  
+
+User 1..1 -- 0..* Pattern  
+Pattern 1..1 -- 1..* User

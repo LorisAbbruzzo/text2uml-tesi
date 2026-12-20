@@ -1,0 +1,23 @@
+Traveller: Name String, BillingInfo String, TravelPreferences String
+Hotel: Address String, City String, HotelChain String
+RoomType: RoomTypeName String
+Booking: BookingID String, Price Number, PaymentMethod String, ConfirmationStatus String, CancellationDeadline Date
+Offer: OfferID String, SpecialPrice Number, HotelName String
+
+Traveller 1..* -- 0..* Booking
+Hotel 1..* -- 0..* Booking
+RoomType 1..* -- 0..* Booking
+Booking 1..1 -- 1..* Traveller
+Offer 1..* -- 1..* Hotel
+Offer 1..* -- 0..* Booking
+
+Traveller ISA BusinessTraveller
+BusinessTraveller: Name String, BillingInfo String, TravelPreferences String
+Hotel ISA ChainHotel
+ChainHotel: Address String, City String, HotelChain String
+RoomType ISA StandardRoom
+StandardRoom: RoomTypeName String
+Booking ISA PreliminaryBooking
+PreliminaryBooking: BookingID String, Price Number, ConfirmationStatus String, CancellationDeadline Date
+Offer ISA SpecialOffer
+SpecialOffer: OfferID String, SpecialPrice Number

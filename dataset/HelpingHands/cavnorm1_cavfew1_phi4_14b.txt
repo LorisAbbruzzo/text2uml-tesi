@@ -1,0 +1,23 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, Description String
+PickupSchedule: Date Date, TimeRange String
+PickupVehicle: StorageSpace Double, Available Boolean
+VolunteerDriver: AvailableDays List<String>
+PickupRoute: Date Date
+SecondHandArticle: Description String, RFID String, Category String
+NonPerishableFood
+DistributionCenter
+FoodBank
+Client: Name String, StreetAddress String, PhoneNumber String, Email String, NeededCategories List<String>
+Delivery
+Resident 1 -- 0..* PickupSchedule
+PickupSchedule 1 -- 1..* SecondHandArticle
+PickupSchedule 1 -- 0..* NonPerishableFood
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 0..* -- 0..* PickupRoute
+PickupRoute 1 -- 0..* PickupSchedule
+DistributionCenter 1 -- 0..* SecondHandArticle
+SecondHandArticle 1 -- 0..1 RFID
+SecondHandArticle 1 -- 0..1 Category
+FoodBank 1 -- 0..* NonPerishableFood
+Client 1 -- 0..* Delivery
+Delivery 1 -- 0..1 SecondHandArticle

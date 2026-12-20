@@ -1,0 +1,20 @@
+CLASSES
+Sensor: VendorId String, Description String, Unit String
+TemperatureSensor: MinValue Float, MaxValue Float
+PowerSensor: TotalConsumption Float
+Apartment: Address String
+Room: Description String
+SensorController: Username String, Password String
+Value: Timestamp Date, MeasuredValue Float
+E_Monitor: 
+Inhabitant: IsAdmin Boolean
+RELATIONS
+TemperatureSensor 1..1 -- 0..* Sensor
+PowerSensor 1..1 -- 0..* Sensor
+Apartment 1..1 -- 2..* Room
+Room 1..1 -- 1..* Sensor
+SensorController 1..1 -- 1..* Inhabitant
+Sensor 1..1 -- 1..1 Value
+E_Monitor 1..1 -- 0..* Sensor
+Inhabitant 0..* -- 1..* Sensor
+END

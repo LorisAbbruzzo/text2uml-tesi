@@ -1,0 +1,11 @@
+ResearchGroup: Name String, Department String
+Department: Name String
+Researcher: Name String, CurrentGroup ResearchGroup
+WorkPackage: ID String, Leader ResearchGroup
+Assignment: Status String
+
+ResearchGroup 1 -- 0..* WorkPackage
+ResearchGroup 0..* -- 1 Department
+Researcher 1 -- 0..* Assignment
+WorkPackage 1 -- 0..* Assignment
+Researcher 1 -- 0..* Assignment

@@ -1,0 +1,36 @@
+@startuml
+
+class City {
+  Name : String
+}
+class Driver {
+  Name : String
+  ID : String
+}
+class Shift {
+  Type : String
+}
+
+BusTransportationManagementSystem "1..1" -- "0..*" Driver
+BusTransportationManagementSystem "1..1" -- "0..*" Bus
+BusTransportationManagementSystem "1..1" -- "0..*" BusRoute
+BusTransportationManagementSystem "1..1" -- "0..*" Shift
+Assignment "1..1" -- "1..1" Bus
+Assignment "1..1" -- "1..1" BusRoute
+Assignment "1..1" -- "1..1" Driver
+Assignment "1..1" -- "1..1" Shift
+BusRoute "1..1" -- "1..*" Assignment
+Bus "1..1" -- "1..*" Assignment
+Driver "1..1" -- "1..*" Assignment
+Shift "1..1" -- "1..*" Assignment
+BusTransportationManagementSystem "1..1" -- "0..*" Overview
+Overview "1..1" -- "1..*" BusRoute
+Overview "1..1" -- "1..*" Bus
+Overview "1..1" -- "1..*" Driver
+Overview "1..1" -- "1..*" Shift
+BusRoute "1..1" -- "1..*" Overview
+Bus "1..1" -- "1..*" Overview
+Driver "1..1" -- "1..*" Overview
+Shift "1..1" -- "1..*" Overview
+
+@enduml

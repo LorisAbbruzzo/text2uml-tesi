@@ -1,0 +1,16 @@
+User: Username String, Password String, IsAdmin Boolean
+Game: Name String, HallOfFame String, MinSpeed Integer, SpeedIncreaseFactor Float, MaxLength Integer, MinLength Integer
+Block: Color String, Worth Integer
+Level: Number Integer, IsRandom Boolean, StartingArrangement String
+Paddle: Length Integer
+Ball: Speed Float, Direction String
+Grid: Position String
+HallOfFame: Scores List<String>
+
+User 1..* -- 0..* Game
+Game 1..1 -- 1..* Level
+Game 1..1 -- 1..* Block
+Level 1..1 -- 1..* Block
+Level 1..1 -- 1..1 Paddle
+Level 1..1 -- 1..1 Ball
+Game 1..1 -- 1..* HallOfFame

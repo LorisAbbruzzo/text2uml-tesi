@@ -1,0 +1,12 @@
+Card: ID String, Suit Suit, Rank Rank
+Deck: ID String
+Player: ID String
+Game: ID String
+ScoringTable: ID String
+Round: ID String
+SoloRound: ID String
+JackRound: ID String
+MandatorySoloRound: ID String
+Suit: Diamond, Heart, Spade, Club
+Rank: RankType
+RankType: Lower, Equal, Higher

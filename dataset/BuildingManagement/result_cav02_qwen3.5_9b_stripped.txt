@@ -1,0 +1,68 @@
+@startuml
+
+class WebPortal {
+  VersionNumber : String
+  URLAddress : String
+}
+class Building {
+  ID : String
+  Name : String
+  EnergyClass : String
+  Address : String
+  YearOfConstruction : Integer
+  Owner : User
+}
+class Entry {
+  Name : String
+  Content : String
+  Unit : String
+  IsPublic : Boolean
+}
+class Image {
+  FileName : String
+  ProfilePhoto : Boolean
+}
+class User {
+  UserName : String
+  EmailAddress : String
+  Password : String
+  AdminIDCardNumber : String
+}
+class SearchForBuildings {
+  Query : String
+}
+class ViewBuildingDetails {
+  BuildingID : String
+}
+class AddEntryToBuilding {
+  BuildingID : String
+  EntryName : String
+  EntryContent : String
+  EntryUnit : String
+}
+class PublishEntry {
+  EntryID : String
+}
+class DeleteComment {
+  CommentID : String
+}
+class CreateUserAccount {
+  UserName : String
+  EmailAddress : String
+  Password : String
+}
+class ActivateUser {
+  UserID : String
+}
+class SetAdminRights {
+  UserID : String
+}
+
+User <|-- Administrator
+WebPortal "1..*" -- "0..*" Building
+Building "1..1" -- "0..*" Entry
+Building "0..1" -- "0..*" Image
+User "1..1" -- "0..*" Building
+User "0..*" -- "0..*" Comment
+
+@enduml

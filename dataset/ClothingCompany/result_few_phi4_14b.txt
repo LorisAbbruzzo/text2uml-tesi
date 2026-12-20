@@ -1,0 +1,52 @@
+```plantuml
+@startuml
+
+class Product {
+    String Name
+    String Description
+    Double NetPrice
+    String Manufacturer
+    String Country
+}
+
+class Country {
+    String Name
+    Double VATRate
+    String Currency
+    Double ConversionRateToEuro
+}
+
+class Representative {
+    String FirstName
+    String LastName
+    String SocialSecurityNumber
+    String TelephoneNumber
+    String EmailAddress
+}
+
+class Customer {
+    String Name
+    String Address
+    String TelephoneNumber
+    String EmailAddress
+    "0..*" Country
+}
+
+class Order {
+    String OrderId
+    Int Quantity
+    Date OrderDate
+    Date DesiredDeliveryDate
+}
+
+Product "1" -- "0..*" Country
+Product "1" -- "0..1" Representative
+Product "1" -- "0..*" Customer
+Order "1" -- "1" Product
+Order "1" -- "1" Representative
+Customer "1" -- "0..*" Order
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for managing customers, products, orders, and related items for a clothing company. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

@@ -1,0 +1,13 @@
+CLASSES
+University
+Department
+ResearchGroup: Department
+Researcher: ResearchGroup
+Project
+WorkPackage: Project
+ResearchGroup 1..* -- 1..* Researcher
+WorkPackage 1..1 -- 1..1 ResearchGroup
+Researcher 0..* -- 0..* WorkPackage
+Project 1..1 -- 1..* WorkPackage
+Department 1..* -- 1..* ResearchGroup
+END

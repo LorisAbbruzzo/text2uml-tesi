@@ -1,0 +1,20 @@
+CLASSES
+Game: GameID String, Layout String
+Board: LayoutData String
+Tile: TileID String, Color String, IsHidden Boolean, IsAction Boolean, ActionTurns Int
+ConnectionPiece: PieceID String
+ActionCard: CardID String, Instruction String
+PlayingPiece: PieceID String, Color String
+Player: PlayerID String, StartingPosition String
+Die: Value Int
+Deck: CardCount Int
+RELATIONS
+Game 1 -- 1..* Board
+Board 1 -- 1..* Tile
+Tile 1 -- 0..* ConnectionPiece
+Game 1 -- 1..* ActionCard
+Deck 1 -- 0..* ActionCard
+Game 1 -- 0..* Player
+Player 1 -- 1..1 PlayingPiece
+Player 0..* -- 0..* Die
+END

@@ -1,0 +1,10 @@
+Traveller: Name String, BillingAddress String, CompanyName String, TravelPreferences List<String>, CreditCardInfo String, ReliabilityRating Float
+Hotel: Name String, Address String, City String, HotelChain String, Rating Integer
+RoomType: Type String
+Booking: BookingID String, TravellerRef Traveller, HotelRef Hotel, RoomTypeRef RoomType, ArrivalDate Date, DepartureDate Date, NumberOfRooms Integer, MaxCost Float, PaymentType String (PrePaid, AtHotel), CancellationDeadline Date, Status String (Preliminary, Finalized, Cancelled)
+Offer: OfferID String, BookingRef Booking, SpecialPrice Float, ValidUntil Date
+
+Traveller 1..* -- 0..* Booking
+Booking 1..1 -- 1..1 Hotel
+Booking 1..1 -- 1..1 RoomType
+Hotel 1..* -- 0..* Offer

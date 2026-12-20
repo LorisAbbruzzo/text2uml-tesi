@@ -1,0 +1,24 @@
+InsuranceCompany
+Customer: Name String, ContactInfo String
+Broker: Name String, RegistrationID String
+InsurancePolicy: PolicyType String, CoverageDetails String
+Contract: ContractID String, SigningDate Date, BillingFrequency String
+Offer: OfferID String, Status String
+ClaimCase: CaseID String, Status String
+Estimator: Name String, ExpertiseArea String
+Report: ReportID String, Content String
+CompensationDecision: DecisionID String, EligibleCosts String
+InsuranceProduct: ProductName String, Price Double
+
+InsuranceCompany 1..1 -- * Customer
+InsuranceCompany 1..1 -- * Broker
+Customer 1..1 -- 1..1 Broker
+Customer 1..* -- * InsurancePolicy
+Customer 1..1 -- * Contract
+Contract 1..1 -- 1..1 Offer
+Contract 1..1 -- * InsurancePolicy
+Customer 1..1 -- * ClaimCase
+ClaimCase 1..1 -- 1..* Report
+Estimator 1..1 -- * Report
+ClaimCase 1..1 -- 1..1 CompensationDecision
+CompensationDecision 1..1 -- 1..1 Customer

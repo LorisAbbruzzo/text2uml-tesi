@@ -1,0 +1,24 @@
+University:  
+ResearchGroup:  
+Department:  
+Researcher:  
+Project:  
+WorkPackage:  
+
+ResearchGroup 0..* -- 1..1 Department  
+Researcher 1..1 -- 1..1 ResearchGroup  
+Project 1..1 -- 1..* WorkPackage  
+WorkPackage 1..1 -- 1..1 ResearchGroup  
+Researcher 0..* -- 0..* WorkPackage  
+
+ResearchGroup 0..* -- 0..* Researcher  
+Department 1..* -- 1..* ResearchGroup  
+Project 1..1 -- 1..* WorkPackage  
+WorkPackage 1..1 -- 1..1 ResearchGroup  
+Researcher 0..* -- 0..* WorkPackage  
+
+Researcher 0..* -- 0..* WorkPackage  
+WorkPackage 1..1 -- 1..1 ResearchGroup  
+ResearchGroup 0..* -- 0..* Researcher  
+Department 1..* -- 1..* ResearchGroup  
+Project 1..1 -- 1..* WorkPackage

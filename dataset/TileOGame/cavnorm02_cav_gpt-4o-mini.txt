@@ -1,0 +1,21 @@
+GameDesigner: Name String
+
+Player: Name String, Color String
+
+Tile: IsHidden Boolean, IsVisited Boolean
+
+ConnectionPiece
+
+ActionCard: Description String
+
+Game
+
+Die
+
+GameDesigner 1..1 -- 0..* Tile
+GameDesigner 1..1 -- 0..* ActionCard
+Game 1..1 -- 2..4 Player
+Game 1..1 -- 0..* Tile
+Tile 0..1 -- 0..1 Tile
+Tile 0..* -- 0..* ConnectionPiece
+Tile 0..* -- 0..* ActionCard

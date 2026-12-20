@@ -1,0 +1,46 @@
+@startuml
+
+class User {
+  Username : String
+  Password : String
+}
+class Game {
+  Name : String
+  MinSpeed : Integer
+  SpeedIncreaseFactor : Integer
+  MaxLength : Integer
+  MinLength : Integer
+}
+class Block {
+  Color : String
+  Points : Integer
+}
+class Level {
+  Number : Integer
+  IsRandom : Boolean
+  StartingArrangement : String
+}
+class Grid {
+  Position : String
+}
+class HallOfFame {
+  Entries : String
+}
+class Ball {
+  Speed : Integer
+  Direction : String
+}
+class Paddle {
+  Length : Integer
+}
+class GameSession {
+  Status : String
+}
+class Score {
+  Value : Integer
+}
+
+User <|-- Player
+User <|-- Admin
+
+@enduml

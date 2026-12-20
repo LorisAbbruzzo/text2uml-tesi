@@ -1,0 +1,64 @@
+@startuml
+
+class Customer {
+  CustomerID : String
+  Name : String
+}
+class Broker {
+  BrokerID : String
+  Name : String
+}
+class InsurancePolicy {
+  PolicyID : String
+  Type : String
+}
+class Contract {
+  ContractID : String
+  DateSigned : Date
+  Price : Double
+}
+class Claim {
+  ClaimID : String
+  DateFiled : Date
+}
+class ClaimCase {
+  CaseID : String
+  Status : String
+}
+class Estimator {
+  EstimatorID : String
+  Expertise : String
+}
+class CompensationDecision {
+  DecisionID : String
+  Amount : Double
+}
+class Invoice {
+  InvoiceID : String
+  Amount : Double
+  Period : String
+}
+
+Client <|-- Customer
+Employee <|-- Broker
+Policy <|-- InsurancePolicy
+Agreement <|-- Contract
+Event <|-- Claim
+Case <|-- ClaimCase
+Expert <|-- Estimator
+Decision <|-- CompensationDecision
+Billing <|-- Invoice
+Customer "1..*" -- "0..*" Contract
+Broker "1..*" -- "0..*" Customer
+Customer "1..*" -- "0..*" InsurancePolicy
+InsurancePolicy "1..*" -- "0..*" Contract
+Contract "1..1" -- "1..*" Invoice
+Customer "1..*" -- "0..*" Claim
+Claim "1..1" -- "1..*" ClaimCase
+ClaimCase "1..*" -- "1..*" Estimator
+Estimator "1..*" -- "1..*" ClaimCase
+ClaimCase "1..1" -- "0..1" CompensationDecision
+CompensationDecision "1..1" -- "1..*" Claim
+Claim "1..1" -- "1..*" CompensationDecision
+
+@enduml

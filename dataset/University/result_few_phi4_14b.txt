@@ -1,0 +1,57 @@
+```plantuml
+@startuml
+
+class University {
+    String Name
+}
+
+class Faculty {
+    String Name
+}
+
+class Institute {
+    String Name
+    String Address
+}
+
+class Dean {
+    String SocialSecurityNumber
+    String Name
+    String Email
+}
+
+class Employee {
+    String SocialSecurityNumber
+    String Name
+    String Email
+}
+
+class ResearchAssistant {
+    String FieldOfResearch
+}
+
+class Project {
+    String Name
+    Date StartDate
+    Date EndDate
+}
+
+class Course {
+    Int ID
+    String Name
+    Int WeeklyDuration
+}
+
+University "1" -- "0..*" Faculty
+Faculty "1" -- "0..*" Institute
+Faculty "1" -- "1" Dean
+University "1" -- "0..*" Employee
+Employee "1" -- "0..1" ResearchAssistant
+ResearchAssistant "0..*" -- "0..*" Project
+ResearchAssistant "0..*" -- "0..*" Course
+Course "1" -- "0..*" ResearchAssistant
+
+@enduml
+```
+
+This UML diagram represents the structure of a university, including faculties, institutes, deans, employees, research assistants, projects, and courses, with appropriate relationships and cardinalities.

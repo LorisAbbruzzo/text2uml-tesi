@@ -1,0 +1,13 @@
+FitnessCenter: Name String, Address String
+Room: Number Integer, MaxCapacity Integer
+Person: FirstName String, FamilyName String, BirthDate Date
+Trainer: Diploma String
+Session: Date Date, StartHour Time
+GroupSession ISA Session
+GroupSession: Type String
+IndividualSession ISA Session
+
+FitnessCenter 1..1 -- 1..* Room
+Person 0..* -- 0..* Session
+Trainer 0..* -- 0..* GroupSession
+Session 1..1 -- 0..* Room

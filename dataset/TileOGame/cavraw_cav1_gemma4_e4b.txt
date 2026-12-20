@@ -1,0 +1,24 @@
+CLASSES
+Game: Name String
+Tile: TileType, Position Position
+Player: PlayerID, Color Color
+Die
+ConnectionPiece
+ActionCard: Name String
+Board
+GameDesigner
+enum TileType: Regular, Hidden, Action
+enum PlayerID: Player1, Player2, Player3, Player4
+RELATIONS
+GameDesigner 1..1 -- 1..* Game
+Game 1..1 -- 1 Board
+Board 1..* -- 1..* Tile
+Tile 0..1 -- 0..1 Tile
+Tile 0..1 -- 0..1 Tile
+Tile 0..1 -- 0..1 Tile
+Tile 0..1 -- 0..1 Tile
+Game 1..* -- 1..* Player
+Player 1..1 -- 1..* Tile
+Game 1..1 -- 1..* ActionCard
+Board 1..* -- 1..* ConnectionPiece
+END

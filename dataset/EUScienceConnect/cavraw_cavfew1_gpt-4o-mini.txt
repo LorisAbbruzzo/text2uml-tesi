@@ -1,0 +1,16 @@
+CLASSES
+Person: PersonID String, PhoneNumber String, Keywords List<String>
+Institution: InstitutionCode String
+ScientificArticle: DOI String, Title String, CitationCount Int
+PeerReviewedPaper: Reviewer String
+TechnicalReport
+Publisher: Name String
+Journal: ImpactFactor Double
+RELATIONS
+Person 0..* -- 0..* ScientificArticle
+ScientificArticle 1 -- 0..* Person
+ScientificArticle 1 -- 0..1 PeerReviewedPaper
+Institution 1 -- 0..* TechnicalReport
+Publisher 1 -- 0..* Journal
+Journal 1 -- 0..* PeerReviewedPaper
+END

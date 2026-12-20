@@ -1,0 +1,19 @@
+Cruise: CruiseNumber String, Name String, StartDate Date, EndDate Date
+Provider: Name String, Location String
+Employee: Name String, SocialSecurityNumber String
+Guest: Name String, IsVIP Boolean
+Ship: Name String, NumberOfDecks Integer, Length Integer, NumberOfPassengers Integer
+Booking: BookingNumber String, BookingDate Date
+TravelAgency: Name String, Address String
+DestinationArea: Name String, SeaName String
+Show: Title String, Duration Integer
+Ticket: TicketNumber String
+
+Cruise 1..* -- 1 Provider
+Cruise 1..* -- 0..* Employee
+Cruise 0..* -- 0..* Guest
+Cruise 0..* -- 0..* Ship
+Cruise 0..* -- 0..* Booking
+Cruise 0..* -- 0..* DestinationArea
+Cruise 1..* -- 0..* Show
+Cruise 1..* -- 0..* Ticket

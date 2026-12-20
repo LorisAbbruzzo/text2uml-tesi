@@ -1,0 +1,10 @@
+Tutor: Name String, Email String, BankAccount String, ExpertiseLevel String, HourlyPrice Float, WeeklyAvailability String
+Student: Name String, Email String
+TutoringRequest: TargetDateTime DateTime, Level String
+TutoringSession: SessionStatus String, SessionPrice Float
+Subject: Name String
+
+Tutor 0..* -- 0..* Student
+Tutor 0..* -- 0..* TutoringRequest
+TutoringRequest 1..1 -- 1..1 TutoringSession
+TutoringSession 1..1 -- 0..* Subject

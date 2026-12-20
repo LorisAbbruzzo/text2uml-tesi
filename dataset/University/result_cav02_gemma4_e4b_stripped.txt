@@ -1,0 +1,39 @@
+@startuml
+
+class Faculty {
+  name : String
+}
+class Institute {
+  name : String
+  address : String
+}
+class Employee {
+  socialSecurityNumber : String
+  name : String
+  email : String
+}
+class ResearchAssistant {
+  name : String
+  researchField : String
+}
+class Project {
+  name : String
+  startDate : Date
+  endDate : Date
+}
+class Course {
+  id : String
+  name : String
+  weeklyDurationHours : Integer
+}
+
+University "1..*" -- "1..*" Faculty
+Faculty "1..1" -- "1..*" Institute
+University "1..*" -- "0..*" Employee
+Employee "1..*" -- "0..*" ResearchAssistant
+Institute "1..*" -- "0..*" ResearchAssistant
+ResearchAssistant "1..*" -- "0..*" Project
+ResearchAssistant "1..*" -- "0..*" Course
+Employee <|-- ResearchAssistant
+
+@enduml

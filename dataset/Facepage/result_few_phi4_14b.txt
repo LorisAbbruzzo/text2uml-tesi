@@ -1,0 +1,38 @@
+```plantuml
+@startuml
+
+class User {
+    String ID
+    String Name
+    String Email
+    Date DateOfBirth
+}
+class Account {
+    String AccountNumber
+    String Type
+}
+class BusinessAccount extends Account {
+    String CompanyName
+}
+class PersonalAccount extends Account {}
+class Page {
+    String PageName
+    Int NumberOfVisits
+}
+class AdvertisementPage extends Page {
+    Double BounceRate
+    Double ClickThroughRate
+    Double ConversionRate
+}
+
+User "1" -- "1" Account
+Account "1" -- "0..*" Page
+PersonalAccount "1" -- "0..*" Page
+BusinessAccount "1" -- "0..*" AdvertisementPage
+User "1" -- "0..1" PersonalAccount
+User "1" -- "0..1" BusinessAccount
+
+@enduml
+```
+
+This UML diagram represents the structure of the Facepage social network site as described in the specification text. It includes classes for users, accounts, business accounts, personal accounts, pages, and advertisement pages, along with their relationships and multiplicities.

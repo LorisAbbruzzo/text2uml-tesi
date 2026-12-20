@@ -1,0 +1,30 @@
+Home
+Department
+Room
+Bed: Category String
+Inhabitant
+Category: Price Double, Type String
+Registration
+Assessment
+WaitingList
+Proposal
+Invoice
+Payment: Amount Double
+CreditNote: Amount Double
+
+Home 1..1 -- 1..* Department
+Department 1..1 -- 1..* Room
+Room 1..1 -- 1..* Bed
+Inhabitant 1..1 -- 1..1 Bed
+Bed 1..1 -- 1..1 Category
+Inhabitant 1..1 -- 0..* Proposal
+Category ISA TypeOfStay
+Inhabitant 1..1 -- 1..1 Registration
+Registration 1..1 -- 1..1 Assessment
+Assessment 1..1 -- 1..1 WaitingList
+WaitingList 1..1 -- 1..* Proposal
+Proposal 1..1 -- 1..1 Inhabitant
+Inhabitant 1..1 -- 0..* Invoice
+Invoice 1..1 -- 1..1 Payment
+Payment 1..1 -- 1..1 Invoice
+Invoice 1..1 -- 0..1 CreditNote

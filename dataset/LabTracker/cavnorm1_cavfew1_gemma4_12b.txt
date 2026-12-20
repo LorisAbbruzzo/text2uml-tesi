@@ -1,0 +1,34 @@
+Doctor: Name String, PractitionerNumber Int, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidDate Date, RepetitionCount Int, RepetitionInterval Interval
+Test: TestID String, Duration Int, Group String
+Report: Content String, Result String
+Appointment: ConfirmationNumber String, Date Date, StartTime Time, EndTime Time
+Lab: Address String, RegistrationNumber String, BusinessHours String, CancellationFee Double
+enum Interval: Weekly, Monthly, HalfYearly, Yearly
+
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 0..* Test
+Test 1 -- 0..* Report
+Patient 1 -- 0..* Appointment
+Appointment 1 -- 1..1 Requisition
+Appointment 1 -- 1..1 Lab
+Lab 1 -- 0..* Appointment
+Doctor: Name String, PractitionerNumber Int, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidDate Date, RepetitionCount Int, RepetitionInterval Interval
+Test: TestID String, Duration Int, Group String
+Report: Content String, Result String
+Appointment: ConfirmationNumber String, Date Date, StartTime Time, EndTime Time
+Lab: Address String, RegistrationNumber String, BusinessHours String, CancellationFee Double
+enum Interval: Weekly, Monthly, HalfYearly, Yearly
+
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 0..* Test
+Test 1 -- 0..* Report
+Patient 1 -- 0..* Appointment
+Appointment 1 -- 1..1 Requisition
+Appointment 1 -- 1..1 Lab
+Lab 1 -- 0..* Appointment

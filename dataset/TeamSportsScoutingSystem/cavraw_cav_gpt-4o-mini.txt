@@ -1,0 +1,20 @@
+Employee: Name String
+HeadCoach: 
+HeadScout: 
+Scout: 
+PlayerProfile: TargetPosition String, Attributes String
+ScoutingReport: Pros Cons String, Recommendation String
+ShortList: 
+LongList: 
+
+HeadCoach 1..1 -- 0..* PlayerProfile
+Scout 0..* -- 0..* LongList
+HeadScout 1..1 -- 0..* ScoutingReport
+PlayerProfile 1..1 -- 0..* ShortList
+PlayerProfile 1..1 -- 0..* LongList
+Scout 1..* -- 0..* ShortList
+Director 1..1 -- 0..* PlayerProfile
+
+HeadCoach ISA Employee
+HeadScout ISA Employee
+Scout ISA Employee

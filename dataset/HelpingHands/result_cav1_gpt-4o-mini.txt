@@ -1,0 +1,45 @@
+@startuml
+
+class Store {
+  Name : String
+  Address : String
+}
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  ItemDescription : String
+}
+class Vehicle {
+  StorageSpace : String
+}
+class Driver {
+  AvailabilityDays : List<String>
+}
+class Employee {
+  Name : String
+}
+class Article {
+  Description : String
+  Quality : String
+  Category : String
+}
+class Delivery {
+  DeliveryAddress : String
+}
+class Pickup {
+  PickupTime : String
+}
+
+Store "1..*" -- "0..*" Resident
+Store "1..*" -- "0..*" Vehicle
+Vehicle "1..*" -- "0..*" Driver
+Store "1..1" -- "0..*" Employee
+Employee "0..*" -- "0..*" Article
+Resident "0..*" -- "0..*" Pickup
+Pickup "1..1" -- "0..*" Vehicle
+Driver "0..*" -- "0..*" Delivery
+Employee "0..*" -- "0..*" Delivery
+
+@enduml

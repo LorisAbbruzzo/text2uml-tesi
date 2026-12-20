@@ -1,0 +1,37 @@
+@startuml
+
+class GameDesigner {
+  Name : String
+}
+class Game {
+  IsActive : Boolean
+}
+class Player {
+  Name : String
+  Color : String
+}
+class Tile {
+  IsHidden : Boolean
+  IsVisited : Boolean
+}
+class ActionTile {
+  TurnsRemaining : Int
+}
+class ConnectionPiece
+class ActionCard {
+  Type : String
+}
+class Die {
+  Value : Int
+}
+
+GameDesigner "1" -- "0..*" Game
+Game "1" -- "2..4" Player
+Game "1" -- "0..*" Tile
+Tile "0..1" -- "0..*" ConnectionPiece
+Tile "1" -- "0..*" ActionTile
+Player "0..*" -- "1..*" ActionCard
+ActionTile "1" -- "0..*" ActionCard
+Player "1" -- "0..1" Die
+
+@enduml

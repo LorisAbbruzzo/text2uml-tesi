@@ -1,0 +1,12 @@
+Student: Name String, RegistrationList Course  
+Course: Title String, TaughtBy TeachingAssistant  
+TeachingAssistant: Name String, CoursesTaught Course  
+Appointment: Date Date, Course Course, TeachingAssistant TeachingAssistant  
+
+Student 1..* -- 0..* Appointment  
+Course 1..1 -- 1..* Appointment  
+TeachingAssistant 1..1 -- 1..* Appointment  
+
+Course 1..* -- 1..* Student  
+Course 1..* -- 1..* TeachingAssistant  
+TeachingAssistant 1..* -- 1..* Course

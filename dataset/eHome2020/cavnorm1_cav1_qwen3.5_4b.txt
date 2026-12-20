@@ -1,0 +1,19 @@
+Apartment: Address String, RoomCount Integer
+Room: Description String
+Sensor: VendorId String, Description String, Unit String, MinValue Double, MaxValue Double
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor
+Inhabitant: Username String, Password String, EmailAddress String, HasAdminRights Boolean
+SensorController: Inhabitants List<Inhabitant>, Sensors List<Sensor>
+E-Monitor: Thresholds List<SensorThreshold>
+SensorThreshold: Sensor SensorRef, ThresholdValue Double
+Measurement: Timestamp Date, Value Double
+RoomAssignment: Room RoomRef, Sensor SensorRef
+
+Apartment 1..1 -- 2..* Room
+Room 1..1 -- 0..* Sensor
+Sensor 1..1 -- 1 SensorThreshold
+Sensor 1..* -- 1 Measurement
+Inhabitant 1..* -- 1 Apartment
+SensorController 1..1 -- 1 Apartment
+E-Monitor 1..* -- 1 SensorThreshold

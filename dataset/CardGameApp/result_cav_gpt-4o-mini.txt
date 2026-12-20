@@ -1,0 +1,40 @@
+@startuml
+
+class Game {
+  ID : String
+}
+class Player {
+  ID : String
+}
+class Deck {
+  ID : String
+}
+class Card {
+  ID : String
+  Suit : String
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+  WinningPlayers : String
+  PointValue : Int
+}
+class SoloRound {
+  TypeOfSolo : String
+}
+
+Game "1..1" -- "4..*" Player
+Game "1..1" -- "1..1" Deck
+Game "1..1" -- "1..*" ScoringTable
+ScoringTable "1..1" -- "0..*" Round
+Round "1..1" -- "0..*" Player
+Round "1..1" -- "0..1" SoloRound
+SoloRound "1..1" -- "1..1" Player
+SoloRound "0..1" -- "0..*" MandatorySoloRound
+Round "0..1" -- "0..*" JackRound
+Deck "1..1" -- "0..*" Card
+Card "1..1" -- "0..*" Suit
+
+@enduml

@@ -1,0 +1,6 @@
+Traveller: Name String, BillingAddress String, CompanyName String, ReliabilityRating Double
+Hotel: Name String, Address String, City String, ChainName String
+RoomType: Type String
+Booking: BookingID String, ArrivalDate Date, DepartureDate Date, NumberOfRooms Int, MinRating Int, MaxBudget Double, PaymentMethod String, CancellationDeadline Date, Status String
+Offer: OfferID String, SpecialPrice Double, ValidUntil Date
+HotelChain

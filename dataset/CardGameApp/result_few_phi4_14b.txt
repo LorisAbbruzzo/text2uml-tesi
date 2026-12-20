@@ -1,0 +1,43 @@
+```plantuml
+@startuml
+
+class Game {
+    String ID
+}
+class Player {
+    String ID
+}
+class Deck {
+    String ID
+    Int NumberOfCards
+}
+class Card {
+    String ID
+    String Suit
+}
+class ScoringTable {
+    String ID
+}
+class Round {
+    String ID
+    Boolean IsJackRound
+    Boolean IsSoloRound
+    Boolean IsMandatorySoloRound
+}
+class SoloRound extends Round {
+    String SoloType
+    Player SoloPlayer
+}
+
+Game "1" -- "4" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+Deck "1" -- "0..48" Card
+ScoringTable "1" -- "0..*" Round
+Round "1" -- "0..*" Player
+SoloRound "1" -- "1" Player
+
+@enduml
+```
+
+This UML diagram represents the structure of a card game app as specified, including the relationships and attributes for each class. The `SoloRound` class is a specialized form of `Round`, demonstrating inheritance. The relationships are bi-directional with appropriate cardinalities.

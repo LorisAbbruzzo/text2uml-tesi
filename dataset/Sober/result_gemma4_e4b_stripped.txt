@@ -1,0 +1,19 @@
+@startuml
+class Car{ String VIN, String Model, String Year }
+class Customer{ String Name, String ContactInfo }
+class RideHailing{ Date PickupTime, Date DropoffTime, Location PickupLocation, Location DropoffLocation, Time Duration, Double Distance, Integer NumberOfPassengers, Double Fee, RequestType RequestMethod, Customer LeadCustomer }
+class RideSharing{ Date PickupTime, Date DropoffTime, Location PickupLocation, Location DropoffLocation, Time Duration, Double Distance, Integer NumberOfPassengers, Double NegotiatedFee, List<Customer> Customers }
+class Accident{ Date AccidentDate, Location AccidentLocation, Double DamageAmount }
+class SoberApp{ String AppVersion }
+
+Car "1" -- "*" RideHailing
+Car "1" -- "*" RideSharing
+Car "1" -- "*" Accident
+Customer "1" -- "*" RideHailing
+Customer "1" -- "*" RideSharing
+Customer "1" -- "*" Accident
+
+RideHailing "1" -- "1" Customer : LeadCustomer
+RideSharing "1" -- "*" Customer : Customers
+
+@enduml

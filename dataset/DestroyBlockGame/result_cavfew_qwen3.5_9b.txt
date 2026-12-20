@@ -1,0 +1,42 @@
+@startuml
+
+class User {
+  Username : String
+  Password : String
+  AdminMode : Boolean
+  PlayMode : Boolean
+}
+class Admin
+class Player
+class Block {
+  Color : String
+  Points : Int
+  GridPositionX : Int
+  GridPositionY : Int
+}
+class Ball {
+  DirectionX : Int
+  DirectionY : Int
+  Speed : Double
+}
+class Paddle {
+  PositionX : Int
+}
+class Life
+class Score
+class GameState {
+  Status : String
+}
+
+User "1" -- "0..*" Admin
+User "1" -- "0..*" Player
+Admin "1" -- "0..1" Game
+Game "1" -- "0..*" Level
+Level "1" -- "0..*" Block
+Game "1" -- "0..*" Ball
+Game "1" -- "0..*" Paddle
+Game "1" -- "0..*" Life
+Game "1" -- "0..*" Score
+Game "1" -- "0..*" GameState
+
+@enduml

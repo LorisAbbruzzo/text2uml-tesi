@@ -1,0 +1,33 @@
+CLASSES
+Employee: Name String, SocialSecurityNumber String
+Planner: Username String, Password String
+AdministrativeStaff: Username String, Password String, FieldOfActivity String
+Driver: Name String, SocialSecurityNumber String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlate String, Mileage Integer
+RefrigeratedTruck
+SmallVan
+LoadingPlatform
+BoxTruck
+RepairShop: Name String, Address String
+Repair: Duration Integer, Cost Decimal
+Order: Comment String, StartTime DateTime, FinishTime DateTime, PickUpAddress String, DeliveryAddress String
+PartnerCompany: Name String, Address String
+RELATIONS
+Planner ISA Employee
+AdministrativeStaff ISA Employee
+Driver ISA Employee
+RefrigeratedTruck ISA Vehicle
+SmallVan ISA Vehicle
+LoadingPlatform ISA Vehicle
+BoxTruck ISA Vehicle
+Customer 1..1 -- 0..* Order
+PartnerCompany 1..1 -- 0..* Order
+AdministrativeStaff 1..1 -- 0..* Order
+Planner 1..1 -- 0..* Order
+Order 1..1 -- 1..1 Vehicle
+Order 1..1 -- 1..1 Driver
+Vehicle 1..1 -- 0..* Repair
+Employee 1..1 -- 0..* Repair
+RepairShop 1..1 -- 0..* Repair
+END

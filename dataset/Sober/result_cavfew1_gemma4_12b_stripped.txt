@@ -1,0 +1,58 @@
+@startuml
+
+class Car {
+  LicensePlate : String
+  Model : String
+}
+class SoberCab {
+  LicensePlate : String
+}
+class Owner {
+  Name : String
+  ContactInfo : String
+}
+class Customer {
+  Name : String
+  ContactInfo : String
+}
+class RideHail {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickUpLocation : String
+  DropOffLocation : String
+  Duration : Int
+  Distance : Double
+  PassengerCount : Int
+  Fee : Double
+  RequestType : String
+}
+class RideShare {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickUpLocation : String
+  DropOffLocation : String
+  Duration : Int
+  Distance : Double
+  PassengerCount : Int
+  NegotiatedFee : Double
+}
+class Accident {
+  Date
+  Location : String
+  DamageAmount : Double
+}
+class Tree
+class TaxiService
+
+Car "1" -- "0..*" SoberCab
+Owner "1" -- "0..*" Car
+Customer "0..*" -- "0..*" RideHail
+Customer "0..*" -- "0..*" RideShare
+SoberCab "1" -- "0..*" RideHail
+SoberCab "1" -- "0..*" RideShare
+SoberCab "1" -- "0..*" Accident
+RideShare "1" -- "0..*" Tree
+TaxiService <|-- RideHail
+TaxiService <|-- RideShare
+
+@enduml

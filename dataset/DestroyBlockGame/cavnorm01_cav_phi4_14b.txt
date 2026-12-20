@@ -1,0 +1,22 @@
+```
+User: Username String, Password String
+Player ISA User
+Admin ISA User
+
+Game: Name String, HallOfFame List<String>
+Block: Color String, Points Integer
+Level: Number Integer, StartingArrangement List<Block>, Random Boolean, InitialBlockCount Integer, BallSpeed Float, PaddleLength Float
+GridPosition: Row Integer, Column Integer
+
+Game 1..1 -- 1..* Level
+Level 1..1 -- 1..* Block
+Level 1..1 -- 1..1 GridPosition
+Block 1..1 -- 1..1 GridPosition
+
+Admin 1..1 -- 1..* Game
+Player 0..* -- 1..1 Game
+Game 1..1 -- 0..* Player
+
+User 0..* -- 1..* Player
+User 0..* -- 1..* Admin
+```

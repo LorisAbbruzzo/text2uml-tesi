@@ -1,0 +1,14 @@
+CLASSES
+Aircraft: Model String, Price Decimal, Options List<String>, DeliveryDate Date
+SalesAgreement: ContractID String, CustomerName String, Status String
+Contract: ContractID String, LegalAspects String, DeliveryConditions String, AssignedSalesperson Employee
+Acquisition: AcquisitionID String, ChosenModel Aircraft, NegotiatedPrice Decimal, Customizations List<String>, DeliveryDate Date
+AirlineCompany: CompanyName String, ParentAirline AirlineCompany
+Employee: Name String, Role String
+RELATIONS
+Aircraft 1..1 -- 0..* SalesAgreement
+SalesAgreement 1..1 -- 1..* Contract
+Contract 1..1 -- 1..* Acquisition
+Contract 1..1 -- 1..* Employee
+AirlineCompany 0..1 -- 1..* AirlineCompany
+END

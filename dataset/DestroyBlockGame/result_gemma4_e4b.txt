@@ -1,0 +1,30 @@
+@startuml
+class User{ String username, String password }
+class Player{ String username, String password }
+class Admin{ String username, String password }
+class Game{ String name }
+class Block{ String color, int points }
+class Level{ int levelNumber }
+class GridPosition{ int x, int y }
+class GameSettings{ float minSpeed, float speedIncreaseFactor, float maxLength, float minLength }
+class HallOfFame{ int score }
+
+User <|-- Player
+User <|-- Admin
+
+User "1" -- "0..*" Game : plays/administers
+
+Game "1" -- "1..*" Block : has
+Game "1" -- "1..*" Level : has
+Game "1" -- "1" HallOfFame : has
+
+Game "1" -- "1" GameSettings : defines
+
+Level "1" -- "1..*" Block : has_arrangement
+Level "1" -- "1" GridPosition : uses
+
+Game "1" -- "1" Admin : has_admin
+
+Player "0..*" -- "0..*" Game : plays
+
+@enduml

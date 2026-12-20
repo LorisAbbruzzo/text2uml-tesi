@@ -1,0 +1,35 @@
+@startuml
+
+class Kinepolis
+class Cinema {
+  Name : String
+  Location : String
+}
+class Theatre {
+  Name : String
+  Capacity : Integer
+}
+class Show {
+  DateTime : StartTime
+  DateTime : EndTime
+  Status : String
+}
+class Copy
+class Reservation {
+  CustomerName : String
+  SeatNumber : String
+  PaymentStatus : String
+}
+class Ticket {
+  SeatNumber : String
+  Issued : Boolean
+}
+
+Kinepolis "1..*" -- "1..*" Cinema
+Cinema "1..*" -- "1..*" Theatre
+Theatre "1..*" -- "0..*" Show
+Cinema "1..*" -- "1..*" Copy
+Show "0..*" -- "0..*" Reservation
+Show "1..*" -- "0..*" Ticket
+
+@enduml

@@ -1,0 +1,19 @@
+BusCompany: Name String
+Trajectory: ID String, StartLocation String, EndLocation String, Status String
+Line: ID String, Trajectories List<Trajectory>
+ApprovalRequest: ID String, Trajectory Ref, ApprovalStatus String
+SeasonTicket: ID String, Category String, ValidityPeriod Date
+User: ID String, HomeAddress String, OfficeAddress String, WorkingHours String
+Trip: ID String, StartTime DateTime, EndTime DateTime, LineRef String, PaymentMethod String
+Invoice: ID String, TotalAmount Decimal, Discount Decimal, Status String
+TicketMachine: Location String
+
+BusCompany 1..* -- Trajectory
+BusCompany 1..* -- ApprovalRequest
+ApprovalRequest 0..* -- Trajectory
+Trajectory 1..* -- Line
+Line 1..* -- Trip
+User 1..* -- SeasonTicket
+SeasonTicket 1..* -- Trip
+Trip 1..* -- Invoice
+Invoice 1..* -- User

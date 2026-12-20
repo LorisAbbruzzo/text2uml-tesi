@@ -1,0 +1,56 @@
+@startuml
+
+class User {
+    String username
+    String password
+    Boolean isAdmin
+}
+
+class Game {
+    String name
+    HallOfFame hallOfFame
+    Integer minSpeed
+    Integer speedIncreaseFactor
+    Integer maxPaddleLength
+    Integer minPaddleLength
+    Integer numberOfBlocksPerLevel
+    List<Block> blockSet
+    List<Level> levels
+}
+
+class Block {
+    String color
+    Integer points
+}
+
+class Level {
+    Integer levelNumber
+    Boolean isRandom
+    GridConfiguration startingArrangement
+}
+
+class HallOfFame {
+    List<PlayerScore> scores
+}
+
+class PlayerScore {
+    User player
+    Integer totalScore
+}
+
+class GridConfiguration {
+    List<BlockPosition> blocks
+}
+
+class BlockPosition {
+    Integer gridRow
+    Integer gridColumn
+}
+
+User "1" -- "0..1" Game : adminOf
+Game "1" -- "1" HallOfFame
+HallOfFame "1" -- "0..*" PlayerScore
+Game "1" -- "0..99" Level
+Level "1" -- "0..*" BlockPosition
+
+@enduml

@@ -1,0 +1,67 @@
+```plantuml
+@startuml
+
+class Doctor {
+    String PractitionerNumber
+    String FullName
+    String Address
+    String PhoneNumber
+    Image Signature
+}
+
+class Patient {
+    String HealthNumber
+    String FirstName
+    String LastName
+    Date DateOfBirth
+    String Address
+    String PhoneNumber
+}
+
+class Requisition {
+    Date ValidFrom
+    Date RepeatedUntil
+    String Interval
+}
+
+class Test {
+    String Name
+    int Duration
+    boolean IsRepeatable
+}
+
+class TestGroup {
+    String Name
+}
+
+class Appointment {
+    String ConfirmationNumber
+    Date AppointmentDate
+    Time StartTime
+    Time EndTime
+    String LabName
+    String LabRegistrationNumber
+}
+
+class Lab {
+    String Address
+    String BusinessHours
+    int ChangeCancellationFee
+}
+
+class Result {
+    String Outcome
+    String Report
+}
+
+Doctor "1..1" -- "0..*" Requisition
+Requisition "1..1" -- "1..*" Test
+Test "1..*" -- "1..1" TestGroup
+Patient "1..1" -- "0..*" Requisition
+Patient "1..1" -- "0..*" Appointment
+Appointment "1..1" -- "1..1" Lab
+Doctor "1..1" -- "0..*" Result
+Patient "1..1" -- "0..*" Result
+
+@enduml
+```

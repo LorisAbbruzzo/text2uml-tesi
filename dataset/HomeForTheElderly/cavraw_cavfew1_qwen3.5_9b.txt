@@ -1,0 +1,11 @@
+CLASSES
+Department: Name String
+Room: Number Int
+Bed: Category String, Price Double
+Inhabitant: Name String, RegistrationDate Date, AssessmentType String
+Stay: Type String, StartDate Date, EndDate Date, Status String, Discount Double
+Invoice: InvoiceNumber Int, Amount Due Double, Status String
+PaymentEvent: PaymentDate Date
+CreditNote: CreditAmount Double
+Proposal: ProposalID String, Valid Boolean
+END

@@ -1,0 +1,50 @@
+```plantuml
+@startuml
+
+class Game {
+    String ID
+}
+
+class Player {
+    String ID
+}
+
+class Deck {
+    String ID
+    int NumberOfCards
+}
+
+class Card {
+    String ID
+    String Suit
+}
+
+class ScoringTable {
+    String ID
+}
+
+class Round {
+    String ID
+    boolean IsJackRound
+    boolean IsSoloRound
+    boolean IsMandatorySoloRound
+}
+
+class SoloRound extends Round {
+    SoloType Type
+    Player SoloPlayer
+}
+
+enum SoloType {
+    TRUMP, JACK, QUEEN
+}
+
+Game "1" -- "4" Player
+Game "1" -- "1" Deck
+Game "1" -- "1" ScoringTable
+ScoringTable "1" -- "0..*" Round
+Round "1" -- "1" ScoringTable
+Deck "1" -- "0..48" Card
+
+@enduml
+```

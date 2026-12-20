@@ -1,0 +1,21 @@
+Person: PersonID String, PhoneNumber String, Keywords String, Institution Institution
+Institution: InstitutionCode String
+Article: DOI String, Title String, CitationCount Integer
+PeerReviewedPaper ISA Article
+PeerReviewedPaper: Reviewers Person
+TechnicalReport ISA Article
+TechnicalReport: Institution Institution
+Publisher: Name String
+Journal: Name String, ImpactFactor Float
+Publisher 1..* -- 0..* Journal
+Journal 1..* -- 0..* Article
+Person 1..* -- 0..* Article
+Institution 1..* -- 0..* TechnicalReport
+Article 1..1 -- 0..1 PeerReviewedPaper
+Article 1..1 -- 0..1 TechnicalReport
+Person 1..* -- 1 PeerReviewedPaper
+Person 1..* -- 0..* PeerReviewedPaper
+Person 1..* -- 0..* TechnicalReport
+Institution 1..* -- 0..* TechnicalReport
+PeerReviewedPaper 1..* -- 0..* Journal
+TechnicalReport 0..* -- 1..1 Institution

@@ -1,0 +1,26 @@
+Employee: Name String, SocialSecurityNumber String
+abstract CreativeEmployee: Name String, HasOscar Boolean
+Director: AssistantName String
+Actor: Education String
+Technician: FieldOfActivity String
+FilmSet: Location String
+Film: Title String, YearOfRelease String
+enum Genre: Thriller, Action, Horror, Comedy
+Screenwriter: Name String, SuccessfulFilm String
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Integer, Plot String
+Novel: Title String, Author String
+Concept: Title String
+
+CreativeEmployee 1..* -- 0..* FilmSet
+Director 1..1 -- 0..1 CreativeEmployee
+Actor 1..1 -- 0..1 CreativeEmployee
+Technician 0..* -- 0..* FilmSet
+FilmSet 0..* -- 0..* Film
+Film 1..1 -- 1..* Screenplay
+Screenwriter 1..1 -- 0..* Screenplay
+Screenplay 1..1 -- 1..1 Screenwriter
+Screenplay 1..1 -- 0..* Novel
+Screenplay 1..1 -- 0..* Concept
+Film 1..1 -- 0..* Actor
+Film 1..1 -- 1..1 Director
+Actor 1..1 -- 0..* Screenplay

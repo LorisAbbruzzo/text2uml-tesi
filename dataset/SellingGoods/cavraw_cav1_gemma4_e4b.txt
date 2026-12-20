@@ -1,0 +1,23 @@
+CLASSES
+Customer: CustomerID String, Address String, VatNumber String
+Product: ProductID String, StockQuantity Integer
+Order: OrderID String, OrderDate Date, PaymentStatus PaymentStatusEnum, ShipmentStatus ShipmentStatusEnum
+OrderLine: OrderLineID String, QuantityOrdered Integer
+Address: AddressID String, Street String, City String, PostalCode String
+Warehouse: WarehouseID String, LocationName String
+Invoice: InvoiceID String, IssueDate Date, Amount Currency
+Delivery: DeliveryID String, DeliveryDate Date, Status DeliveryStatusEnum
+PaymentStatusEnum: Paid, Unpaid
+ShipmentStatusEnum: Pending, Paid, Shipped
+DeliveryStatusEnum: Packed, Shipped, Received
+RELATIONS
+Customer 1..* -- 0..* Order
+Customer 1..1 -- 0..* Address
+Order 1..* -- 1..* OrderLine
+Product 1..* -- 0..* OrderLine
+Order 1..1 -- 1..* Delivery
+Delivery 1..* -- 1..* OrderLine
+Order 1..1 -- 0..1 Invoice
+Customer 1..1 -- 0..* Warehouse
+Warehouse 1..* -- 0..* Address
+END

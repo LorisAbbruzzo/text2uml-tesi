@@ -1,0 +1,56 @@
+@startuml
+
+class H2SStore {
+  Name : String
+  City : String
+  DistributionCenterLocation : Address
+}
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  PickupDescription : String
+}
+class PickupRoute {
+  DayOfWeek : Enum
+  StartTime : Time
+  EndTime : Time
+  Vehicle : Ref
+}
+class Vehicle {
+  Capacity : Int
+  StorageSpace : Int
+  Dimensions : String
+  WeightLimit : Double
+}
+class VolunteerDriver {
+  Name : String
+  AvailableDays : Set
+}
+class H2SEmployee {
+  Name : String
+}
+class Article {
+  Title : String
+  Description : String
+  Category : Enum
+  RFIDTag : Boolean
+}
+class Category {
+  Name : String
+}
+class FoodBank {
+  Location : Address
+}
+
+Resident "1..*" -- PickupRoute
+PickupRoute "1..1" -- Vehicle
+Vehicle "1..*" -- VolunteerDriver
+VolunteerDriver "1..*" -- PickupRoute
+H2SStore "1..*" -- DistributionCenter
+DistributionCenter "1..*" -- Article
+Article "1..*" -- Category
+H2SEmployee "1..*" -- Article
+
+@enduml

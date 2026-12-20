@@ -1,0 +1,26 @@
+Employee: Name String
+HeadCoach: Name String
+Director: Name String
+Scout: Name String
+HeadScout: Name String
+PlayerProfile: Name String, TargetPosition String, Attributes Map
+ScoutingAssignment: Description String
+ScoutingReport: Pros String, Cons String, Recommendation String
+LongList
+ShortList
+OfficialOffer: OfferDetails String
+
+HeadCoach ISA Employee
+Director ISA Employee
+Scout ISA Employee
+HeadScout ISA Scout
+
+HeadCoach 1 -- 0..* PlayerProfile
+Scout 0..* -- 0..* LongList
+HeadScout 1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1 -- 0..* ScoutingReport
+PlayerProfile 1 -- 0..* ScoutingReport
+HeadCoach 0..* -- 0..* ShortList
+HeadScout 0..* -- 0..* ShortList
+Director 1 -- 0..* OfficialOffer
+OfficialOffer 1 -- 1 PlayerProfile

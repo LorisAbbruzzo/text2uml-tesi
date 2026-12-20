@@ -1,0 +1,17 @@
+Museum
+Location
+Exhibition
+Employee
+ExhibitionItem
+Collector
+JuniorEmployee
+SeniorEmployee
+
+Museum 1..* -- 1..* Location
+Location 1..* -- 0..* Exhibition
+Exhibition 1..1 -- 0..* ExhibitionItem
+ExhibitionItem 1..* -- 1..* Collector
+Exhibition 1..1 -- 1..* Employee
+JuniorEmployee ISA Employee
+SeniorEmployee ISA Employee
+JuniorEmployee 0..* -- 1..* SeniorEmployee

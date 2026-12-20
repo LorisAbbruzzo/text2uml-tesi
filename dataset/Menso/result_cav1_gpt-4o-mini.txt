@@ -1,0 +1,30 @@
+@startuml
+
+class Bus {
+  LineNumber : String
+}
+class Trajectory {
+  ApprovalStatus : String
+  IsOperational : Boolean
+  IsSuspended : Boolean
+}
+class Line {
+  Category : String
+}
+class MENSO {
+  ValidityDuration : Integer
+  InvoiceAmount : Float
+}
+class Customer {
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : String
+}
+
+Bus "1..*" -- "0..*" Trajectory
+Trajectory "0..*" -- "1..*" Line
+Line "0..*" -- "0..*" MENSO
+MENSO "1..*" -- "0..*" Customer
+Trajectory "0..*" -- "0..*" ApprovalStatus
+
+@enduml

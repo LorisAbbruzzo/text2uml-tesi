@@ -1,0 +1,27 @@
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Integer, Plot String, BasedOn Enum
+Novel: Title String, Author String
+Concept: ConceptString String
+Screenwriter: Name String, MostSuccessfulFilm Film
+Actor: Name String, Education Education, IsOscarWinner Boolean
+Director: Name String, IsOscarWinner Boolean, AssistantName String
+Technician: Name String, FieldOfActivity String
+FilmSet: Location Location
+Film: Title String, ReleaseDate Date, Genre Genre, Screenplay Screenplay, Director Director
+Shelf: ShelfLocation String
+
+Screenwriter 1..* -- 1..1 Screenplay
+Screenplay 1..* -- 1..1 Film
+Actor 1..* -- 1..1 Film
+Director 1..1 -- 1..1 Film
+FilmSet 1..* -- 1..* Film
+Novel 1..* -- 1..1 Screenplay
+Concept 1..* -- 1..1 Screenplay
+
+Screenplay ISA Novel
+Screenplay ISA Concept
+Actor ISA Employee
+Director ISA Employee
+Employee: Name String, SocialSecurityNumber String
+Genre: Thriller, Action, Horror, Comedy
+Education: HighSchool, College, PhD
+Location: City String, Country String

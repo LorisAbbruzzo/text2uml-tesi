@@ -1,0 +1,13 @@
+ScoutingAssignment: AssignmentID String, PlayerName String, AssignedTo Scout, HeadCoach Boolean, HeadScout Boolean, Status String
+PlayerProfile: Name String, Position String, Attributes List AttributeValue
+AttributeValue: Name String, Value String
+Scout: Name String, Role String
+ScoutingReport: ReportID String, PlayerName String, Pros List String, Cons List String, Recommendation String
+Offer: OfferID String, PlayerName String, Director Boolean
+
+ScoutingAssignment 0..* ISA Scout
+PlayerProfile 1..1 ISA ScoutingAssignment
+AttributeValue 0..* ISA PlayerProfile
+Scout 1..1 ISA ScoutingReport
+ScoutingReport 1..1 ISA Offer
+Offer 1..1 ISA Director

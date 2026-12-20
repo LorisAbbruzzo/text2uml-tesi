@@ -1,0 +1,8 @@
+Student: Name String, Courses List<Course>
+Course: Title String, TAs List<TeachingAssistant>
+TeachingAssistant: Name String, Courses List<Course>
+Appointment: Student TeachingAssistant, CourseDate Time
+Student 1..* -- 0..* Appointment
+TeachingAssistant 1..* -- 0..* Appointment
+Course 1..1 -- 1..* Appointment
+Course 1..* -- 1..* TeachingAssistant

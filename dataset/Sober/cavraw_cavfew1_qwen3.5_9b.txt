@@ -1,0 +1,16 @@
+CLASSES
+CabOwner: Name String
+Cab: Type String, OwnerName String
+RideHailRequest: RequestType String
+RideShareRequest: RequestType String
+Ride: PickupTime DateTime, DropoffTime DateTime, PickupLocation String, DropoffLocation String, Duration Double, Distance Double, Fee Double, NumberOfPassengers Int, LeadCustomerName String
+Accident: AccidentDate DateTime, Location String, DamageAmount Double
+TreePlantingRecord: TreeCount Int
+RELATIONS
+CabOwner 1 -- 0..* Cab
+Cab 1 -- 0..* RideHailRequest
+Cab 1 -- 0..* RideShareRequest
+RideHailRequest 1 -- 0..* Ride
+RideShareRequest 1 -- 0..* Ride
+Cab 1 -- 0..* Accident
+END

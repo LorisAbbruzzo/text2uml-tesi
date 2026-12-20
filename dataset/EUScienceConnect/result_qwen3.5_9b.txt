@@ -1,0 +1,79 @@
+@startuml
+
+class Person {
+    String personID
+    String name
+    String phone
+    List<String> keywords
+    Institution institution
+}
+
+class Institution {
+    String institutionCode
+    String name
+}
+
+class Article {
+    String DOI
+    String title
+    Integer authorPosition
+    Publisher publisher
+}
+
+class PeerReviewedPaper {
+    Integer citationCount
+    List<Reviewer> reviewers
+}
+
+class TechnicalReport {
+}
+
+class Author {
+    Person person
+    Article article
+}
+
+class Reviewer {
+    Person person
+    Article article
+}
+
+class Journal {
+    String name
+    Float impactFactor
+}
+
+class Publisher {
+    String name
+}
+
+Person "1" *-- "0..*" Author : writes
+Person "1" *-- "0..*" Reviewer : reviews
+Author "1" -- "1" Person : authorOf
+Reviewer "1" -- "1" Person : reviewerOf
+Article "1" ..* Author : hasAuthors
+Article "1" ..* Reviewer : hasReviewers
+
+class PeerReviewedPaper {
+    String title
+}
+
+class TechnicalReport {
+    String title
+}
+
+PeerReviewedPaper "0..1" -- "1" Article : is
+TechnicalReport "0..1" -- "1" Article : is
+Article "1" ..* Author : hasAuthors
+Article "1" ..* Reviewer : hasReviewers
+
+class Journal {
+    String name
+    Float impactFactor
+}
+
+Journal "1" ..* Publisher : publishedBy
+Journal "1" ..* Institution : subscribedBy
+Publisher "1" ..* Journal : publishes
+
+@enduml

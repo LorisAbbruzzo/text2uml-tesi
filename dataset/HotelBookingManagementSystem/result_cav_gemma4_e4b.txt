@@ -1,0 +1,91 @@
+@startuml
+
+class Traveller {
+  Name : String
+  BillingInfo : BillingInfo
+  TravelPreferences : TravelPreferences
+}
+class Hotel {
+  Name : String
+  Address : Address
+}
+class City {
+  Name : String
+}
+class HotelChain {
+  Name : String
+}
+class Booking {
+  BookingInfo : BookingInfo
+  BookingType : BookingType
+  CancellationDeadline : Date
+}
+class BookingInfo {
+  Price : Currency
+  CityArea : String
+  HotelRating : Integer
+  BookingIdentifier : String
+  Preferences : TravelPreferences
+  ReliabilityRating : Integer
+}
+class TravelPreferences {
+  BreakfastIncluded : Boolean
+  FreeWifi : Boolean
+  FrontDesk247 : Boolean
+}
+class BillingInfo {
+  CompanyName : String
+  CompanyAddress : String
+}
+class Address {
+  Street : String
+  CityName : String
+  PostalCode : String
+}
+class BookingType {
+  Prepaid : Boolean
+  PaidAtHotel : Boolean
+}
+class ReliabilityRating {
+  Integer
+}
+class RoomType {
+  Name : String
+}
+class HotelOffer {
+  Price : Currency
+  CityArea : String
+  HotelRating : Integer
+  Preferences : TravelPreferences
+}
+class HBMS
+
+Traveller "1..*" -- "0..*" Booking
+Hotel "1..*" -- "0..*" RoomType
+Hotel "1..*" -- "0..*" City
+HotelChain "1..*" -- "0..*" Hotel
+Booking "1..1" -- "1..*" BookingInfo
+Booking "1..1" -- "1..*" BookingType
+HBMS "1..*" -- "0..*" Traveller
+HBMS "1..*" -- "0..*" Hotel
+HBMS "1..*" -- "0..*" SearchCriteria
+HBMS "1..*" -- "0..*" HotelOffer
+Traveller "1..*" -- "0..*" SearchCriteria
+SearchCriteria "1..*" -- "0..*" HotelOffer
+Booking "1..1" -- "1..*" HotelOffer
+Hotel "1..*" -- "0..*" HotelOffer
+Hotel "1..*" -- "0..*" RoomType
+Hotel "1..*" -- "0..*" City
+HotelChain "1..*" -- "0..*" Hotel
+Traveller "1..*" -- "0..*" BillingInfo
+Traveller "1..*" -- "0..*" TravelPreferences
+BookingInfo "1..1" -- "1..*" TravelPreferences
+Hotel "1..*" -- "0..*" Address
+City "1..*" -- "0..*" Address
+Hotel "1..*" -- "0..*" HotelChain
+HBMS "1..*" -- "0..*" Booking
+Booking "1..1" -- "1..*" BookingInfo
+Booking "1..1" -- "1..*" BookingType
+Booking "1..1" -- "1..*" CancellationDeadline
+
+@enduml

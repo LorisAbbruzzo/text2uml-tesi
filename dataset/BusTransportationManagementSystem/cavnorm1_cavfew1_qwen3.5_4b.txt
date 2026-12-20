@@ -1,0 +1,8 @@
+BusRoute: RouteNumber Int
+Bus: LicencePlate String
+Driver: Name String, DriverID Int, OnSickLeave Boolean
+Shift: ShiftType String
+ScheduleEntry: BusLicencePlate String, DriverName String, Day Date
+BusRoute 1 -- 0..* ScheduleEntry
+Bus 1 -- 0..* ScheduleEntry
+Driver 1 -- 0..* ScheduleEntry

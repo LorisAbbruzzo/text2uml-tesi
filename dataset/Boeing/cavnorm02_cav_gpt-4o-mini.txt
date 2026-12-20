@@ -1,0 +1,12 @@
+Aircraft: Model String, Price Decimal, Options String, DeliveryDate Date
+Contract: CommonElements String
+Acquisition: NegotiatedPrice Decimal, SpecificDetails String
+Employee: Name String
+AirlineCompany: Name String
+abstract Salesperson: Name String
+
+Aircraft 1..1 -- 0..* Acquisition
+Contract 1..1 -- 0..* Acquisition
+Contract 1..1 -- 1..* Salesperson
+Employee 0..* -- 0..* Contract
+AirlineCompany 0..* -- 0..* AirlineCompany

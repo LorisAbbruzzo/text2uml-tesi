@@ -1,0 +1,55 @@
+@startuml
+
+class Event {
+  Name : String
+  StartDateTime : DateTime
+  EndDateTime : DateTime
+  Location : Location
+  Occasion : String
+}
+class Location {
+  Name : String
+  Address : String
+}
+class Organizer {
+  FirstName : String
+  LastName : String
+  Email : String
+  PostalAddress : String
+  PhoneNumber : String
+  Password : String
+}
+class Attendee {
+  FirstName : String
+  LastName : String
+  Email : String
+  Password : String
+}
+class Task {
+  Description : String
+  IsApplicable : Boolean
+  AssignedTo : Attendee
+}
+class EventChecklist {
+  Task : List<Task>
+}
+class InvitationStatus {
+  Confirmed : Boolean
+  MaybeAttending : Boolean
+  NotAttending : Boolean
+}
+enum EventKind {
+  BirthdayParty
+  GraduationParty
+  Wedding
+}
+
+Organizer "1..*" -- "0..*" Event
+Attendee "1..*" -- "0..*" Event
+Event "1..1" -- "1..*" Location
+Event "1..1" -- "1..*" Task
+Task "1..1" -- "0..1" Attendee
+EventChecklist "1..1" -- "1..*" Task
+InvitationStatus "1..1" -- "0..1" Attendee
+
+@enduml

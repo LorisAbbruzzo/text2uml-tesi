@@ -1,0 +1,53 @@
+```plantuml
+@startuml
+
+class Person {
+    String PersonID
+    String PhoneNumber
+    String Keywords
+}
+
+class Institution {
+    String InstitutionCode
+}
+
+class Article {
+    String DOI
+    String Title
+    String[] Authors
+    Int[] AuthorPositions
+}
+
+class PeerReviewedPaper extends Article {
+    Int CitationCount
+    String[] Reviewers
+}
+
+class TechnicalReport extends Article {
+    Institution PublisherInstitution
+}
+
+class Publisher {
+    String Name
+}
+
+class Journal {
+    String Name
+    Double ImpactFactor
+}
+
+class Subscription {
+}
+
+Person "1" -- "0..*" Article
+Person "1" -- "1" Institution
+PeerReviewedPaper "1" -- "0..*" Journal
+TechnicalReport "1" -- "1" Institution
+Publisher "1" -- "0..*" Journal
+Institution "0..*" -- "0..*" Subscription
+Journal "1" -- "0..*" Subscription
+
+@enduml
+```
+
+This UML diagram represents the relationships and attributes described in the specification text for the cross-national research database. It includes classes for `Person`, `Institution`, `Article`, `PeerReviewedPaper`, `TechnicalReport`, `Publisher`, `Journal`, and `Subscription`, with appropriate attributes and relationships.

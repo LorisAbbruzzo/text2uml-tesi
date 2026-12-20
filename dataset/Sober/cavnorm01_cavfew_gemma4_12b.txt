@@ -1,0 +1,18 @@
+Car: LicensePlate String, Model String
+Owner: Name String, ContactInfo String
+TaxiService: ServiceType String
+RideHail: RequestType String, PickUpTime Date, DropOffTime Date, PickUpLocation String, DropOffLocation String, Duration Double, Distance Double, PassengerCount Int, Fee Double, LeadCustomerName String
+RideShare: PickUpTime Date, DropOffTime Date, PickUpLocation String, DropOffLocation String, Duration Double, Distance Double, CustomerNames String, NegotiatedFee Double
+Accident: Date, Location String, DamageAmount Double
+TreePlantingRecord: TreeCount Int
+
+RideHail ISA TaxiService
+RideShare ISA TaxiService
+
+Car 1 -- 0..* TaxiService
+Owner 1 -- 0..* Car
+TaxiService 1 -- 0..* RideHail
+TaxiService 1 -- 0..* RideShare
+RideHail 1 -- 0..* Accident
+RideShare 1 -- 0..* Accident
+Owner 0..* -- 0..* RideShare

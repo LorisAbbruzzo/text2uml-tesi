@@ -1,0 +1,38 @@
+@startuml
+
+class User {
+  ID : String
+  Name : String
+  Email : String
+  DateOfBirth : Date
+}
+class Account {
+  AccountNumber : String
+  AccountType : Enum
+}
+class BusinessAccount {
+  CompanyName : String
+  MonthlyFee : Decimal
+}
+class Page {
+  PageName : String
+  NumberOfVisits : Integer
+}
+class AdvertisementPage {
+  BounceRate : Decimal
+  ClickThroughRate : Decimal
+  ConversionRate : Decimal
+}
+
+Account <|-- BusinessAccount
+Account <|-- PersonalAccount
+Page <|-- AdvertisementPage
+User "1..1" -- "1..1" Account
+Account "1..1" -- "1..*" Page
+PersonalAccount "1..*" -- "0..1" Page
+BusinessAccount "1..*" -- "0..1" AdvertisementPage
+Page "1..1" -- "1..1" Account
+PersonalAccount "0..*" -- "0..*" Page
+AdvertisementPage "1..1" -- "1..1" BusinessAccount
+
+@enduml

@@ -1,0 +1,68 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  EmailAddress : String
+  ItemDescription : String
+}
+class Item {
+  Description : String
+  Dimensions : String
+  Weight : Float
+  RFIDTag : String
+  Category : String
+}
+class PickupRoute {
+  Vehicle : Vehicle
+  ScheduledPickups : List<Pickup>
+  StorageSpace : Float
+}
+class Vehicle {
+  StorageSpace : Float
+}
+class VolunteerDriver {
+  AvailableDays : List<String>
+}
+class Pickup {
+  ScheduledTime : Time
+  Location : String
+  Items : List<Item>
+}
+class DistributionCenter {
+  Address : String
+}
+class Employee {
+  Name : String
+}
+class FoodBank {
+  Address : String
+}
+class Category {
+  Name : String
+}
+class Service {
+  Description : String
+}
+class Delivery {
+  ScheduledTime : Time
+  Location : String
+  Items : List<Item>
+}
+
+Resident "1..1" -- "1..*" Pickup
+Pickup "1..1" -- "1..*" Item
+PickupRoute "1..1" -- "1..*" Pickup
+PickupRoute "1..1" -- "1" Pickup
+Vehicle "1..1" -- "1..*" PickupRoute
+VolunteerDriver "1..1" -- "1..*" PickupRoute
+Employee "1..1" -- "1..*" Pickup
+Employee "1..1" -- "1..*" Item
+Item "1..1" -- "1" Category
+Service "1..1" -- "1..*" Resident
+Delivery "1..1" -- "1..*" Item
+Delivery "1..1" -- "1..*" VolunteerDriver
+Pickup "1..1" -- "1..*" VolunteerDriver
+
+@enduml

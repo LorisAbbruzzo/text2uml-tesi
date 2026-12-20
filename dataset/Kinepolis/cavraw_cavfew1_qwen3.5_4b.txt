@@ -1,0 +1,24 @@
+CLASSES
+Cinema: Name String
+Theatre: SeatCount Int
+Show: Title String, StartTime Date
+Movie: Title String
+Copy: Location Cinema
+Reservation: CustomerName String, CreditCardNumber String, Status String
+Ticket: SeatNumber Int
+Customer: Name String
+Offer: ExpirationDate Date
+
+RELATIONS
+Cinema 1 -- 0..* Theatre
+Theatre 1 -- 0..* Show
+Show 1 -- 0..* Copy
+Copy 1 -- 1..1 Cinema
+Show 1 -- 0..* Reservation
+Reservation 1 -- 1..1 Customer
+Show 1 -- 0..* Ticket
+Ticket 1 -- 1..1 SeatNumber
+Cinema 1 -- 0..* Offer
+Offer 1 -- 0..* Show
+Customer 1 -- 0..* Offer
+END

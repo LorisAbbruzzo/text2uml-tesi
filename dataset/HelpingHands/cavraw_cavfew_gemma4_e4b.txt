@@ -1,0 +1,23 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, Description String
+Pickup: PickupTime Time
+Vehicle: StorageSpace Int
+VolunteerDriver: Name String
+City: Name String
+DistributionCenter: Name String
+Employee: Name String
+Article: RFID String, Category String
+Category: CategoryName
+FoodBank
+PickupRoute: RouteDetails
+Delivery: DeliveryTime Time
+
+Resident 1 -- 0..* Pickup
+Pickup 1 -- 1..* Article
+Vehicle 1 -- 0..* PickupRoute
+VolunteerDriver 1 -- 0..* PickupRoute
+City 1 -- 0..* DistributionCenter
+DistributionCenter 1 -- 0..* Employee
+Employee 1 -- 0..* Article
+Article 1 -- 1..* Category
+Resident 1 -- 0..* Delivery
+Employee 1 -- 0..* Delivery

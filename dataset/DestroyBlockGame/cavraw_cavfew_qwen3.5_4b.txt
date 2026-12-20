@@ -1,0 +1,14 @@
+User: Username String, Password String, Role String
+Game: Name String, HallOfFame String
+Block: Color String, Points Int
+Level: LevelNumber Int, IsRandom Boolean, BlockArrangement String
+SpeedFactor Double, MaxPaddleLength Double, MinPaddleLength Double
+Player: Lives Int, Score Int
+PauseState Boolean
+
+User 0..* -- 1 Game
+Game 1 -- 0..* Block
+Game 1 -- 0..* Level
+Level 1 -- 0..* Block
+Game 1 -- 0..* Player
+Player 1 -- 0..* PauseState

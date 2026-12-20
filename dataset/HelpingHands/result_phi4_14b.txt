@@ -1,0 +1,81 @@
+```plantuml
+@startuml
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String EmailAddress
+    String ItemDescription
+}
+
+class PickupRoute {
+    Date ScheduledDate
+    Time ScheduledTime
+    String VehicleID
+}
+
+class Vehicle {
+    String VehicleID
+    int StorageCapacity
+}
+
+class VolunteerDriver {
+    String DriverID
+    List<String> AvailableDays
+}
+
+class PickupService {
+    String PickupID
+    Resident Resident
+    PickupRoute PickupRoute
+}
+
+class DistributionCenter {
+    String CenterID
+}
+
+class SecondHandArticle {
+    String Description
+    String RFIDTag
+    String Category
+}
+
+class NonPerishableFood {
+    String Description
+}
+
+class FoodBank {
+    String BankID
+}
+
+class H2SEmployee {
+    String EmployeeID
+}
+
+class Client {
+    String ClientID
+    List<String> NeededCategories
+}
+
+class DeliveryService {
+    String DeliveryID
+    Client Client
+    SecondHandArticle Article
+}
+
+Resident "1" -- "0..*" PickupService
+PickupService "1" -- "1" PickupRoute
+PickupRoute "1" -- "1" Vehicle
+Vehicle "1" -- "0..*" VolunteerDriver
+VolunteerDriver "1" -- "0..*" PickupRoute
+PickupService "1" -- "0..*" SecondHandArticle
+SecondHandArticle "1" -- "1" DistributionCenter
+NonPerishableFood "1" -- "1" FoodBank
+DistributionCenter "1" -- "0..*" H2SEmployee
+SecondHandArticle "1" -- "1" H2SEmployee
+Client "1" -- "0..*" DeliveryService
+DeliveryService "1" -- "1" VolunteerDriver
+
+@enduml
+```

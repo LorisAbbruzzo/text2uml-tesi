@@ -1,0 +1,24 @@
+```plaintext
+Customer: Address String, VATNumber String
+Product: Name String, StockLevel Integer
+Order: OrderDate Date, PaymentDate Date, ShipmentDate Date, Paid Boolean, Shipped Boolean
+OrderLine: Quantity Integer, Product Product, Order Order
+Warehouse: Address String
+Supermarket: HeadOfficeAddress String, Warehouses Warehouse
+Invoice: Order Order, PaymentDate Date, Paid Boolean
+
+Customer 1..1 -- 1..* Order
+Order 1..1 -- 1..* OrderLine
+OrderLine 1..1 -- 1..1 Product
+OrderLine 1..1 -- 1..1 Order
+Supermarket 1..1 -- 1..* Warehouse
+Warehouse 0..* -- 1..1 Supermarket
+Order 1..1 -- 1..1 Invoice
+
+abstract DeliveryStatus: String
+enum DeliveryStatus: Packed, Shipped, Received
+
+OrderLine 1..1 -- 1 DeliveryStatus
+```
+
+This notation captures the classes, attributes, and relationships described in the specification text, including the changes and additions from each step.

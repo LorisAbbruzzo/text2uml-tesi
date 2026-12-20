@@ -1,0 +1,16 @@
+Company: Name String, Address String
+Customer: Name String, VATNumber String, HeadOfficeAddress String, DeliveryAddresses List<String>
+Product: Name String, StockQuantity Integer
+Order: OrderID String, Customer Customer, Status String, InvoiceAmount Currency
+OrderLine: OrderLineID String, Product Product, QuantityOrdered Integer, QuantityShipped Integer, ShipmentStatus String
+Shipment: ShipmentID String, DeliveryService String, Status String, DatePacked Date, DateShipped Date, DateReceived Date
+Invoice: InvoiceID String, Amount Currency, PaymentDate Date
+Warehouse: Name String, Address String
+Company 1..1 -- 0..* Customer
+Customer 1..1 -- 0..* Order
+Order 1..1 -- 0..* OrderLine
+OrderLine 1..1 -- 1..1 Product
+OrderLine 0..* -- 0..* Shipment
+Shipment 0..* -- 0..* Warehouse
+Customer 0..* -- 0..* Invoice
+Order 0..* -- 0..* Invoice

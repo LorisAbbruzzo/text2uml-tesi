@@ -1,0 +1,21 @@
+Card: ID String, Suit String, Height Int
+Deck: ID String
+Player: ID String
+ScoringTable: ID String
+Round: ID String
+SoloRound: ID String
+JackRound: ID String
+QueenRound: ID String
+Diamond
+Heart
+Spade
+Club
+
+Game 1 -- 4 Player
+Deck 1 -- 1 Game
+ScoringTable 1 -- 0..* Round
+Round 1 -- 0..1 SoloRound
+Round 1 -- 0..1 JackRound
+Round 1 -- 0..1 QueenRound
+SoloRound 1 -- 1 SoloPlayer
+SoloRound 1 -- 1 Round

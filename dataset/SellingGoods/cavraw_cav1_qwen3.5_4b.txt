@@ -1,0 +1,19 @@
+CLASSES
+Customer: Name String, Address Address, VATNumber String
+Product: Name String, Stock Integer
+Order: OrderId String, Customer Customer, TotalPrice Decimal, Status Enum
+OrderLine: OrderId String, Product Product, Quantity Integer, Shipped Boolean
+Delivery: DeliveryId String, Order Order, Status Enum, TrackingInfo String
+Invoice: InvoiceId String, Order Order, Amount Decimal, PaymentDate Date
+Warehouse: Name String, Address Address
+ShipmentGroup: GroupId String, Order Order, Items List<OrderLine>
+
+RELATIONS
+Customer 1..1 -- 0..* Order
+Order 1..1 -- 0..* OrderLine
+Order 1..1 -- 0..* Delivery
+Order 1..1 -- 0..* Invoice
+Order 1..1 -- 0..* ShipmentGroup
+ShipmentGroup 1..* -- 0..* OrderLine
+Delivery 1..1 -- 0..* Warehouse
+END

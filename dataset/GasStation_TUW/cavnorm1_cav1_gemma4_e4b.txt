@@ -1,0 +1,12 @@
+GasStation: id Integer, address String
+FuelPump: pumpNumber Integer, isSelfService Boolean
+Fuel: name String, octaneRating Float
+DailyPrice: date Date, pricePerLiter Float
+FuelPurchase: id Integer
+GasStation 1 -- 1..* FuelPump
+FuelPump 1 -- 0..* Fuel
+Fuel 1 -- 0..* DailyPrice
+GasStation 1 -- 0..* DailyPrice
+DailyPrice 1 -- 1..* FuelPurchase
+FuelPump 1 -- 0..* FuelPurchase
+Fuel 1 -- 0..* FuelPurchase

@@ -1,0 +1,24 @@
+SmartHome: Address String
+Room: name String
+SensorDevice: deviceId String
+ActuatorDevice: deviceId String
+SensorReading: value String, timestamp DateTime
+ControlCommand: command String, timestamp DateTime, status CommandStatus
+ActivityLog: logEntry String, timestamp DateTime
+AutomationRule: ruleId String, precondition BooleanExpression, action List<ControlCommand>
+Owner: name String
+CommandStatus: requested, completed, failed
+BooleanExpression
+Address
+SmartHome 1..1 -- 1..* Room
+Room 1..* -- 0..* SensorDevice
+Room 1..* -- 0..* ActuatorDevice
+SensorDevice 1..* -- 0..* SensorReading
+ActuatorDevice 1..* -- 0..* ControlCommand
+SmartHome 1..* -- 0..* ActivityLog
+Owner 1..* -- 0..* AutomationRule
+AutomationRule 1..* -- 0..* AutomationRule
+AutomationRule 1..* -- 0..* SensorReading
+AutomationRule 1..* -- 0..* ControlCommand
+SensorDevice 1..* -- 0..* AutomationRule
+ActuatorDevice 1..* -- 0..* AutomationRule

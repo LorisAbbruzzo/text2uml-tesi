@@ -1,0 +1,7 @@
+Doctor: PractitionerNumber Int, Signature Image, Name String, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidFrom Date
+Test: Duration Double, Group String, Result String, Report String
+Appointment: ConfirmationNumber String, StartDateTime DateTime, EndDateTime DateTime, ChangeFee Double
+Lab: Address String, BusinessHoursStart Time, BusinessHoursEnd Time, RegistrationNumber String
+SampleDropOff

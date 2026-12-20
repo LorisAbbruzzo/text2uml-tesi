@@ -1,0 +1,11 @@
+University: Name String
+Department: Name String
+ResearchGroup: Name String, DepartmentName String
+Researcher: Name String, ResearchGroupID String
+WorkPackage: Name String, ResearchGroupID String
+Assignment: ResearcherID String, WorkPackageID String
+University 1 -- 0..* Department
+Department 1 -- 0..* ResearchGroup
+ResearchGroup 1 -- 0..* Assignment
+Researcher 1 -- 0..* Assignment
+WorkPackage 1 -- 0..* Assignment

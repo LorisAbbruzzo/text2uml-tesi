@@ -1,0 +1,35 @@
+@startuml
+
+class Location {
+  Address : String
+}
+class Driver {
+  FirstName : String
+  LastName : String
+}
+class Vehicle {
+  VehicleNumber : String
+  Weight : Double
+  SeatCount : Int
+  Type : String
+}
+class Order {
+  Origin : Location
+  Destination : Location
+  ExecutionDate : Date
+}
+class DriverAssignment
+
+Driver "1" -- "0..*" Order
+Location "1" -- "0..*" Driver
+Location "1" -- "0..*" Order
+Order "1" -- "0..*" Driver
+Vehicle "1" -- "0..*" Driver
+Vehicle "1" -- "0..*" Order
+Driver "1" -- "0..1" Vehicle
+Location <|-- Driver
+Vehicle <|-- Truck
+Vehicle <|-- Car
+Vehicle <|-- Van
+
+@enduml

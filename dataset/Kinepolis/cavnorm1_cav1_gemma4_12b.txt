@@ -1,0 +1,36 @@
+Kinepolis: Name String
+Cinema: Name String, Town String
+Theatre: Name String, Capacity Integer
+Show: ShowID String, StartTime DateTime, IsPublished Boolean
+Movie: Title String, Duration Integer
+MovieCopy: CopyID String
+Reservation: ReservationID String, Status String
+CreditCard: CardNumber String, ExpiryDate Date
+Ticket: TicketID String, SeatNumber Integer, IsAnonymous Boolean
+Offer: OfferID String, ExpiryTime DateTime
+Customer: Name String, Email String
+
+Kinepolis 1..1 -- 1..* Cinema
+Cinema 1..1 -- 1..* Theatre
+Cinema 1..1 -- 1..* MovieCopy
+Movie 1..1 -- 1..* MovieCopy
+Theatre 1..1 -- 1..* Show
+MovieCopy 1..1 -- 1..* Show
+Show 1..1 -- 0..* Reservation
+Reservation 0..* -- 1..1 CreditCard
+Reservation 0..* -- 1..1 Customer
+Show 1..1 -- 0..* Offer
+Offer 0..* -- 1..1 Customer
+Show 1..1 -- 0..* Ticket
+Customer 1..1 -- 0..* Ticket
+Kinepolis: Name String
+Cinema: Name String, Town String
+Theatre: Name String, Capacity Integer
+Show: ShowID String, StartTime DateTime, IsPublished Boolean
+Movie: Title String, Duration Integer
+MovieCopy: CopyID String
+Reservation: ReservationID String, Status String
+CreditCard: CardNumber String, ExpiryDate Date
+Ticket: TicketID String, SeatNumber Integer, IsAnonymous Boolean
+Offer: OfferID String, ExpiryTime DateTime
+Customer: Name String, Email String

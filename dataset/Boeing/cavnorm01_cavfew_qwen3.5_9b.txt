@@ -1,0 +1,10 @@
+Aircraft: Model String, Price Double
+Contract: Status String, DeliveryDate Date
+Acquisition: ChosenModel String, NegotiatedPrice Double, Options String, Customizations String
+Salesperson: Name String
+Airline: Name String, ParentAirline String
+
+Contract 1 -- 0..* Acquisition
+Contract 1 -- 0..* Salesperson
+Salesperson 1 -- 0..* Contract
+Airline 0..* -- 0..* Airline

@@ -1,0 +1,43 @@
+@startuml
+
+class User {
+  username : String
+  password : String
+}
+class Player
+class Admin
+class Game {
+  name : String
+  hallOfFame : HallOfFame
+}
+class Block {
+  color : String
+  points : Integer
+}
+class Level {
+  levelNumber : Integer
+  startingArrangement : Grid
+  isRandom : Boolean
+  numberOfBlocks : Integer
+}
+class Grid
+class Ball {
+  speed : Float
+  direction : String
+}
+class Paddle {
+  length : Float
+}
+class HallOfFame
+
+User <|-- Player
+User <|-- Admin
+Game "1..1" -- "0..*" Block
+Game "1..*" -- "1..*" Level
+Game "1..1" -- "1..*" HallOfFame
+Level "1..1" -- "1..*" Block
+Level "1..1" -- "1..1" Grid
+Game "1..1" -- "1..1" Ball
+Game "1..1" -- "1..1" Paddle
+
+@enduml

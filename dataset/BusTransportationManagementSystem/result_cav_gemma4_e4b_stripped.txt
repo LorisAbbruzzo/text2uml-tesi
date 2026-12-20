@@ -1,0 +1,24 @@
+@startuml
+
+class Driver {
+  id : String
+  name : String
+}
+class Bus {
+  licensePlate : String
+  inRepairShop : Boolean
+}
+class Route {
+  routeNumber : Integer
+}
+class Shift {
+  shiftType
+}
+
+Driver "1..*" -- "0..*" Shift
+Bus "1..*" -- "0..*" Shift
+Route "1..*" -- "0..*" Shift
+Driver "0..*" -- "0..*" Route
+Bus "0..*" -- "0..*" Route
+
+@enduml

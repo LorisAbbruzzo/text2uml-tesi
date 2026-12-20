@@ -1,0 +1,14 @@
+School: Name String
+Teacher: FirstName String, LastName String, Email String
+Student: FirstName String, LastName String
+ClassGroup: Name String
+Room: Name String, Capacity Int, Size Double
+Principal
+School 1 -- 0..* Teacher
+School 1 -- 0..* ClassGroup
+School 1 -- 0..* Room
+Teacher 0..* -- 1 School
+Teacher 1 -- 0..3 ClassGroup
+ClassGroup 1 -- 1 School
+ClassGroup 1 -- 1 Room
+Student 1 -- 1 ClassGroup

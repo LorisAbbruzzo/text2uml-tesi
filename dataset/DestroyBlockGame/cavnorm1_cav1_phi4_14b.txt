@@ -1,0 +1,21 @@
+User: Username String, Password String
+Player: Lives Integer
+Admin: Mode String
+Game: Name String, HallOfFame List<String>
+Block: Color String, Points Integer
+Level: Number Integer, StartingArrangement List<Block>, Random Boolean, InitialBlockCount Integer, BallSpeed Float, PaddleLength Float
+GridPosition: Row Integer, Column Integer
+Ball: Speed Float, Direction String
+Paddle: Position String
+HallOfFameEntry: Score Integer
+SavedGame: LevelNumber Integer, LivesRemaining Integer, Score Integer
+User 1..1 -- 1..1 Player
+User 0..1 -- 1..1 Admin
+Admin 1..1 -- 1..1 Game
+Game 1..1 -- 1..* Level
+Level 1..* -- 1..* Block
+Level 1..1 -- 1..* GridPosition
+Game 1..1 -- 1..1 Ball
+Game 1..1 -- 1..1 Paddle
+Game 1..* -- 1..* HallOfFameEntry
+Player 1..* -- 1..* SavedGame

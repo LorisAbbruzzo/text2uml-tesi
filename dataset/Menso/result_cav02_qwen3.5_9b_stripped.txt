@@ -1,0 +1,48 @@
+@startuml
+
+class Bus {
+  BusID : String
+  Model : String
+  Year : Integer
+}
+class Trajectory {
+  TrajectoryID : String
+  StartLocation : String
+  EndLocation : String
+  Status : String
+}
+class Line {
+  LineNumber : String
+  Category : String
+}
+class Customer {
+  CustomerID : String
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : String
+}
+class MensoTicket {
+  TicketID : String
+  IssueDate : Date
+  ExpiryDate : Date
+  Price : Float
+}
+class Trip {
+  TripID : String
+  Time : DateTime
+  Date : Date
+  Line : Reference
+  MensoTicket : Reference
+}
+class Invoice {
+  InvoiceID : String
+  Amount : Float
+  Discount : Float
+  Status : String
+}
+
+Customer "0..*" -- "1..*" MensoTicket
+MensoTicket "1..1" -- "0..*" Trip
+Trip "0..*" -- "1..*" Invoice
+
+@enduml

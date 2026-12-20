@@ -1,0 +1,58 @@
+```plantuml
+@startuml
+
+class SmartHomeAutomationSystem {
+    String SystemName
+}
+
+class SmartHome {
+    String PhysicalAddress
+}
+
+class Room {
+    String RoomName
+}
+
+class SensorDevice {
+    String DeviceIdentifier
+}
+
+class ActuatorDevice {
+    String DeviceIdentifier
+}
+
+class SensorReading {
+    String MeasuredValue
+    Date Timestamp
+}
+
+class ControlCommand {
+    String CommandName
+    Date Timestamp
+    String Status
+}
+
+class ActivityLog {
+    List<SensorReading> SensorReadings
+    List<ControlCommand> ControlCommands
+}
+
+class AutomationRule {
+    String RuleName
+    Boolean Precondition
+    List<ControlCommand> Actions
+}
+
+SmartHomeAutomationSystem "1" -- "1..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SmartHomeAutomationSystem "1" -- "1" ActivityLog
+SmartHome "1" -- "1" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHomeAutomationSystem "1" -- "1..*" AutomationRule
+AutomationRule "1" -- "0..*" ControlCommand
+
+@enduml
+```

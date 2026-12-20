@@ -1,0 +1,17 @@
+CLASSES
+HospitalHouseMD: Name String
+Patient: Name String, ConsentStatus Boolean
+Doctor: Name String
+Diagnosis: IllnessName String, PriorityScore String, Status String
+Treatment: Stage Integer, IsApproved Boolean
+Illness: Name String, PriorityScore String
+Nurse: Name String
+RELATIONS
+HospitalHouseMD 1..1 -- 0..* Patient
+HospitalHouseMD 1..1 -- 0..* Doctor
+Patient 1..1 -- 0..* Diagnosis
+Doctor 1..1 -- 0..* Diagnosis
+Diagnosis 1..1 -- 0..* Treatment
+Treatment 1..1 -- 1..3 Stage
+Nurse 1..1 -- 0..* Patient
+END

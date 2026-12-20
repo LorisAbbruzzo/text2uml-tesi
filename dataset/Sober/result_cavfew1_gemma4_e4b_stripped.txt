@@ -1,0 +1,19 @@
+@startuml
+
+class Car
+class Customer {
+  Name : String
+}
+class SoberApp
+class RideHailing
+class RideSharing
+class Accident
+class Ride
+
+Customer "1" -- "0..*" Ride
+Car "1" -- "0..*" Ride
+RideHailing "1" -- "0..*" Ride
+RideSharing "1" -- "0..*" Ride
+Ride "1" -- "0..*" Accident
+
+@enduml

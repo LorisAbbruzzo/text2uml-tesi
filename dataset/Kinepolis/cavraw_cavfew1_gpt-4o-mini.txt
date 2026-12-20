@@ -1,0 +1,16 @@
+CLASSES
+Cinema: Name String
+Theatre: Name String, TotalSeats Int
+MovieCopy: MovieTitle String
+Show: StartTime Date, EndTime Date
+Reservation: SeatNumber Int, IsCancelled Boolean
+Ticket: SeatNumber Int
+CreditCard: CardNumber String
+RELATIONS
+Cinema 1 -- 0..* Theatre
+Theatre 1 -- 1..* Show
+MovieCopy 1 -- 0..* Theatre
+Show 1 -- 0..* Reservation
+Show 1 -- 0..* Ticket
+Reservation 1 -- 1 CreditCard
+END

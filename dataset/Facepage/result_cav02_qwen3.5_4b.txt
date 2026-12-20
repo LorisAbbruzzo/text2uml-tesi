@@ -1,0 +1,37 @@
+@startuml
+
+class User {
+  ID : String
+  Name : String
+  Email : String
+  DateOfBirth : Date
+}
+class Account {
+  AccountNumber : String
+}
+class Company {
+  CompanyName : String
+}
+class Page {
+  PageName : String
+  VisitCount : Integer
+}
+class AdvertisementPage {
+  BounceRate : Float
+  ClickThroughRate : Float
+  ConversionRate : Float
+}
+class FriendRequest {
+  Sender : Account
+  Receiver : Account
+}
+
+User "1..1" -- "0..*" Account
+Account "1..1" -- "0..*" Page
+Account "1..1" -- "0..*" Company
+Account <|-- PersonalAccount
+Account <|-- BusinessAccount
+Page <|-- AdvertisementPage
+User "0..*" -- "1..*" FriendRequest
+
+@enduml

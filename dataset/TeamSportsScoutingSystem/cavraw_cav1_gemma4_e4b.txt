@@ -1,0 +1,28 @@
+CLASSES
+Employee: name String
+HeadCoach
+Director
+Scout
+PlayerProfile: targetPosition String, attributes Map<String, String>
+Player
+ScoutingAssignment
+ScoutingReport: pros String, cons String, recommendation Recommendation
+Recommendation: KeyPlayer, FirstTeamPlayer, ReserveTeamPlayer, ProspectivePlayer, NotAGoodSigning
+LongList
+ShortList
+RELATIONS
+Employee 1..1 -- 0..* Scout
+Employee 1..1 -- 0..* HeadCoach
+Employee 1..1 -- 0..* Director
+HeadCoach 1..* -- 0..* PlayerProfile
+PlayerProfile 1..* -- 0..* Player
+Scout 1..* -- 0..* Player
+Scout 1..* -- 0..* ScoutingAssignment
+Player 1..1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1..1 -- 1..1 ScoutingReport
+ScoutingReport 1..1 -- 1..1 Player
+HeadCoach 1..* -- 0..* ShortList
+HeadScout 1..* -- 0..* LongList
+HeadScout 1..* -- 0..* ScoutingAssignment
+Director 1..* -- 0..* Player
+END

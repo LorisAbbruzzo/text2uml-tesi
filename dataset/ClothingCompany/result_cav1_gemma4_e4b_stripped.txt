@@ -1,0 +1,44 @@
+@startuml
+
+class Customer {
+  name : String
+  address : String
+  telephone : String
+  email : String
+}
+class Product {
+  name : String
+  description : String
+  netPrice : Float
+}
+class Manufacturer {
+  name : String
+}
+class Country {
+  vatRate : Float
+  currency : String
+  conversionRate : Float
+}
+class Representative {
+  firstName : String
+  lastName : String
+  ssn : String
+  telephone : String
+  email : String
+}
+class Order {
+  orderId : String
+  quantity : Integer
+  orderDate : Date
+  deliveryDate : Date
+}
+
+Customer "1..*" -- "0..*" Country
+Product "1..*" -- "1..*" Country
+Product "1..*" -- "1..*" Manufacturer
+Representative "1..1" -- "1..*" Country
+Customer "1..*" -- "1..*" Representative
+Order "1..1" -- "1..1" Product
+Order "1..1" -- "1..1" Representative
+
+@enduml

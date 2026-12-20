@@ -1,0 +1,47 @@
+Here's the UML class diagram notation based on the provided specification text for the Musicmatic project:
+
+```plaintext
+Song: Title String, Year Int, Length Int, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID Int, Name String, Address String
+BusinessUser ISA User: VATNumber String
+RegularUser ISA User
+Album: Title String
+Single: Song ISA Song
+Hit: Song ISA Song
+AlbumComposition: TrackNumber Int
+Suggestion: User 0..* -- 0..*
+
+Artist 1 -- 1..* Song
+User 0..* -- 0..* Song
+BusinessUser 1 -- 0..* Single
+BusinessUser 1 -- 0..* Hit
+RegularUser 1 -- 0..* Album
+Album 1 -- 0..* AlbumComposition
+AlbumComposition 1 -- 1..* Hit
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - `Song`: Contains attributes for title, year, length, and genre.
+   - `Artist`: Contains attributes for name, date of birth, and website URL.
+   - `User`: Contains attributes for ID, name, and address.
+   - `BusinessUser`: Inherits from `User` and adds a VAT number.
+   - `RegularUser`: Inherits from `User`.
+   - `Album`: Contains an attribute for title.
+   - `Single`: Inherits from `Song`.
+   - `Hit`: Inherits from `Song`.
+   - `AlbumComposition`: Contains an attribute for track number.
+   - `Suggestion`: Represents a relationship between users.
+
+2. **Relationships:**
+   - An `Artist` can have multiple `Songs`.
+   - A `User` can be associated with multiple `Songs`.
+   - A `BusinessUser` can upload multiple `Singles` and `Hits`.
+   - A `RegularUser` can have multiple `Albums`.
+   - An `Album` can have multiple `AlbumCompositions`.
+   - An `AlbumComposition` is associated with exactly one `Hit`.
+   - A `Suggestion` can relate multiple `Users`.
+
+This notation captures the relationships and attributes as described in the specification text.

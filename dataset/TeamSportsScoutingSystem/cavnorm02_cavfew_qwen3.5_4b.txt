@@ -1,0 +1,11 @@
+ScoutAssignment: AssignmentType String, TargetPosition String
+PlayerProfile: Name String, AttributeValue String
+ScoutingReport: Pros String, Cons String, Recommendation String
+Offer: Status String
+
+Scout 1 -- 0..* ScoutAssignment
+ScoutAssignment 1 -- 0..* ScoutingReport
+HeadCoach 1 -- 0..* ScoutAssignment
+HeadScout 1 -- 0..* ScoutAssignment
+HeadScout 1 -- 0..* Offer
+PlayerProfile 1 -- 0..* ScoutingReport

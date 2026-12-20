@@ -1,0 +1,22 @@
+CLASSES
+Game: ID Int
+Player: ID Int
+Deck: ID Int, NumberOfCards Int
+Card: ID Int, Suit String, Height Int
+ScoringTable: ID Int
+Round: ID Int, WinningPlayers List<Player>, PointValue Int
+JackRound: ID Int
+SoloRound: ID Int, SoloType String, SoloPlayer Player
+MandatorySoloRound: ID Int
+RELATIONS
+Game 1 -- 4 Player
+Game 1 -- 1 Deck
+Game 1 -- 1 ScoringTable
+Deck 1 -- 0..48 Card
+ScoringTable 1 -- 0..* Round
+Round 1 -- 0..* JackRound
+Round 1 -- 0..1 SoloRound
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+Player 0..* -- 1..1 Card
+END

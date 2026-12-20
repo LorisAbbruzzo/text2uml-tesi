@@ -1,0 +1,18 @@
+WebPortal: VersionNumber String, URL String
+Building: ID String, Name String, EnergyClass String, Address String, ConstructionYear Int
+User: UserName String, Email String, Password String, IsActivated Boolean
+Administrator: IDCardNumber String
+Entry: Name String, IsPublic Boolean
+TextEntry: Content String
+NumericEntry: Value Double, Unit String
+Image: FileName String
+Comment: Content String
+WebPortal 1 -- 0..* Building
+User 1 -- 0..* Building
+Building 1 -- 0..* Entry
+Building 1 -- 0..* Image
+Building 1 -- 0..* Comment
+User 1 -- 0..* Comment
+TextEntry ISA Entry
+NumericEntry ISA Entry
+Administrator ISA User

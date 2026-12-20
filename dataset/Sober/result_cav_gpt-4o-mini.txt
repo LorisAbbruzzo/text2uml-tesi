@@ -1,0 +1,50 @@
+@startuml
+
+class TaxiCompany {
+  Name : String
+  Fleet : List<Car>
+  CarOwners : List<CarOwner>
+}
+class Car {
+  LicensePlate : String
+  Owner : CarOwner
+}
+class CarOwner {
+  Name : String
+  ContactInfo : String
+}
+class RideHailing {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickUpLocation : String
+  DropOffLocation : String
+  RideDuration : Duration
+  Distance : Float
+  NumberOfPassengers : Integer
+  Fee : Float
+  RequestType : String
+  LeadCustomer : String
+}
+class RideSharing {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickUpLocation : String
+  DropOffLocation : String
+  RideDuration : Duration
+  Distance : Float
+  Customers : List<String>
+  NegotiatedFee : Float
+}
+class Accident {
+  Date : Date
+  Location : String
+  DamageAmount : Float
+}
+
+TaxiCompany "1..1" -- "0..*" Car
+Car "1..1" -- "0..*" CarOwner
+TaxiCompany "1..1" -- "0..*" RideHailing
+TaxiCompany "1..1" -- "0..*" RideSharing
+Car "1..1" -- "0..*" Accident
+
+@enduml

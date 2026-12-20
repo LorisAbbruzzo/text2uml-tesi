@@ -1,0 +1,46 @@
+@startuml
+
+class Museum {
+  Name : String
+  Location : String
+}
+class Room {
+  RoomNumber : String
+}
+class Location {
+  Name : String
+  Area : String
+}
+class Exhibition {
+  Title : String
+  PlanningDate : Date
+  OpeningDate : Date
+  Status : String
+}
+class Employee {
+  Name : String
+  Role : String
+}
+class ExhibitionItem {
+  Description : String
+  Status : String
+}
+class Piece {
+  Title : String
+  Description : String
+}
+class Collector {
+  Name : String
+  ContactInfo : String
+}
+
+Museum "1..1" -- "1..*" Room
+Museum "1..1" -- "1..*" Location
+Location "1..1" -- "1..*" Exhibition
+Exhibition "1..1" -- "1..*" ExhibitionItem
+Exhibition "1..*" -- "1..1" Employee
+ExhibitionItem "1..*" -- "1..*" Piece
+Piece "1..*" -- "1..1" Collector
+Employee "0..*" -- "0..1" Employee
+
+@enduml

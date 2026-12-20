@@ -1,0 +1,55 @@
+```plantuml
+@startuml
+
+class Customer {
+    String Address
+    String VATNumber
+    String HeadOfficeAddress
+    String DeliveryAddress
+}
+
+class Product {
+    String Name
+    Int StockLevel
+}
+
+class Order {
+    String Status
+    Date PaymentDate
+    Date ShipmentDate
+}
+
+class OrderLine {
+    Int Quantity
+    Boolean Shipped
+}
+
+class Invoice {
+    Date IssueDate
+    Boolean Paid
+}
+
+Customer "1" -- "0..*" Order
+Order "1" -- "0..*" OrderLine
+OrderLine "1" -- "1" Product
+Order "1" -- "0..1" Invoice
+
+@enduml
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **Customer**: Includes attributes for address, VAT number, head office address, and delivery address.
+   - **Product**: Includes attributes for name and stock level.
+   - **Order**: Includes attributes for status, payment date, and shipment date.
+   - **OrderLine**: Includes attributes for quantity and whether it has been shipped.
+   - **Invoice**: Includes attributes for issue date and payment status.
+
+2. **Relationships:**
+   - A customer can have multiple orders.
+   - An order can have multiple order lines.
+   - An order line is associated with a product.
+   - An order can have an optional invoice.
+
+This UML diagram reflects the iterative development of the system as described in the specification text, accommodating changes in requirements over the steps.

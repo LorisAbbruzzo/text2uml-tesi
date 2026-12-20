@@ -1,0 +1,49 @@
+@startuml
+
+class Apartment {
+  Address : String
+  RoomCount : Integer
+}
+class Room {
+  Description : String
+}
+class Sensor {
+  VendorId : String
+  Description : String
+  Unit : String
+  MinValue : Double
+  MaxValue : Double
+}
+class Inhabitant {
+  Username : String
+  Password : String
+  EmailAddress : String
+  HasAdminRights : Boolean
+}
+class SensorController {
+  Inhabitants : List<Inhabitant>
+  Sensors : List<Sensor>
+}
+class SensorThreshold {
+  Sensor : SensorRef
+  ThresholdValue : Double
+}
+class Measurement {
+  Timestamp : Date
+  Value : Double
+}
+class RoomAssignment {
+  Room : RoomRef
+  Sensor : SensorRef
+}
+
+Sensor <|-- TemperatureSensor
+Sensor <|-- PowerSensor
+Apartment "1..1" -- "2..*" Room
+Room "1..1" -- "0..*" Sensor
+Sensor "1..1" -- "1" SensorThreshold
+Sensor "1..*" -- "1" Measurement
+Inhabitant "1..*" -- "1" Apartment
+SensorController "1..1" -- "1" Apartment
+
+@enduml

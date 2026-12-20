@@ -1,0 +1,25 @@
+CLASSES
+Hospital: Name String, ID String
+Doctor: Name String, Specialization String
+Patient: Name String, ID String
+ExaminationType: Name String
+Examination: ID String, Date Date
+TreatmentPlan: PlanID String, ProblemType String
+ActualTreatment: TreatmentID String, DeviationNotes String
+MedicalAction: ActionDescription String
+ProblemType: TypeName String
+RELATIONS
+Doctor * -- 1..1 Hospital
+Patient * -- 1..1 Hospital
+Doctor 1..* -- * Patient
+Doctor 1..* -- * Examination
+Examination * -- 1..1 ExaminationType
+Hospital * -- * ExaminationType
+TreatmentPlan * -- 1..1 ProblemType
+TreatmentPlan 1..1 -- * ExaminationType
+ActualTreatment * -- 1..1 Patient
+ActualTreatment * -- 1..1 Doctor
+ActualTreatment * -- 1..1 TreatmentPlan
+ActualTreatment 1..* -- * Examination
+ActualTreatment 1..* -- * MedicalAction
+END

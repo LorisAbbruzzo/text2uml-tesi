@@ -1,0 +1,20 @@
+CLASSES
+Game: Status String
+Designer: Name String
+Board: Layout String
+Tile: Color String, IsHidden Boolean, IsActionTile Boolean, Visited Boolean, Connections List<String>
+ConnectionPiece: Type String
+Player: Name String, Color String, Position Tile
+Die: RollValue Int
+ActionCard: Instruction String
+GameSession
+RELATIONS
+Designer 1 -- 0..* Game
+Game 1 -- 0..* Board
+Board 1 -- 0..* Tile
+Tile 1 -- 0..4 ConnectionPiece
+Player 1 -- 0..1 Game
+Player 1 -- 0..* ActionCard
+ActionCard 1 -- 0..* GameSession
+Die 1 -- 0..* GameSession
+END

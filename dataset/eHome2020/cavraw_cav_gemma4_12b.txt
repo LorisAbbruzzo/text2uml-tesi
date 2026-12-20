@@ -1,0 +1,25 @@
+Sensor: VendorId String, Description String, Unit Unit
+TemperatureSensor: MinValue Float, MaxValue Float
+PowerSensor: CounterReading Float
+Room: Description String
+Apartment: Address String
+Inhabitant: Username String, Password String, IsAdmin Boolean
+SensorController: 
+SensorValue: Timestamp Date, Value Float
+Unit: CELSIUS, WATT
+EMonitor: 
+AlertMessage: 
+
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor
+
+Sensor 1..* -- 1..1 Room
+Sensor 1..* -- 1..* SensorValue
+Sensor 1..1 -- 1..1 SensorController
+Apartment 1..1 -- 2..* Room
+Apartment 1..1 -- 1..* Inhabitant
+Inhabitant 1..* -- 1..1 Apartment
+SensorController 1..1 -- 1..* Apartment
+EMonitor 1..1 -- 1..* Sensor
+EMonitor 1..1 -- 1..* AlertMessage
+Apartment 1..1 -- 0..* AlertMessage

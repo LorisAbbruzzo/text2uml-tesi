@@ -1,0 +1,29 @@
+CLASSES
+Cinema:
+Theatre:
+Movie:
+Copy:
+Show:
+Program:
+Reservation:
+CreditCard:
+Customer:
+Seat:
+Ticket:
+TicketingDesk
+RELATIONS
+Cinema 1..* -- 1..* Theatre
+Theatre 1..* -- 1..* Show
+Movie 1..* -- 1..* Copy
+Copy 1..* -- 1..* Show
+Cinema 1..* -- 0..* Copy
+Show 1..* -- 1..* Program
+Program 1..* -- 1..* Show
+Show 1..* -- 0..* Reservation
+Reservation 1..1 -- 1..1 CreditCard
+Customer 1..* -- 0..* Reservation
+Show 1..* -- 0..* Ticket
+Theatre 1..* -- 1..* Seat
+Show 1..* -- 1..* Seat
+TicketingDesk 1..* -- 1..* Show
+END

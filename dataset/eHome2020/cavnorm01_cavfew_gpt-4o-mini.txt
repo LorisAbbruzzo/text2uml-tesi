@@ -1,0 +1,14 @@
+Apartment: Address String
+Room: Description String
+Sensor: VendorId String, Description String, Unit String
+TemperatureSensor: MinValue Double, MaxValue Double
+PowerSensor: TotalConsumption Double
+Value: Timestamp Date, MeasuredValue Double
+SensorController: Username String, Password String
+
+Apartment 1 -- 2..* Room
+Room 1 -- 1..* Sensor
+SensorController 1 -- 0..* Sensor
+Sensor 1 -- 0..* Value
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor

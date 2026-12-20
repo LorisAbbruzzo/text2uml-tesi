@@ -1,0 +1,22 @@
+CLASSES
+Employee: Name String, SocialSecurityNumber String, Username String, Password String, ActivityField String
+Driver: Name String, SocialSecurityNumber String
+Planner: Name String, SocialSecurityNumber String
+AdministrativeStaff: Name String, SocialSecurityNumber String
+Customer: Name String, BillingAddress String
+PartnerCompany: Name String, Address String
+Vehicle: LicensePlate String, Mileage Int, Type String
+RepairShop: Name String, Address String
+Order: PickUpAddress String, DeliveryAddress String, Comment String, StartDate Date, FinishDate Date
+Repair: Duration Double, Cost Double
+RELATIONS
+Employee 1 -- 0..* Order
+Driver 1 -- 0..* Order
+Planner 1 -- 0..* Order
+AdministrativeStaff 1 -- 0..* Order
+Customer 1 -- 0..* Order
+PartnerCompany 1 -- 0..* Order
+Vehicle 1 -- 0..* Order
+RepairShop 1 -- 0..* Repair
+Employee 1 -- 0..* Repair
+END

@@ -1,0 +1,18 @@
+CLASSES
+City: Name String, Inhabitants Integer
+Attraction: Name String, Address String
+GuidedTour: Duration Integer, NumberOfVisitors Integer, DiscountAmount Double
+Visitor: Name String
+Guide: Name String
+Person: Name String
+Discount: Amount Double
+
+RELATIONS
+City 1..1 -- 1..* Attraction
+Attraction 1..1 -- 1..* GuidedTour
+GuidedTour 1..1 -- 0..20 Visitor
+GuidedTour 1..1 -- 1..1 Guide
+Visitor 1..1 -- 0..* Discount
+Guide ISA Person
+Visitor ISA Person
+END

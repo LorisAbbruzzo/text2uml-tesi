@@ -1,0 +1,38 @@
+CLASSES
+SmartHome: Address String
+Room: RoomID String
+Device: DeviceID String
+Sensor: DeviceID String
+Actuator: DeviceID String
+TemperatureSensor: DeviceID String
+MovementSensor: DeviceID String
+LightController: DeviceID String
+LockController: DeviceID String
+SensorReading: Value Float, Timestamp DateTime
+ControlCommand: CommandType String, Timestamp DateTime, Status String
+ActivityLog: LogID String
+AutomationRule: RuleID String, Precondition String, Action List<ControlCommand>, IsActive Boolean
+Owner: OwnerID String
+BooleanOperator: OperatorType String
+RelationalTerm: TermContent String
+RELATIONS
+SmartHome 1..1 -- 1..* Room
+Room 1..1 -- 0..* Sensor
+Room 1..1 -- 0..* Actuator
+Sensor ISA Device
+Actuator ISA Device
+TemperatureSensor ISA Sensor
+MovementSensor ISA Sensor
+LightController ISA Actuator
+LockController ISA Actuator
+Sensor 1..1 -- 0..* SensorReading
+Actuator 1..1 -- 0..* ControlCommand
+SmartHome 1..1 -- 0..* ActivityLog
+ActivityLog 1..1 -- 0..* SensorReading
+ActivityLog 1..1 -- 0..* ControlCommand
+Owner 1..1 -- 0..* AutomationRule
+AutomationRule 1..1 -- 0..* ControlCommand
+AutomationRule 0..* -- 0..* AutomationRule
+AutomationRule 1..1 -- 1..* RelationalTerm
+RelationalTerm 1..1 -- 1..* BooleanOperator
+END

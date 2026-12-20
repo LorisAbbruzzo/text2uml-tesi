@@ -1,0 +1,15 @@
+CLASSES  
+GameArea: Name String  
+GameElement: X long, Y long  
+Shape:  
+Object:  
+Opponent: Lives int  
+Boss:  
+
+RELATIONS  
+GameArea 1 -- 1..* GameElement  
+GameArea 1 -- 1..2 GamePiece  
+GameElement 1 -- 1 Boss  
+Opponent 1 -- 0..* Lives  
+Shape 0..* -- 0..* Shape  
+END

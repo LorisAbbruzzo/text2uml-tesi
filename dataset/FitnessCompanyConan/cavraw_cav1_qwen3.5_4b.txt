@@ -1,0 +1,18 @@
+CLASSES
+Center: Name String, Address String
+Room: CenterRef String, MaxCapacity Integer, RoomNumber Integer
+Person: FirstName String, LastName String, BirthDate Date, Diploma String
+Session: SessionType String, Date Date, StartTime Time, GroupSize Integer
+Participant: PersonRef String, SessionRef String
+Trainer: PersonRef String, SessionRef String
+
+RELATIONS
+Center 1..* -- 1 Room
+Room 1..1 -- 1 Center
+Person 0..* -- 1 Participant
+Person 0..* -- 1 Trainer
+Session 1..* -- 1 Participant
+Session 1..* -- 1 Trainer
+Participant 1..1 -- 1 Session
+Trainer 1..1 -- 1 Session
+END

@@ -1,0 +1,53 @@
+@startuml
+
+class Song {
+    String Title
+    Int Year
+    Double Length
+    String Genre
+}
+
+class Artist {
+    String Name
+    Date DateOfBirth
+    String WebsiteURL
+}
+
+class User {
+    Int UserID
+    String Name
+    String Address
+}
+
+class BusinessUser {
+    String VATNumber
+}
+
+class Single {
+    String Type
+}
+
+class Hit {
+    String Type
+    Int TrackNumber
+}
+
+class Album {
+    String SuggestionStatus
+}
+
+class Purchase {}
+
+class Upload {}
+
+Song "1" -- "0..*" Artist
+Artist "1" -- "0..*" Song
+User "0..*" -|> BusinessUser
+User "0..*" -|> User
+BusinessUser "1" -- "0..*" Hit
+Hit "1" -- "0..*" Album
+Album "1" -- "0..*" Hit
+User "1" -- "0..*" Purchase
+User "1" -- "0..*" Upload
+
+@enduml

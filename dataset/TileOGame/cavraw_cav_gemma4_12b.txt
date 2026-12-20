@@ -1,0 +1,23 @@
+Game: Title String, Layout String
+Designer: Name String
+Player: Name String, StartingPosition String
+Tile: TileID String, Color String, Type String
+ConnectionPiece: PieceID String
+ActionCard: CardID String, Instruction String
+Die: Value Integer
+Board: Layout String
+
+Game 1..1 -- 1..* Tile
+Game 1..1 -- 1..* ActionCard
+Game 1..1 -- 1..* ConnectionPiece
+Game 1..1 -- 1..1 Die
+Game 1..1 -- 0..4 Player
+Designer 1..1 -- 1..1 Game
+Tile 1..1 -- 0..1 Tile
+Tile 1..1 -- 0..* ConnectionPiece
+Player 1..1 -- 1..* Tile
+ActionCard 1..1 -- 0..* Player
+Tile ISA ActionTile
+Tile ISA RegularTile
+ActionTile: ActionTurnCount Integer
+RegularTile: ActionTurnCount Integer

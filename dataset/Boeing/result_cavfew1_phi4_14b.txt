@@ -1,0 +1,37 @@
+@startuml
+
+class Aircraft {
+  Model : String
+  Price : Double
+  DeliveryDate : Date
+}
+class Acquisition {
+  ChosenModel : String
+  NegotiatedPrice : Double
+  Options : List<String>
+  Customizations : List<String>
+  DeliveryDate : Date
+}
+class Contract {
+  DeliveryConditions : String
+  LegalAspects : String
+}
+class Salesperson {
+  Name : String
+}
+class AirlineCompany {
+  Name : String
+}
+class MotherDaughterRelationship {
+  Mother : AirlineCompany
+  Daughter : AirlineCompany
+}
+
+Contract "1" -- "0..*" Acquisition
+Acquisition "1" -- "1" Contract
+Aircraft "1" -- "1" Acquisition
+Salesperson "0..*" -- "0..*" Contract
+AirlineCompany "0..*" -- "0..*" MotherDaughterRelationship
+MotherDaughterRelationship "1..1" -- "1..1" AirlineCompany
+
+@enduml

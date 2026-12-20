@@ -1,0 +1,69 @@
+To create a UML class diagram from the given specification text, we will follow the steps outlined in the prompt. Here's the breakdown:
+
+### Step 1: Extract Classes and Attributes
+
+Employee: Name String, SocialSecurityNumber String
+Planner: Inherits from Employee
+AdministrativeStaff: Inherits from Employee, Username String, Password String, FieldOfActivity String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlateNumber String, Mileage Int
+RefrigeratedTruck: Inherits from Vehicle
+SmallVan: Inherits from Vehicle
+LoadingPlatform: Inherits from Vehicle
+BoxTruck: Inherits from Vehicle
+RepairShop: Name String, Address String
+Order: Comment String, StartTime Date, EndTime Date
+Driver: Inherits from Employee
+PartnerCompany: Name String, Address String
+
+### Step 2: Extract Relations and Inheritance
+
+Employee ISA AdministrativeStaff
+Employee ISA Planner
+Employee ISA Driver
+Vehicle ISA RefrigeratedTruck
+Vehicle ISA SmallVan
+Vehicle ISA LoadingPlatform
+Vehicle ISA BoxTruck
+Order 1 -- 1 Driver
+Order 1 -- 1 Planner
+Order 1 -- 1 Vehicle
+Order 1 -- 1 Customer
+Order 1 -- 0..1 PartnerCompany
+Order 1 -- 1 PickupAddress
+Order 1 -- 1 DeliveryAddress
+Vehicle 0..* -- 1 RepairShop
+Vehicle 1 -- 1 Employee
+Vehicle 1 -- 1 Duration Int (for repair duration)
+Vehicle 1 -- 1 Cost Double (for repair cost)
+
+### Step 3: Assign Relations and Cardinality
+
+Employee: Name String, SocialSecurityNumber String
+Planner: Inherits from Employee
+AdministrativeStaff: Inherits from Employee, Username String, Password String, FieldOfActivity String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlateNumber String, Mileage Int
+RefrigeratedTruck: Inherits from Vehicle
+SmallVan: Inherits from Vehicle
+LoadingPlatform: Inherits from Vehicle
+BoxTruck: Inherits from Vehicle
+RepairShop: Name String, Address String
+Order: Comment String, StartTime Date, EndTime Date
+Driver: Inherits from Employee
+PartnerCompany: Name String, Address String
+
+Employee 1 -- 0..* Order
+Order 1 -- 1 Driver
+Order 1 -- 1 Planner
+Order 1 -- 1 Vehicle
+Order 1 -- 1 Customer
+Order 1 -- 0..1 PartnerCompany
+Order 1 -- 1 PickupAddress
+Order 1 -- 1 DeliveryAddress
+Vehicle 0..* -- 1 RepairShop
+Vehicle 1 -- 1 Employee
+Vehicle 1 -- 1 Duration Int
+Vehicle 1 -- 1 Cost Double
+
+This notation captures the structure and relationships described in the specification text.

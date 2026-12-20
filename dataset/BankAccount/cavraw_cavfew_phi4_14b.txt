@@ -1,0 +1,16 @@
+```plaintext
+Customer: FirstName String, LastName String
+Bank: Name String
+Branch: Address String
+Account: AccountNumber Int, Balance Double
+CurrentAccount ISA Account: OverdraftLimit Double
+SavingsAccount ISA Account
+
+Bank 1 -- 0..* Branch
+Customer 1 -- 0..* Account
+Account 1 -- 1 Customer
+CurrentAccount ISA Account
+SavingsAccount ISA Account
+```
+
+This notation captures the relationships and attributes described in the specification text for the bank system. Each class is defined with its attributes, and relationships are established with appropriate multiplicities. Inheritance is used to differentiate between the two types of accounts.

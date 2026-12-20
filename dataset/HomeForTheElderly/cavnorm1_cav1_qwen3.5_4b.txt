@@ -1,0 +1,29 @@
+Home: Name String
+Department: Name String
+Room: Name String
+Bed: Category String, Capacity Integer
+Inhabitant: Name String, RegistrationDate Date, Abilities List<String>
+StayType: RestHome, RestNursingHome, ServiceFlat
+Stay: Type StayType, StartDate Date, EndDate Date, Status String, Invoices List<Invoice>, CreditNotes List<CreditNote>
+Category: Price Double
+RegistrationProcess: Questions List<String>
+AssessmentProcess: Needs List<String>
+Proposal: Acceptance Boolean, Validated Boolean
+WaitingList: Position Integer
+Invoice: Amount Double, Paid Boolean, OutstandingAmount Double
+PaymentEvent: Amount Double
+CreditNote: Amount Double
+
+Home 1..* -- 0..* Department
+Department 1..* -- 0..* Room
+Room 1..* -- 1..* Bed
+Inhabitant 1..* -- 0..* Stay
+enum StayType: RestHome, RestNursingHome, ServiceFlat
+Category 1..* -- 1..* Bed
+RegistrationProcess 1..* -- 1..* Inhabitant
+AssessmentProcess 1..* -- 1..* Inhabitant
+Proposal 1..* -- 0..* WaitingList
+WaitingList 1..* -- 1..* Stay
+Invoice 1..* -- 1..* Stay
+PaymentEvent 1..* -- 1..* Invoice
+CreditNote 1..* -- 1..* Stay

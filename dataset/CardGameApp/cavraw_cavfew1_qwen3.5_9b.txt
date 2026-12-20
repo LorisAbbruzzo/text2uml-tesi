@@ -1,0 +1,22 @@
+CLASSES
+Game: ID String
+Deck: ID String
+Card: ID String, Suit String, HeightComparison Method
+ScoringTable: ID String
+Round: ID String, WinningPlayers List<String>, PointValue Int
+SoloRound: ID String
+JackRound: ID String
+MandatorySoloRound: ID String
+SoloType: Trump, Jack, Queen
+SoloPlayer
+RELATIONS
+Game 1 -- 1 Deck
+Game 1 -- 0..* Round
+Deck 1 -- 0..48 Card
+Round 1 -- 0..* WinningPlayers
+SoloRound ISA Round
+JackRound ISA Round
+MandatorySoloRound ISA SoloRound
+SoloRound 1 -- 1 SoloType
+SoloRound 1 -- 1 SoloPlayer
+END

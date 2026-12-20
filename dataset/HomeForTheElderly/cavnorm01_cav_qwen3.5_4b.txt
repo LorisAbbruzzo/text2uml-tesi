@@ -1,0 +1,35 @@
+Inhabitant: Name String, Age Integer, Abilities List<Ability>, RegistrationDate Date, AssessmentResult Type<StayType>, WaitingListPosition Integer, IntakeDate Date, Status
+Bed: BedID String, Category Type<BedCategory>, Price Decimal, Occupied Boolean
+Room: RoomID String, Capacity Integer, Location String
+Department: DepartmentID String, Name String, HeadOfDepartment Employee
+StayType: StayTypeID String, Name String, DiscountFactor Decimal
+BedCategory: CategoryID String, Name String, MaxOccupancy Integer
+Ability: AbilityID String, Name String, Level Integer
+Invoice: InvoiceID String, InhabitantRef String, TotalAmount Decimal, PaidAmount Decimal, Status
+CreditNote: CreditNoteID String, InhabitantRef String, Amount Decimal
+Proposal: ProposalID String, InhabitantRef String, StayTypeRef String, Status, ExpiryDate Date
+RegistrationProcess: RegistrationID String, InhabitantRef String, Questions List<Question>
+AssessmentProcess: AssessmentID String, InhabitantRef String, Questions List<Question>
+
+Inhabitant -- 1..* Room
+Room -- 1..* Bed
+Department -- 1..* Room
+StayType -- 1..* StayType
+BedCategory -- 1..* BedCategory
+Ability -- 1..* Ability
+Invoice -- 1..* Inhabitant
+CreditNote -- 1..* Inhabitant
+Proposal -- 1..* Inhabitant
+
+Inhabitant ISA Person
+Person ISA Inhabitant
+StayType ISA Category
+BedCategory ISA Category
+Category ISA Entity
+
+Inhabitant -- 0..* Proposal
+Proposal -- 1..* StayType
+Inhabitant -- 0..* Invoice
+Invoice -- 1..* Inhabitant
+Inhabitant -- 0..* CreditNote
+CreditNote -- 1..* Inhabitant

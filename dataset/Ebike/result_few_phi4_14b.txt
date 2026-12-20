@@ -1,0 +1,47 @@
+```plantuml
+@startuml
+
+class Frame {
+    String Material
+}
+
+class DriveSystem {
+    String MotorType
+}
+
+class Controller {
+    String State
+}
+
+class Battery {
+    Double StoredEnergy
+}
+
+class Wheel {}
+
+class EBike {
+    Frame frame
+    DriveSystem driveSystem
+    Controller controller
+    Battery battery
+}
+
+Frame "1" -- "2" Wheel
+EBike "1" -- "1" Frame
+EBike "1" -- "1" DriveSystem
+EBike "1" -- "1" Controller
+EBike "0..1" -- "1" Battery
+
+class BasicController extends Controller {}
+
+class AdvancedController extends Controller {
+    Date NextMaintenanceDate
+}
+
+Controller <|-- BasicController
+Controller <|-- AdvancedController
+
+@enduml
+```
+
+This UML diagram represents the structure of an EBike according to the given specifications. It includes classes for the frame, drive system, controller, battery, and wheels, with appropriate relationships and inheritance for the controllers.

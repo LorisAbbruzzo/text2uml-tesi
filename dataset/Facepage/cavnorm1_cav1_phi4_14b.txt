@@ -1,0 +1,13 @@
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String, Type String, MonthlyFee Double
+BusinessAccount ISA Account
+BusinessAccount: CompanyName String
+PersonalAccount ISA Account
+Page: PageName String, NumberOfVisits Integer
+AdvertisementPage ISA Page
+AdvertisementPage: BounceRate Double, ClickThroughRate Double, ConversionRate Double
+User 1..1 -- 1..1 Account
+Account 1..1 -- 1..* Page
+Page 1..1 -- 1..1 Account
+PersonalAccount 1..1 -- 0..* Page
+AdvertisementPage ISA Page

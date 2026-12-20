@@ -1,0 +1,10 @@
+Cab: LicensePlate String, OwnerName String, Model String
+Customer: Name String
+RideHailRequest: RequestType String, PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, Duration Double, Distance Double, Fee Double, NumberOfPassengers Int, LeadCustomerName String
+RideShareBooking: BookingFee Double, PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, Duration Double, Distance Double, CustomerNames List<String>, NumberOfPassengers Int
+Accident: AccidentDate DateTime, Location String, DamageAmount Double
+
+Cab 1 -- 0..* RideHailRequest
+Cab 1 -- 0..* RideShareBooking
+Customer 1 -- 0..* RideHailRequest
+Customer 1 -- 0..* RideShareBooking

@@ -1,0 +1,17 @@
+Song: Title String, Year Integer, Length Integer, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID String, Name String, Address String
+RegularUser ISA User
+BusinessUser ISA User
+BusinessUser: VATNumber String
+Album: TrackNumber Integer
+Hit ISA Song
+Single ISA Song
+Suggestion: Album Album
+Song 1..1 -- 1..1 Artist
+User 0..* -- 0..* Song
+RegularUser 0..* -- 0..* Single
+RegularUser 0..* -- 0..* Album
+BusinessUser 1..* -- 1..* Hit
+Album 1..* -- 1..* Hit
+Suggestion 0..* -- 1..1 Album

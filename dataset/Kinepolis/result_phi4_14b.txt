@@ -1,0 +1,51 @@
+```plantuml
+@startuml
+
+class Kinepolis {
+    String Name
+}
+
+class Cinema {
+    String Address
+}
+
+class Theatre {
+    String Name
+}
+
+class Movie {
+    String Title
+    Date ReleaseDate
+}
+
+class Show {
+    DateTime StartTime
+    DateTime EndTime
+}
+
+class Copy {
+    String Location
+}
+
+class Reservation {
+    DateTime ReservationTime
+    String CustomerName
+    String CreditCardNumber
+}
+
+class Ticket {
+    String SeatNumber
+}
+
+Kinepolis "1" -- "1..*" Cinema
+Cinema "1" -- "1..*" Theatre
+Cinema "1" -- "1..*" Copy
+Theatre "1" -- "1..*" Show
+Show "1" -- "1..*" Copy
+Show "1" -- "1..*" Reservation
+Show "1" -- "1..*" Ticket
+Copy "1" -- "1" Movie
+Reservation "1" -- "1" Ticket
+
+@enduml
+```

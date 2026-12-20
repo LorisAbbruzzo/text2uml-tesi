@@ -1,0 +1,34 @@
+@startuml
+
+class RideHail {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickupLocation : String
+  DropOffLocation : String
+  Duration : Double
+  Distance : Double
+  PassengerCount : Int
+  Fee : Double
+  RequestType : String
+  LeadCustomerName : String
+}
+class RideShare {
+  PickUpTime : Date
+  DropOffTime : Date
+  PickupLocation : String
+  DropOffLocation : String
+  Duration : Double
+  Distance : Double
+  CustomerNames : String
+  Fee : Double
+}
+class Accident {
+  AccidentDate : Date
+  Location : String
+  DamageAmount : Double
+}
+
+RideHail "1" -- "0..*" RideShare
+RideHail "1" -- "0..*" Accident
+
+@enduml

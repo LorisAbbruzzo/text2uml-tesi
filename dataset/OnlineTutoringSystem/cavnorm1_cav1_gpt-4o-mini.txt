@@ -1,0 +1,13 @@
+abstract User: Name String, Email String
+Tutor: BankAccount String, ExpertiseLevel String, HourlyPrice Decimal, Availability List<String>
+Student
+TutoringOffer: Subject String
+TutoringRequest: TargetDateTime DateTime
+TutoringSession
+User 1..1 -- 0..* Tutor
+User 1..1 -- 0..* Student
+Tutor 0..* -- 1..* TutoringOffer
+Student 1..* -- 0..* TutoringRequest
+Tutor 1..* -- 0..* TutoringSession
+Student 1..* -- 0..* TutoringSession
+TutoringSession 0..1 -- 0..* TutoringSession

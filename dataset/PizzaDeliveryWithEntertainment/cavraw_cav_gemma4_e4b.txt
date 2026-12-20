@@ -1,0 +1,17 @@
+User:
+Customer: Name String, Address String, DateOfBirth Date
+BusinessOwner: Name String, LinkedIn String
+PizzaRestaurant: ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: Name String, CrustStructure String, Price Float
+Order: ID String, OrderDate DateTime, LatestDeliveryTime Time, NumberOfPeople Integer
+EntertainmentOrder ISA Order
+Entertainer: StageName String, Bio String, PricePer30Minutes Float
+DeliveryPerson: Name String
+Customer 1..* -- 0..* Order
+BusinessOwner 1..* -- 1..* PizzaRestaurant
+PizzaRestaurant 1..* -- 0..* Pizza
+Order 1..1 -- 1..* Pizza
+Order 0..1 -- 1..1 EntertainmentOrder
+EntertainmentOrder 1..1 -- 1..1 Entertainer
+Entertainer 1..* -- 1..* PizzaRestaurant
+PizzaRestaurant 1..* -- 0..* DeliveryPerson

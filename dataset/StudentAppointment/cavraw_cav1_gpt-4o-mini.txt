@@ -1,0 +1,11 @@
+CLASSES
+Student: Name String, Email String
+TeachingAssistant: Name String, Email String, CourseID String
+Appointment: DateTime DateTime, Duration Integer
+Course: CourseID String, Title String
+RELATIONS
+Student 0..* -- 0..* Appointment
+TeachingAssistant 0..* -- 0..* Appointment
+Course 1..1 -- 0..* Appointment
+TeachingAssistant 0..* -- 1..* Course
+END

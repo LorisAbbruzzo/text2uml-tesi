@@ -1,0 +1,110 @@
+```plantuml
+@startuml
+
+class WebPortal {
+    String VersionNumber
+    String URL
+}
+
+class Building {
+    String UniqueID
+    String Name
+    String EnergyClass
+    String Address
+    int YearOfConstruction
+    User Owner
+    Image ProfilePhoto
+    Image[] Images
+}
+
+class User {
+    String UserName
+    String Email
+    String Password
+}
+
+class Administrator {
+    String IDCardNumber
+}
+
+class Entry {
+    String Name
+    String Content
+    String Unit
+}
+
+class Image {
+    String FileName
+}
+
+class Comment {
+    String Text
+}
+
+WebPortal "1" -- "1..*" Building
+Building "1" -- "1" User
+Building "1" -- "1" Image : ProfilePhoto
+Building "1" -- "0..*" Image
+Building "1" -- "0..*" Entry
+User "1" -- "0..*" Building
+User "1" -- "0..*" Comment
+Administrator --|> User
+Building "1" -- "0..*" Comment
+
+@enduml
+```
+
+### Use Cases and Actors
+
+#### Actors:
+- **Visitor**
+- **Registered User**
+- **Administrator**
+
+#### Use Cases:
+1. **Register User**
+   - Actor: Visitor
+   - Description: Visitor registers with a unique username, email, and password.
+
+2. **Confirm Registration**
+   - Actor: Visitor
+   - Description: System sends confirmation link to verify email.
+
+3. **Activate User**
+   - Actor: System
+   - Description: User is activated after registration confirmation.
+
+4. **Login**
+   - Actor: Registered User
+   - Description: User logs into the web portal.
+
+5. **Create Building**
+   - Actor: Registered User
+   - Description: User creates a new building entry.
+
+6. **Manage Building Entries**
+   - Actor: Registered User
+   - Description: User manages entries for their buildings.
+
+7. **Comment on Building**
+   - Actor: Registered User
+   - Description: User comments on other users' buildings.
+
+8. **Search Buildings**
+   - Actor: Visitor
+   - Description: Visitor searches for buildings using full-text search.
+
+9. **Set Up User Account**
+   - Actor: Administrator
+   - Description: Administrator sets up user accounts.
+
+10. **Delete Comment**
+    - Actor: Administrator
+    - Description: Administrator deletes comments from the system.
+
+### Relationships:
+- **Generalization**: Administrator is a specialized type of User.
+- **Associations**: 
+  - Visitors can register and search.
+  - Registered Users can create, manage, and comment.
+  - Administrators can set up accounts and delete comments.

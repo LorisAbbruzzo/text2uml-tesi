@@ -1,0 +1,18 @@
+CLASSES
+University
+Department: Name String
+ResearchGroup: Name String, ID String
+Researcher: Name String, ID String
+Project: Title String, Description String
+WorkPackage: WPID String, Status String
+ServiceDelivery: ID String, Date Date
+RELATIONS
+University 1..1 -- 1..* Department
+Department 1..1 -- 1..* ResearchGroup
+ResearchGroup 1..1 -- 1..* Researcher
+ResearchGroup 1..1 -- 1..* WorkPackage
+Project 1..1 -- 1..* WorkPackage
+WorkPackage 1..* -- 1..* Researcher
+WorkPackage 1..* -- 1..* ServiceDelivery
+Researcher 1..* -- 1..* ServiceDelivery
+END

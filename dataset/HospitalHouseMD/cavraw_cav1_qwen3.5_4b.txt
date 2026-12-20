@@ -1,0 +1,17 @@
+CLASSES
+HospitalHouseMD: Name String, PriorityScore Enum
+Patient: Name String, ConsentStatus Boolean
+Doctor: Name String, Role String
+Illness: Name String, PriorityScore Enum
+Treatment: Stage Integer, Status String
+ConsentForm: PatientID String, IssuedBy Doctor, ValidUntil Date
+Nurse: Name String
+RELATIONS
+HospitalHouseMD 1..* -- 0..* Patient
+Patient 1..* -- 1..* Doctor
+HospitalHouseMD 1..* -- 1..* Illness
+Illness 1..* -- 1..* Treatment
+Treatment 1..1 -- 1..* ConsentForm
+Doctor 1..* -- 0..* ConsentForm
+Patient 1..* -- 0..* Nurse
+END

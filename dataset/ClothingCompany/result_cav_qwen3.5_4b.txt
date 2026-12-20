@@ -1,0 +1,34 @@
+@startuml
+
+class Product {
+  Name : String
+  Description : String
+  NetPrice : Decimal
+  Manufacturer : String
+  Country : String
+}
+class VATRate {
+  Rate : Decimal
+}
+class Currency {
+  Code : String
+}
+class ConversionRate {
+  Rate : Decimal
+}
+class Order {
+  OrderId : String
+  Quantity : Integer
+  OrderDate : Date
+  DeliveryDate : Date
+}
+
+Customer "0..*" -- "1..*" Order
+Product "1..1" -- "1..*" Order
+Representative "1..1" -- "1..*" Order
+VATRate "1..1" -- "1..*" Country
+Currency "1..1" -- "1..*" Country
+ConversionRate "1..1" -- "1..*" Country
+Country "1..1" -- "1..*" Representative
+
+@enduml

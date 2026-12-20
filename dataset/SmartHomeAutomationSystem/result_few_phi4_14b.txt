@@ -1,0 +1,51 @@
+```plantuml
+@startuml
+
+class SmartHome {
+    String Address
+}
+class Room {
+    String Name
+}
+class SensorDevice {
+    String DeviceIdentifier
+}
+class ActuatorDevice {
+    String DeviceIdentifier
+}
+class SensorReading {
+    Double MeasuredValue
+    Date Timestamp
+}
+class ControlCommand {
+    String Command
+    Date Timestamp
+    String Status
+}
+class ActivityLog {
+    Date Timestamp
+}
+class AutomationRule {
+    String Precondition
+    String Action
+    Boolean IsActive
+}
+class Owner {
+    String Name
+}
+
+SmartHome "1" -- "0..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" ActivityLog
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" AutomationRule
+Owner "1" -- "0..*" AutomationRule
+
+@enduml
+```
+
+This UML diagram represents the smart home automation system (SHAS) as described in the specification text. It includes classes for smart homes, rooms, sensor devices, actuator devices, sensor readings, control commands, activity logs, automation rules, and owners. The relationships and cardinalities are defined based on the interactions and dependencies described.

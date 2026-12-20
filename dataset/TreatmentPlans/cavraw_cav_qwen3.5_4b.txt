@@ -1,0 +1,14 @@
+Patient: Name String, Problem String, Hospital Visited Hospital
+Doctor: Name String, Hospital Affiliated Hospital
+Examination: Type String, Hospital Performing Examination
+Hospital: Name String, Permission List Enum ExamsAllowed
+TreatmentPlan: Problem String, AdvisedExaminations List Exam
+ActualTreatment: Patient ActualTreatment, Deviation From TreatmentPlan
+
+Patient 1..* Doctor
+Doctor 1..* Hospital Affiliated
+Examination 1..* Hospital Performing
+Hospital 0..* Permission List Enum ExamsAllowed
+TreatmentPlan 1..* Problem String
+ActualTreatment 1..* Patient
+ActualTreatment 0..* AdvisedExaminations List Exam

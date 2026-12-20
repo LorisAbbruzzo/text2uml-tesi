@@ -1,0 +1,13 @@
+TaxiService: Type String, PickUpTime Date, DropOffTime Date, PickUpLocation String, DropOffLocation String, RideDuration Double, Distance Double, NumberOfPassengers Int, Fee Double, RequestType String, LeadCustomerName String
+RideHail
+RideShare: NegotiatedFee Double
+SelfDrivingCar: Model String, Owner String
+Accident: AccidentDate Date, Location String, DamageAmount Double
+CarOwner: Name String
+
+SelfDrivingCar 1 -- 0..* Accident
+CarOwner 1 -- 0..* SelfDrivingCar
+TaxiService 1..1 -- 0..* RideHail
+TaxiService 1..1 -- 0..* RideShare
+RideHail 1 -- 0..6 Customer
+RideShare 1 -- 0..10 Customer

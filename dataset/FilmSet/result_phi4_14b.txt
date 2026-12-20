@@ -1,0 +1,70 @@
+```plantuml
+@startuml
+
+class Employee {
+    String Name
+    String SocialSecurityNumber
+}
+
+class CreativeEmployee {
+    String Name
+    String SocialSecurityNumber
+}
+
+class Director extends CreativeEmployee {
+    String AssistantName
+    Boolean IsOscarWinner
+}
+
+class Actor extends CreativeEmployee {
+    String Education
+    Boolean IsOscarWinner
+}
+
+class Technician {
+    String FieldOfActivity
+}
+
+class FilmSet {
+    String Location
+}
+
+class Film {
+    String Title
+    Integer YearOfRelease
+    String Genre
+}
+
+class Screenwriter {
+    String Name
+    String MostSuccessfulFilm
+}
+
+class Screenplay {
+    String Title
+    String Version
+    Date Date
+    Integer NumberOfScenes
+    String Plot
+}
+
+class Novel {
+    String Title
+    String Author
+}
+
+FilmSet "1..*" -- "1..*" Film
+Film "1" -- "1" Screenplay
+Screenwriter "1..*" -- "1" Screenplay
+Screenplay "1" -- "1" Film
+Screenplay "1" -- "0..1" Novel
+
+Employee "1..*" -- "1" FilmSet
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+Director "1" -- "1" Film
+Actor "1..*" -- "1" Film
+Technician "1..*" -- "1" FilmSet
+
+@enduml
+```

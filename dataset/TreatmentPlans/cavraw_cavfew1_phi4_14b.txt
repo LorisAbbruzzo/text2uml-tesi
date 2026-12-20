@@ -1,0 +1,23 @@
+CLASSES
+Hospital: Name String
+Doctor: Name String
+Patient: Name String
+ProblemType: Name String
+ExaminationType: Name String
+TreatmentPlan: Name String
+ActualTreatment: Name String
+Examination: ExaminationNumber Int
+Permission: Status String
+RELATIONS
+Hospital 1 -- 0..* Doctor
+Hospital 1 -- 0..* Permission
+Hospital 1 -- 0..* TreatmentPlan
+Doctor 1 -- 0..* Patient
+Patient 1 -- 0..* ProblemType
+ProblemType 1 -- 0..* TreatmentPlan
+TreatmentPlan 1 -- 0..* ExaminationType
+Doctor 1 -- 0..* ActualTreatment
+ActualTreatment 1 -- 0..* Examination
+Examination 1 -- 0..1 ExaminationType
+Permission 1 -- 0..* ExaminationType
+END

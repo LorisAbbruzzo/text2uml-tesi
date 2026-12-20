@@ -1,0 +1,53 @@
+```plantuml
+@startuml
+
+class CarOwner {
+    String Name
+    Boolean IsRegisteredAsCab
+}
+
+class RideHailService {
+    LocalDateTime PickupTime
+    LocalDateTime DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    Double RideDuration
+    Double Distance
+    Int NumberOfPassengers
+    Double Fee
+    String RequestType
+    String LeadCustomerName
+}
+
+class RideShareService {
+    LocalDateTime PickupTime
+    LocalDateTime DropOffTime
+    String PickupLocation
+    String DropOffLocation
+    Double RideDuration
+    Double Distance
+    List<String> CustomerNames
+    Double Fee
+}
+
+class SelfDrivingCar {
+    String CarId
+    Double DamageAmount
+    LocalDateTime AccidentDate
+    String AccidentLocation
+}
+
+class SoberApp {
+    String AppVersion
+}
+
+CarOwner "1" -- "0..*" RideHailService
+CarOwner "1" -- "0..*" RideShareService
+SelfDrivingCar "1" -- "0..*" RideHailService
+SelfDrivingCar "1" -- "0..*" RideShareService
+SelfDrivingCar "1" -- "0..*" Accident
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for the Sober taxi company. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

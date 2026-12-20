@@ -1,0 +1,10 @@
+Employee: Name String, Role String
+PlayerProfile: TargetPosition String, Attributes List
+ScoutingAssignment: Status String
+ScoutingReport: Pros String, Cons String, Recommendation String
+Offer: PlayerID String, OfferStatus String
+
+Employee 0..* -- 1..* ScoutingAssignment
+PlayerProfile 1..1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1..1 -- 1..* ScoutingReport
+ScoutingReport 1..1 -- 0..* Offer

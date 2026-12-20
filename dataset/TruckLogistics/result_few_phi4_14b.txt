@@ -1,0 +1,42 @@
+```plantuml
+@startuml
+
+class Location {
+    String Address
+}
+
+class Driver {
+    String FirstName
+    String LastName
+}
+
+class Vehicle {
+    String VehicleNumber
+}
+
+class Truck extends Vehicle {
+    Double Weight
+}
+
+class Car extends Vehicle {
+    Int NumberOfSeats
+}
+
+class Van extends Vehicle {
+    // Inherits Vehicle properties
+}
+
+class Order {
+    Date ExecutionDate
+}
+
+Location "1" -- "0..*" Driver
+Location "1" -- "0..*" Vehicle
+Location "1" -- "0..*" Order
+Driver "1" -- "0..1" Order
+Driver "0..1" -- "1" Vehicle
+
+@enduml
+```
+
+This UML diagram represents the classes and their relationships based on the given specification text. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

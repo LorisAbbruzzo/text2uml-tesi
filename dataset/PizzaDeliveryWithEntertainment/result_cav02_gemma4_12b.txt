@@ -1,0 +1,62 @@
+@startuml
+
+class User {
+  ID : String
+  Name : String
+  Birthday : Date
+  Address : String
+}
+class BusinessOwner {
+  LinkedInAccount : String
+}
+class HungryCustomer {
+  DeliveryAddress : String
+}
+class Entertainer {
+  StageName : String
+  Bio : String
+  PricePer30Min : Float
+}
+class PizzaRestaurant {
+  ZipCode : String
+  Address : String
+  PhoneNumber : String
+  Website : String
+  OpeningHours : String
+}
+class Pizza {
+  Name : String
+  CrustStructure : String
+  Price : Float
+}
+class Order {
+  OrderID : String
+  OrderDate : DateTime
+  LatestDeliveryTime : DateTime
+  PeopleCount : Integer
+}
+class EntertainmentOrder {
+  EntertainmentType : String
+  Duration : Integer
+}
+class Availability {
+  Day : String
+}
+
+User "1..1" -- "0..*" BusinessOwner
+User "1..1" -- "0..*" HungryCustomer
+User "1..1" -- "0..*" Entertainer
+BusinessOwner "1..1" -- "0..*" PizzaRestaurant
+PizzaRestaurant "1..1" -- "0..*" Pizza
+HungryCustomer "1..1" -- "0..*" Order
+Order "1..1" -- "1..*" Pizza
+EntertainmentOrder "1..1" -- "1..1" Entertainer
+Entertainer "0..*" -- "0..*" PizzaRestaurant
+Entertainer "1..1" -- "0..*" Availability
+Availability "1..1" -- "1..1" PizzaRestaurant
+User <|-- BusinessOwner
+User <|-- HungryCustomer
+User <|-- Entertainer
+Order <|-- EntertainmentOrder
+
+@enduml

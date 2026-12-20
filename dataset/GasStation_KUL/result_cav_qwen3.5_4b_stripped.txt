@@ -1,0 +1,32 @@
+@startuml
+
+class GasStation {
+  Name : String
+  Location : String
+}
+class Customer {
+  Name : String
+  CreditCard : Boolean
+  FuelCard : Boolean
+}
+class RefuelTurn {
+  Amount : Double
+  Date : Date
+}
+class Invoice {
+  TotalAmount : Double
+  Status : String
+}
+class Pump {
+  Type : String
+  CurrentLevel : Double
+  ReorderLevel : Double
+  CriticalLevel : Double
+}
+class Nozzle {
+  PumpID : Integer
+  RefuelingActive : Boolean
+}
+
+
+@enduml

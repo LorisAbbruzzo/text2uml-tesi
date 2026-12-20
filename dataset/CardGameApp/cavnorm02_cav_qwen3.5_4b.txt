@@ -1,0 +1,20 @@
+Game: Name String, Players Integer, Deck Reference, ScoringTable Reference
+Deck: Name String
+Card: Name String
+ScoringTable: Name String
+Round: Name String, WinningPlayers Integer, PointValue Integer, IsJackRound Boolean, IsSoloRound Boolean
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+Solo
+SoloPlayer: Name String
+
+Game 1 -- 4 Players
+Deck -- 1..* Cards
+ScoringTable -- 1..* Rounds
+Round -- 0..* WinningPlayers
+Round -- 1 PointValue
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+SoloRound -- 1 SoloPlayer

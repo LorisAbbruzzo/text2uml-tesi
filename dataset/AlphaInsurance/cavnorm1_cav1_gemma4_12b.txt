@@ -1,0 +1,44 @@
+Customer: Name String, ContactInfo String, AccountNumber String
+Broker: BrokerID String, Name String
+InsurancePolicy: PolicyType String, CoverageDetails String
+Contract: ContractID String, SigningDate Date, BillingCycle String
+Offer: OfferID String, Status String
+InsuranceProduct: ProductID String, Price Double
+ClaimCase: CaseID String, Status String, Description String
+Estimator: EstimatorID String, ExpertiseArea String
+Report: ReportID String, Findings String, DateIssued Date
+CompensationDecision: DecisionID String, EligibleCosts List<String>, TotalAmount Double
+
+Broker 1..1 -- 0..* Customer
+Customer 1..1 -- 0..* Contract
+Contract 1..1 -- 1..* InsurancePolicy
+InsurancePolicy 1..* -- 1..1 InsuranceProduct
+Contract 1..1 -- 0..* Offer
+Customer 1..1 -- 0..* Offer
+Contract 1..1 -- 0..* ClaimCase
+ClaimCase 1..1 -- 1..* Report
+Estimator 1..1 -- 0..* Report
+Report 0..* -- 1..1 CompensationDecision
+CompensationDecision 1..1 -- 1..1 ClaimCase
+Customer: Name String, ContactInfo String, AccountNumber String
+Broker: BrokerID String, Name String
+InsurancePolicy: PolicyType String, CoverageDetails String
+Contract: ContractID String, SigningDate Date, BillingCycle String
+Offer: OfferID String, Status String
+InsuranceProduct: ProductID String, Price Double
+ClaimCase: CaseID String, Status String, Description String
+Estimator: EstimatorID String, ExpertiseArea String
+Report: ReportID String, Findings String, DateIssued Date
+CompensationDecision: DecisionID String, EligibleCosts List<String>, TotalAmount Double
+
+Broker 1..1 -- 0..* Customer
+Customer 1..1 -- 0..* Contract
+Contract 1..1 -- 0..* InsurancePolicy
+InsurancePolicy 0..* -- 1..1 InsuranceProduct
+Contract 1..1 -- 0..* Offer
+Customer 1..1 -- 0..* Offer
+Contract 1..1 -- 0..* ClaimCase
+ClaimCase 1..1 -- 0..* Report
+Estimator 1..1 -- 0..* Report
+Report 0..* -- 1..1 CompensationDecision
+CompensationDecision 1..1 -- 1..1 ClaimCase

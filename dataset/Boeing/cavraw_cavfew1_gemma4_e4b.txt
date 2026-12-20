@@ -1,0 +1,11 @@
+CLASSES
+Aircraft
+Airline
+Contract
+Salesperson
+Acquisition
+RELATIONS
+Airline 1 -- 0..* Airline
+Contract 1 -- 1..* Acquisition
+Salesperson 1 -- 0..* Contract
+END

@@ -1,0 +1,16 @@
+CLASSES
+abstract Service: Type String, Fee Double, Passengers Int
+RideHailService: StartTime Date, EndTime Date, PickupLocation Location, DropOffLocation Location, Duration Time, Distance Distance, RequestMethod String, LeadCustomer CustomerName String
+RideShareService: StartTime Date, EndTime Date, PickupLocation Location, DropOffLocation Location, Duration Time, Distance Distance, Customers List<CustomerName>, Fee Double
+Car: Owner CustomerName String, AccidentDate Date, AccidentLocation Location, DamageAmount Double
+Customer: Name String
+enum RequestMethod: App, HandWave
+
+RELATIONS
+Service 1..* -- RideHailService
+Service 1..* -- RideShareService
+RideHailService 0..1 -- LeadCustomer
+RideShareService 1..* -- Customers
+Car 1..* -- Accident
+Car 0..1 -- Owner
+END

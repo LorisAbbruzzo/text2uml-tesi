@@ -1,0 +1,39 @@
+To create a UML class diagram from the given specification text, we will follow the outlined steps:
+
+1. **Extract Classes and Attributes:**
+   - **Customer**: Name String, Address String, Telephone String, Email String, Countries String
+   - **Product**: Name String, Description String, NetPrice Double, Manufacturer String, Country String
+   - **Order**: OrderID Int, OrderDate Date, DesiredDeliveryDate Date
+   - **Country**: VATRate Double, Currency String, ConversionRateToEuro Double
+   - **Representative**: FirstName String, LastName String, SocialSecurityNumber String, Telephone String, Email String
+
+2. **Extract Relations and Inheritance:**
+   - Each **Customer** resells products in multiple **Countries**.
+   - Each **Product** is associated with exactly one **Country**.
+   - Each **Representative** is responsible for exactly one **Country**.
+   - Each **Order** refers to exactly one **Product** and is placed by one **Representative** for one **Customer**.
+
+3. **Assign Relations to Classes and Add Cardinality:**
+   - **Customer** 1 -- 0..* **Country**
+   - **Product** 1 -- 1 **Country**
+   - **Representative** 1 -- 1 **Country**
+   - **Order** 1 -- 1 **Product**
+   - **Order** 1 -- 1 **Representative**
+   - **Order** 1 -- 1 **Customer**
+
+Here is the notation for the UML class diagram:
+
+```
+Customer: Name String, Address String, Telephone String, Email String, Countries String
+Product: Name String, Description String, NetPrice Double, Manufacturer String, Country String
+Order: OrderID Int, OrderDate Date, DesiredDeliveryDate Date
+Country: VATRate Double, Currency String, ConversionRateToEuro Double
+Representative: FirstName String, LastName String, SocialSecurityNumber String, Telephone String, Email String
+
+Customer 1 -- 0..* Country
+Product 1 -- 1 Country
+Representative 1 -- 1 Country
+Order 1 -- 1 Product
+Order 1 -- 1 Representative
+Order 1 -- 1 Customer
+```

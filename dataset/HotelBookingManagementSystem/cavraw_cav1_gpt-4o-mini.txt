@@ -1,0 +1,10 @@
+CLASSES
+Traveller: Name String, BillingInfo String, TravelPreferences List<String>
+Booking: Price Double, CityArea String, HotelRating Integer, KeyPreferences List<String>, BookingID String, CancellationDeadline Date
+Hotel: City String, Address String, Chain String
+RoomType: Type String, IsBooked Boolean
+RELATIONS
+Traveller 1..* -- 0..* Booking
+Hotel 1..* -- 0..* RoomType
+Booking 1..1 -- 1..1 Hotel
+END

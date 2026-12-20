@@ -1,0 +1,33 @@
+@startuml
+
+class User {
+  Username : String
+  Password : String
+  Role : String
+}
+class Game {
+  Name : String
+  HallOfFame : String
+}
+class Block {
+  Color : String
+  Points : Int
+}
+class Level {
+  LevelNumber : Int
+  IsRandom : Boolean
+  BlockArrangement : String
+}
+class Player {
+  Lives : Int
+  Score : Int
+}
+
+User "0..*" -- "1" Game
+Game "1" -- "0..*" Block
+Game "1" -- "0..*" Level
+Level "1" -- "0..*" Block
+Game "1" -- "0..*" Player
+Player "1" -- "0..*" PauseState
+
+@enduml

@@ -1,0 +1,22 @@
+Person: Name String, email String
+Tutor: Name String, email String, bankAccount String
+Student: Name String, email String
+Subject: String
+ExpertiseLevel: String
+TutoringSession: Date, Time
+TutoringRequest: Date, Time
+TutoringOffer: HourlyPrice Double
+TutoringAward: String
+
+Tutor ISA Person
+Student ISA Person
+
+Tutor 1..* -- 0..* Subject
+Subject 1..* -- 0..* ExpertiseLevel
+Tutor 1..* -- 0..* TutoringOffer
+TutoringOffer 1..* -- 0..* Subject
+Student 1..* -- 0..* TutoringRequest
+Tutor 1..* -- 0..* TutoringSession
+Student 1..* -- 0..* TutoringSession
+TutoringRequest 1..1 -- 0..1 TutoringSession
+TutoringSession 1..* -- 0..* TutoringSession

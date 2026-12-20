@@ -1,0 +1,26 @@
+User: Username String, Password String
+Player ISA User
+Admin ISA User
+Game: Name String, MinSpeed Integer, SpeedIncreaseFactor Integer, MaxLength Integer, MinLength Integer
+Block: Color String, Points Integer
+Level: Number Integer, IsRandom Boolean, StartingArrangement String
+Grid: Position String
+HallOfFame: Entries String
+Ball: Speed Integer, Direction String
+Paddle: Length Integer
+GameSession: Status String
+Score: Value Integer
+
+Game 1..* Block
+Game 1..* Level
+Level 1..* Block
+Block 1..1 Grid
+Game 1..1 HallOfFame
+Game 1..* GameSession
+GameSession 1..1 Player
+GameSession 1..1 Ball
+GameSession 1..1 Paddle
+Game 1..1 Admin
+Game 0..* Player
+Player 0..* GameSession
+Admin 0..* Game

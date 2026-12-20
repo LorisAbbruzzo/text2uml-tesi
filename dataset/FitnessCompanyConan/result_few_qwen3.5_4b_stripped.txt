@@ -1,0 +1,30 @@
+@startuml
+class Member {
+    String FirstName
+    String FamilyName
+    Date BirthDate
+}
+class Trainer {
+    String Diploma
+}
+class FitnessCenter {
+    String Name
+    Address
+}
+class Room {
+    Int Number
+    Int MaxCapacity
+}
+class Session {
+    Date StartDate
+    Time StartTime
+    String Type
+}
+
+FitnessCenter "1" -- "0..*" Room
+Member "0..*" - "0..*" Trainer
+Member "0..*" - "0..*" Session
+Trainer "0..*" - "1" Session
+Session "0..*" - "1" Room
+
+@enduml

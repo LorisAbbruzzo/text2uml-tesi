@@ -1,0 +1,16 @@
+Kinepolis: 
+Cinemas: Name String
+Theatre: Name String, NumberOfSeats Integer
+Show: StartTime Date, EndTime Date
+Movie: Title String, Duration Time
+Copy: Status String
+Reservation: CustomerName String, ReservationTime Date
+Ticket: SeatNumber Integer, IsAnonymous Boolean
+
+Kinepolis 1..1 -- 0..* Cinemas
+Cinemas 1..1 -- 1..* Theatre
+Theatre 1..* -- 1..* Show
+Show 1..1 -- 1..* Copy
+Copy 1..* -- 0..* Movie
+Show 0..* -- 0..* Reservation
+Show 0..* -- 0..* Ticket

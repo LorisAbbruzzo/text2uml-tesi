@@ -1,0 +1,21 @@
+Museum: Name String
+Room: Name String
+Exhibition: Title String, OpeningDate Date, Coordinator Employee
+ExhibitionItem: Description String
+ExhibitionItemAssignment: Item ExhibitionItem, Piece String, Collector String
+Location: Name String
+Employee: Name String
+Collector: Name String
+
+Museum 1..1 -- 1..* Room
+Museum 1..1 -- 1..* Location
+Location 1..1 -- 1..* Room
+Location 1..1 -- 1..* Exhibition
+Exhibition 1..1 -- 1..1 Coordinator
+Exhibition 1..1 -- 1..* ExhibitionItem
+ExhibitionItem 1..1 -- 1..* ExhibitionItemAssignment
+Employee 1..1 -- 0..1 Coach Employee
+Employee 0..* -- 1..* ExhibitionItemAssignment
+
+JuniorEmployee ISA Employee
+SeniorEmployee ISA Employee

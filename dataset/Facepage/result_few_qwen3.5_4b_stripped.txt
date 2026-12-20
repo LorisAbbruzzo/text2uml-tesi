@@ -1,0 +1,26 @@
+@startuml
+class User {
+    String ID
+    String Name
+    String Email
+    Date BirthDate
+}
+class Account {
+    String AccountNumber
+    String Type
+    String CompanyName
+}
+class Page {
+    String Name
+    Int Visits
+}
+class AdvertisementPage {
+    Double BounceRate
+    Double ClickThroughRate
+    Double ConversionRate
+}
+
+User "1" -- "0..*" Account
+Account "1" -- "0..*" Page
+Account "1" -- "0..*" AdvertisementPage
+@enduml

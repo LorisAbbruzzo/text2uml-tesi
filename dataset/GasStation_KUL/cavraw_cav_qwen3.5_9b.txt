@@ -1,0 +1,14 @@
+OilCompany: Name String
+GasStation: Name String, Location String
+Pump: ID String, Type String, CurrentLevel Float, CriticalLevel Float, ReorderLevel Float, Status String
+Customer: Name String, Address String, CreditCardNumber String
+FuelCard: CardNumber String, HolderName String, Balance Float
+Invoice: InvoiceID String, Amount Float, Discount Float, SentDate Date
+Payment: PaymentID String, Amount Float, ReceivedDate Date
+RefuelTurn: TurnID String, Quantity Float, StartTime DateTime, EndTime DateTime
+
+Customer 0..* -- 1..* FuelCard
+FuelCard 1..1 -- 0..* Invoice
+Invoice 0..* -- 0..* Payment
+GasStation 1..* -- 0..* Pump
+Pump 1..1 -- 0..* RefuelTurn

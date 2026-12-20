@@ -1,0 +1,23 @@
+@startuml
+
+class PlayerProfile {
+  TargetPosition : String
+  Name : String
+  Value : String
+}
+class ScoutingReport {
+  ProsCons : String
+  Recommendation : String
+}
+class ScoutingAssignment
+class ClubEmployee {
+  Role : String
+}
+class HeadCoach
+class HeadScout
+class Director
+class ShortListedPlayer
+class DesignatedTargetProfile
+
+
+@enduml

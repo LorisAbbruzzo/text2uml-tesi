@@ -1,0 +1,19 @@
+User: Name String, Birthday Date, Address Address
+BusinessOwner ISA User
+BusinessOwner: LinkedInAccount String
+PizzaRestaurant: ZipCode String, Address Address, PhoneNumber String, Website String, OpeningHours TimeRange
+Pizza: Name String, CrustStructure String, Price Decimal
+Order: OrderID String, PlacedDate DateTime, DeliveryDeadline Time, NumberOfPeople Integer
+EntertainmentOrder ISA Order
+EntertainmentOrder: EntertainmentType String, Duration Duration
+Entertainer: StageName String, Bio String, PricePerHour Decimal
+EntertainerAvailability: DayOfWeek String
+
+User -- 1..* BusinessOwner
+BusinessOwner -- 1..* PizzaRestaurant
+PizzaRestaurant -- 1..* Pizza
+User -- 1..* Order
+Order -- 0..* EntertainmentOrder
+Order -- 1..* Pizza
+Entertainer -- 1..* EntertainerAvailability
+Entertainer -- 1..* PizzaRestaurant

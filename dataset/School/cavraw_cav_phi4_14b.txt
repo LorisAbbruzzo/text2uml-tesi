@@ -1,0 +1,17 @@
+School: Name String  
+Teacher: FirstName String, LastName String, Email String  
+Student: FirstName String, LastName String  
+Principal ISA Teacher  
+Room  
+Classroom ISA Room: Name String, Capacity Integer  
+Gym ISA Room: Name String, Size Integer  
+ClassGroup: Name String, StudentCount Integer  
+
+Student 1..1 -- 1..1 School  
+Student 1..1 -- 1..1 ClassGroup  
+ClassGroup 1..1 -- 1..1 Classroom  
+Teacher 0..3 -- 1..1 School  
+School 1..1 -- 1..1 Principal  
+Teacher 1..1 -- 0..* School (TeachingHours Integer)  
+
+Note: The relation "Teacher 1..1 -- 0..*" with "TeachingHours Integer" indicates that a teacher can teach at multiple schools, with the number of hours known for each teaching relationship.

@@ -1,0 +1,15 @@
+School: Name String, Principal Teacher
+Teacher: FirstName String, LastName String, Email String, TeachingHours Integer
+Student: FirstName String, LastName String
+Room: Name String
+Classroom: Capacity Integer
+OtherRoom: SizeMeters Integer
+ClassGroup: Name String
+Student 1..1 -- 1..1 School
+Teacher 0..* -- 0..3 School
+Principal Teacher 1..1 -- 1..1 School
+ClassGroup 1..1 -- 1..1 Student
+ClassGroup 1..1 -- 1..1 Classroom
+Classroom 1..1 -- 1..1 ClassGroup
+Room 0..* -- 0..1 Classroom
+Room 0..* -- 0..1 OtherRoom

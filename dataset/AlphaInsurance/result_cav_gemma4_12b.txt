@@ -1,0 +1,55 @@
+@startuml
+
+class InsuranceCompany
+class Customer {
+  Name : String
+  ContactInfo : String
+}
+class Broker {
+  Name : String
+  RegistrationID : String
+}
+class InsurancePolicy {
+  PolicyType : String
+  CoverageDetails : String
+}
+class Contract {
+  ContractID : String
+  SigningDate : Date
+  BillingFrequency : String
+}
+class Offer {
+  OfferID : String
+  Status : String
+}
+class ClaimCase {
+  CaseID : String
+  Status : String
+}
+class Report {
+  ReportID : String
+  Content : String
+}
+class CompensationDecision {
+  DecisionID : String
+  EligibleCosts : String
+}
+class InsuranceProduct {
+  ProductName : String
+  Price : Double
+}
+
+InsuranceCompany "1..1" -- "*" Customer
+InsuranceCompany "1..1" -- "*" Broker
+Customer "1..1" -- "1..1" Broker
+Customer "1..*" -- "*" InsurancePolicy
+Customer "1..1" -- "*" Contract
+Contract "1..1" -- "1..1" Offer
+Contract "1..1" -- "*" InsurancePolicy
+Customer "1..1" -- "*" ClaimCase
+ClaimCase "1..1" -- "1..*" Report
+Estimator "1..1" -- "*" Report
+ClaimCase "1..1" -- "1..1" CompensationDecision
+CompensationDecision "1..1" -- "1..1" Customer
+
+@enduml

@@ -1,0 +1,34 @@
+CLASSES
+Game: ID String
+Deck: ID String
+Card: ID String, Suit String, HeightComparison Method
+ScoringTable: ID String
+Round: ID String
+JackRound: ID String
+SoloRound: ID String
+MandatorySoloRound: ID String
+TrumpSolo: ID String
+JackSolo: ID String
+QueenSolo: ID String
+SoloPlayer: ID String
+WinningPlayer: ID String
+PointValue: Integer
+enum Suit: Diamonds, Hearts, Spades, Clubs
+enum HeightComparison: Lower, Equal, Higher
+enum SoloType: Trump, Jack, Queen
+RELATIONS
+Game 1..1 -- 1..* Deck
+Game 1..1 -- 1..* ScoringTable
+Deck 1..1 -- 1..48 Card
+ScoringTable 1..1 -- 0..* Round
+Round ISA JackRound
+Round ISA SoloRound
+JackRound 1..1 -- 0..* WinningPlayer
+SoloRound 1..1 -- 1..1 SoloPlayer
+SoloRound 1..1 -- 1..1 PointValue
+MandatorySoloRound ISA SoloRound
+SoloRound 1..1 -- 1..1 TrumpSolo
+SoloRound 1..1 -- 1..1 JackSolo
+SoloRound 1..1 -- 1..1 QueenSolo
+SoloPlayer 1..1 -- 0..* WinningPlayer
+END

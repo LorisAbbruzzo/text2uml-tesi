@@ -1,0 +1,25 @@
+@startuml
+
+class Game {
+  Status : String
+}
+class Designer
+class Player {
+  Name : String
+  Color : String
+}
+class Tile {
+  Type : String
+  IsHidden : Boolean
+  IsAction : Boolean
+  Visited : Boolean
+}
+class ActionCard {
+  Instruction : String
+}
+class DeckOfActionCards {
+  Size : Int
+}
+
+
+@enduml

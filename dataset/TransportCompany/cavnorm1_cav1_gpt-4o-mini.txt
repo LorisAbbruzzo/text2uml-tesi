@@ -1,0 +1,17 @@
+Driver: Name String, SocialSecurityNumber String
+Employee: Name String, Username String, Password String
+Planner: FieldOfActivity String
+Customer: Name String, BillingAddress String
+Vehicle: LicensePlate String, Mileage Integer
+RepairShop: Name String, Address String
+Order: StartTime Date, EndTime Date, Size String, Comment String, DeliveryAddress String, PickupAddress String
+PartnerCompany: Name String, Address String
+Employee 1..* -- 0..* Driver
+Employee 1..* -- 0..* Planner
+Order 1..1 -- 1..1 Customer
+Order 1..1 -- 1..1 Driver
+Order 0..1 -- 1..1 Planner
+Order 1..1 -- 1..1 Vehicle
+Order 0..1 -- 0..1 PartnerCompany
+Vehicle 0..* -- 0..* RepairShop
+RepairShop 1..1 -- 1..* Employee

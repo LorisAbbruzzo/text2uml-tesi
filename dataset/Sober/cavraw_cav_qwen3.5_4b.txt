@@ -1,0 +1,11 @@
+Sober: Name String, FoundedDate Date
+Car: OwnerName String, CarType String
+RideHailService: StartTime Time, EndTime Time, PickupLocation Location, DropOffLocation Location, Duration Duration, Distance Distance, PassengerCount Integer, Fee Currency, RequestMethod String, LeadCustomerName String
+RideShareService: StartTime Time, EndTime Time, PickupLocation Location, DropOffLocation Location, Duration Duration, Distance Distance, CustomerNames String, NegotiatedFee Currency
+AccidentRecord: AccidentDate Date, AccidentLocation Location, DamageAmount Currency
+
+Car 1..* RideHailService
+Car 1..* RideShareService
+RideHailService 1..1 LeadCustomerName String
+RideShareService 1..* CustomerNames String
+Car 1..* AccidentRecord

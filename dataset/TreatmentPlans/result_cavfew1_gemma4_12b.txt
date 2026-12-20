@@ -1,0 +1,47 @@
+@startuml
+
+class Hospital {
+  Name : String
+}
+class Doctor {
+  Name : String
+}
+class Patient {
+  Name : String
+}
+class ExaminationType {
+  TypeName : String
+}
+class Examination {
+  ID : Int
+}
+class TreatmentPlan {
+  PlanID : Int
+}
+class Problem {
+  ProblemType : String
+}
+class ActualTreatment {
+  TreatmentID : Int
+}
+class MedicalAction {
+  ActionDescription : String
+}
+class Permission {
+  PermissionID : Int
+}
+
+Hospital "1" -- "0..*" Doctor
+Hospital "1" -- "0..*" Patient
+Doctor "1" -- "0..*" Examination
+Doctor "1" -- "0..*" ActualTreatment
+Patient "1" -- "0..*" ActualTreatment
+ActualTreatment "1" -- "0..*" Examination
+ActualTreatment "1" -- "0..*" MedicalAction
+Problem "1" -- "0..*" TreatmentPlan
+TreatmentPlan "1" -- "0..*" Examination
+Hospital "1" -- "0..*" Permission
+Permission "1" -- "0..*" ExaminationType
+Examination "1" -- "0..1" ExaminationType
+
+@enduml

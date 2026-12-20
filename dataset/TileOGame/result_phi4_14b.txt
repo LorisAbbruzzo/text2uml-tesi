@@ -1,0 +1,61 @@
+```plantuml
+@startuml
+
+class Game {
+    String Name
+}
+
+class Board {
+    List<Tile> Tiles
+    List<Connection> Connections
+    Tile HiddenTile
+    List<Position> StartingPositions
+    List<ActionTile> ActionTiles
+}
+
+class Tile {
+    String Color
+}
+
+class Connection {
+    Tile ConnectedTile
+}
+
+class Position {
+    Tile Tile
+    String PlayerColor
+}
+
+class ActionTile extends Tile {
+    ActionCard ActionCard
+}
+
+class ActionCard {
+    String Description
+}
+
+class Player {
+    String Color
+}
+
+class Die {
+    int Value
+}
+
+Game "1" -- "1" Board
+Board "1" -- "1..*" Tile
+Board "1" -- "0..*" Connection
+Board "1" -- "1" HiddenTile
+Board "1" -- "1..*" Position
+Board "1" -- "1..*" ActionTile
+Tile "1" -- "0..1" Connection : right
+Tile "1" -- "0..1" Connection : left
+Tile "1" -- "0..1" Connection : top
+Tile "1" -- "0..1" Connection : bottom
+Position "1" -- "1" Tile
+ActionTile "1" -- "1" ActionCard
+Game "1" -- "2..4" Player
+Player "1" -- "1" Position
+
+@enduml
+```

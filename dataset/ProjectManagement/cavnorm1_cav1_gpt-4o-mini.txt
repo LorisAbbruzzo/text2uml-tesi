@@ -1,0 +1,9 @@
+University: Name String
+ResearchGroup: Name String
+Researcher: Name String, CurrentGroup ResearchGroup
+Project: Title String
+WorkPackage: Title String, Leader ResearchGroup
+University 1..* -- 1..* ResearchGroup
+ResearchGroup 1..* -- 1..* Researcher
+Project 1..1 -- 1..* WorkPackage
+WorkPackage 1..1 -- 1..* Researcher

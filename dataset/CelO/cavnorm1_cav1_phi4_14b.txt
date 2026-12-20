@@ -1,0 +1,17 @@
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String
+Event: EventType String, StartDateTime DateTime, EndDateTime DateTime, Occasion String, Location Location
+Location: Name String, Address String
+Task: Description String, Applicable Boolean
+Checklist: Tasks List<Task>
+Invitation: Status String
+enum EventType: BirthdayParty, GraduationParty
+enum Status: Attending, MaybeAttending, NotAttending
+Organizer 1..1 -- 1..* Event
+Event 1..1 -- 1..1 Location
+Event 1..1 -- 1..* Task
+Task 0..1 -- 1 Checklist
+Organizer 1..1 -- 1..* Invitation
+Attendee 1..1 -- 1..* Invitation
+Organizer 0..1 -- 1..* Attendee
+Attendee 0..1 -- 1..* Task

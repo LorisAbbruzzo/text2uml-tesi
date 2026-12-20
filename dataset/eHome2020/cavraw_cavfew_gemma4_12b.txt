@@ -1,0 +1,23 @@
+Sensor: VendorId String, Description String, Unit String
+TemperatureSensor: MinValue Double, MaxValue Double
+PowerSensor: TotalPowerCounter Double
+Room: Description String
+Apartment: Address String
+Inhabitant: Username String, Password String
+SensorValue: Timestamp Date, Value Double
+AlertMessage: Content String
+Unit: Name String
+CELSIUS ISA Unit
+WATT ISA Unit
+
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor
+
+Sensor 1 -- 0..* SensorValue
+Sensor 1 -- 0..* Room
+Apartment 1 -- 1..* Room
+Apartment 1 -- 0..* Inhabitant
+Inhabitant 0..* -- 0..* Sensor
+Inhabitant 0..* -- 0..* SensorValue
+Sensor 0..* -- 0..1 Apartment
+AlertMessage 0..* -- 0..1 Apartment

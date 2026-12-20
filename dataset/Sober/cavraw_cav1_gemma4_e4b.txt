@@ -1,0 +1,16 @@
+CLASSES
+Car: Owner CarOwner
+Customer: Name String
+SoberApp
+RideHailing
+RideSharing
+Accident
+enum RequestType: App, HandWaving
+RELATIONS
+Customer 1..* -- 0..* RideHailing
+Customer 1..* -- 0..* RideSharing
+Car 1..* -- 0..* Accident
+RideHailing 1..1 -- 1..* Customer
+RideSharing 1..1 -- 1..* Customer
+Car 1..1 -- 0..* CarOwner
+END

@@ -1,0 +1,27 @@
+@startuml
+
+class EBike
+class Frame {
+  Material : String
+}
+class DriveSystem
+class Motor
+class Battery {
+  StoredEnergy : Double
+}
+class Controller {
+  State : String
+  NextInspectionDate : Date
+}
+class BasicController
+class AdvancedController
+
+EBike "1" -- "1..1" Frame
+EBike "1" -- "1..1" DriveSystem
+EBike "1" -- "0..1" Battery
+DriveSystem "1" -- "1..1" Motor
+EBike "1" -- "1..1" Controller
+Controller "1" -- "0..1" BasicController
+Controller "1" -- "0..1" AdvancedController
+
+@enduml

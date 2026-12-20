@@ -1,0 +1,16 @@
+CLASSES
+WebPortal: VersionNumber String, URL String
+Building: ID String, Name String, EnergyClass String, Address String, YearOfConstruction Integer
+User: UserName String, Email String, Password String
+Administrator: IDCardNumber String
+Entry: Name String, Type String
+Image: FileName String
+Comment: Content String
+RELATIONS
+WebPortal 1..1 -- 0..* Building
+Building 1..1 -- 1..1 User
+Building 1..* -- 0..* Entry
+Building 1..* -- 1..* Image
+User 1..1 -- 0..* Comment
+Administrator 1..1 -- 0..* User
+END

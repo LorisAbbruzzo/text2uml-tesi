@@ -1,0 +1,10 @@
+Location: address String
+Driver: firstName String, lastName String
+Vehicle: vehicleNumber String
+Truck ISA Vehicle
+Car ISA Vehicle
+Van ISA Vehicle
+Order: date Date
+Driver 1..* -- 0..1 Order
+Location 1..* -- 0..* Order
+Vehicle 0..* -- 0..1 Driver

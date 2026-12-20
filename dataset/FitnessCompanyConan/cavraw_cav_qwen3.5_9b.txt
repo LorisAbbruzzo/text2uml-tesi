@@ -1,0 +1,13 @@
+Center: Name String, Address String
+Room: Number Integer, Capacity Integer
+Person: FirstName String, LastName String, BirthDate Date, Diploma String
+Session: Date Date, StartTime Hour, Type String
+ParticipantRecord: Person Person, Session Session
+SupervisionRecord: Trainer Person, Session Session
+
+Center 1..* -- 0..* Room
+Room 1..1 -- 0..* Center
+Person 0..* -- 0..* ParticipantRecord
+Session 1..1 -- 0..* ParticipantRecord
+Session 1..1 -- 0..* SupervisionRecord
+Trainer Person ISA Person

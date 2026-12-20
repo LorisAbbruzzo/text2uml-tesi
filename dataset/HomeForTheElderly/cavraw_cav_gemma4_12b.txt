@@ -1,0 +1,36 @@
+Home 1..1 -- 1..* Department
+Department 1..1 -- 1..* Room
+Room 1..1 -- 1..* Bed
+Bed 1..1 -- 1..1 Category
+Category 1..1 -- 0..* Bed
+Stay 1..1 -- 1..1 Category
+Stay 1..1 -- 1..* Inhabitant
+Inhabitant 1..1 -- 1..* Stay
+Inhabitant 1..1 -- 0..* Registration
+Registration 1..1 -- 1..* Question
+Registration 1..1 -- 1..1 Assessment
+Assessment 1..1 -- 1..1 Stay
+Stay 1..1 -- 1..* Invoice
+Invoice 1..1 -- 1..1 Inhabitant
+Inhabitant 1..1 -- 0..* CreditNote
+
+Home
+Department: Name
+Room: RoomNumber
+Bed: BedNumber
+Category: Name, Price
+Stay: StayID, Status, Discount
+Inhabitant: Name, ID
+Registration: RegistrationID, RegistrationDate
+Question: QuestionText
+Assessment: AssessmentDate, Result
+Invoice: InvoiceNumber, Amount, OutstandingAmount, IsPaid
+CreditNote: NoteID, Amount
+
+Stay ISA RestHome
+Stay ISA RestNursingHome
+Stay ISA ServiceFlat
+
+RestHome ISA Stay
+RestNursingHome ISA Stay
+ServiceFlat ISA Stay

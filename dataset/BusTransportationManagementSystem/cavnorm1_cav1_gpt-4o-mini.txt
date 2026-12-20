@@ -1,0 +1,10 @@
+City
+Bus: LicencePlate String, IsInRepair Boolean
+Driver: Name String, UniqueID String, IsSick Boolean
+BusRoute: RouteNumber Integer
+Shift: ShiftType String
+City 1..1 -- 0..* BusRoute
+BusRoute 1..1 -- 0..* Bus
+Bus 0..* -- 0..* Shift
+Driver 0..* -- 0..* Shift
+Shift 1..1 -- 1..1 Bus

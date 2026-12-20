@@ -1,0 +1,25 @@
+Employee: Name String, SSN String
+Actor: Education String
+Director: AssistantName String
+Technician: FieldOfActivity String
+Screenwriter: Name String, MostSuccessfulFilm String
+Film: Title String, YearOfRelease Int
+FilmSet: Location String
+Genre: Thriller, Action, Horror, Comedy
+Novel: Title String, Author String
+Concept
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Int, Plot String
+Report
+
+Actor ISA Employee
+Director ISA Employee
+Technician ISA Employee
+Screenwriter ISA Employee
+
+Film 0..* -- 0..* FilmSet
+Film 1 -- 0..* Genre
+Screenwriter 1 -- 1..* Screenplay
+Screenplay 0..* -- 1..1 Novel
+Screenplay 0..* -- 1..1 Concept
+Film 1 -- 1..1 Screenplay
+Actor 0..* -- 0..* Screenplay

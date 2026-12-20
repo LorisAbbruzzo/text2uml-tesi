@@ -1,0 +1,55 @@
+@startuml
+
+class AlphaInsurance {
+  Name : String
+  Address : String
+  Phone : String
+}
+class Broker {
+  Name : String
+  AssignedCustomer : Customer
+}
+class Customer {
+  Name : String
+  AccountManager : Broker
+  InsurancePolicyList : InsurancePolicy
+}
+class InsurancePolicy {
+  ProductType : String
+  Price : Decimal
+  CoveragePeriod : String
+}
+class Contract {
+  Customer : Customer
+  Offer : Offer
+  Status : String
+}
+class Offer {
+  Customer : Customer
+  Price : Decimal
+  ValidUntil : Date
+}
+class ClaimCase {
+  Customer : Customer
+  Type : String
+  Status : String
+}
+class CompensationDecision {
+  ClaimCase : ClaimCase
+  Amount : Decimal
+  PaymentDate : Date
+}
+
+Broker "1..*" -- "1" Customer
+Customer "0..*" -- "1" Broker
+Customer "0..*" -- "1..*" InsurancePolicy
+InsurancePolicy "0..*" -- "1" Contract
+Contract "1..1" -- "1" Offer
+Offer "1..1" -- "1" Customer
+ClaimCase "1..*" -- "1" Customer
+EstimatorReport "1..*" -- "1" ClaimCase
+CompensationDecision "1..1" -- "1" ClaimCase
+AlphaInsurance <|-- Customer
+AlphaInsurance <|-- Broker
+
+@enduml

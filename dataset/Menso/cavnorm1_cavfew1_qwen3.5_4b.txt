@@ -1,0 +1,16 @@
+BusCompany: Name String
+Trajectory: Status String, ApprovalStatus String
+Line: LineNumber String, Category String
+Bus: BusNumber String
+User: HomeAddress String, OfficeAddress String, WorkingHours String
+TicketMachine: Location String
+Trip: StartTime Date, EndTime Date, LineRef String
+Invoice: InvoiceNumber Int, Amount Double, Discount Double
+Payment: PaymentDate Date
+
+BusCompany 1 -- 0..* Trajectory
+Trajectory 1 -- 0..* Bus
+Line 1 -- 0..* Trip
+User 1 -- 0..* TicketMachine
+Trip 1 -- 0..* Invoice
+Invoice 1 -- 0..* Payment

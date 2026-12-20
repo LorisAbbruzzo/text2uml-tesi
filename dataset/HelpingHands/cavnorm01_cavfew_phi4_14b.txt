@@ -1,0 +1,29 @@
+Here is the UML class diagram notation based on the provided specification text:
+
+```
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, Description String
+PickupRoute: Date Date, Vehicle Vehicle, VolunteerDriver VolunteerDriver
+Vehicle: StorageSpace Double, Dimensions String, Weight Double
+VolunteerDriver: AvailableDays String
+Pickup: ScheduledTime Time
+DistributionCenter: Location String
+SecondHandArticle: Description String, RFID String, Category String
+NonPerishableFood: Description String
+FoodBank: Location String
+Client: Categories String
+Delivery: ScheduledTime Time
+
+Resident 1 -- 0..* Pickup
+Pickup 1 -- 0..1 SecondHandArticle
+Pickup 1 -- 0..1 NonPerishableFood
+PickupRoute 1 -- 0..* Pickup
+Vehicle 1 -- 0..* PickupRoute
+VolunteerDriver 1 -- 0..* PickupRoute
+DistributionCenter 1 -- 0..* SecondHandArticle
+DistributionCenter 1 -- 0..* NonPerishableFood
+SecondHandArticle 1 -- 0..* Delivery
+Client 1 -- 0..* Delivery
+Delivery 1 -- 0..1 VolunteerDriver
+```
+
+This notation captures the classes, their attributes, and the relationships between them, including multiplicities, as described in the specification text.

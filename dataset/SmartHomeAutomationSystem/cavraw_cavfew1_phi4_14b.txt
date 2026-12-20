@@ -1,0 +1,22 @@
+CLASSES
+SmartHome: Address String
+Room: Name String
+SensorDevice: DeviceIdentifier String, Active Boolean
+ActuatorDevice: DeviceIdentifier String, Active Boolean
+SensorReading: MeasuredValue Double, Timestamp Date
+ControlCommand: Command String, Timestamp Date, Status String
+ActivityLog
+AutomationRule: Precondition String, Action String, Active Boolean
+Alert
+RELATIONS
+SmartHome 1 -- 0..* Room
+Room 1 -- 0..* SensorDevice
+Room 1 -- 0..* ActuatorDevice
+SensorDevice 1 -- 0..* SensorReading
+ActuatorDevice 1 -- 0..* ControlCommand
+SmartHome 1 -- 0..* ActivityLog
+ActivityLog 1 -- 0..* SensorReading
+ActivityLog 1 -- 0..* ControlCommand
+SmartHome 1 -- 0..* AutomationRule
+AutomationRule 1 -- 0..* Alert
+END

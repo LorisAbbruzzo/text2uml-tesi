@@ -1,0 +1,10 @@
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String
+BusinessAccount ISA Account
+PersonalAccount ISA Account
+Page: PageName String, VisitCount Int
+AdvertisementPage ISA Page
+Company: Name String
+Account 1 -- 1..* Page
+BusinessAccount 1 -- 0..* AdvertisementPage
+Account 1 -- 0..* Page

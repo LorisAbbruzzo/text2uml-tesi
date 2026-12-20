@@ -1,0 +1,35 @@
+@startuml
+
+class Trajectory {
+  ApprovalStatus : String
+}
+class Bus {
+  LineNumber : Int
+}
+class Line
+class MENSO {
+  Category : String
+}
+class Ticket {
+  TicketType : String
+}
+class Customer {
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : String
+}
+class Approval
+class Trip {
+  DateTime : DateTime
+  Line : Line
+}
+class Invoice {
+  Amount : Double
+  Discount : Double
+}
+class Payment
+class Category
+
+Line <|-- Trajectory
+
+@enduml

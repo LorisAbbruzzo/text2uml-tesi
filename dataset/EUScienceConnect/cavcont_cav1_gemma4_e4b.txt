@@ -1,0 +1,23 @@
+CLASSES
+Person: personId String, phoneNumber String, keywords List<String>
+Institution: institutionCode String
+Article: doi String, title String
+PeerReviewedArticle: citationCount Integer, reviewer Person
+TechnicalReport:
+ScienceConnect
+Publisher: name String
+Journal: name String, impactFactor Double
+Person ISA Author
+Person ISA Reviewer
+Article ISA PeerReviewedArticle
+Article ISA TechnicalReport
+RELATIONS
+Person 1..1 -- 1..* Institution
+Person 1..* -- 1..* Article
+Article 1..1 -- 1..* Person
+PeerReviewedArticle 1..1 -- 0..* Person
+TechnicalReport 1..1 -- 1..* Institution
+Publisher 1..* -- 1..* Journal
+Institution 1..* -- 1..* Journal
+PeerReviewedArticle 1..1 -- 1..* Journal
+END

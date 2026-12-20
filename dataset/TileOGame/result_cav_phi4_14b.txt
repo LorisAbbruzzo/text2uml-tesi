@@ -1,0 +1,22 @@
+@startuml
+
+
+Game "1..1" -- "1" Game
+Game "1..1" -- "1..1" Designer
+Game "1..1" -- "1..*" Tile
+Game "1..1" -- "1..*" ConnectionPiece
+Game "1..1" -- "1..*" ActionCard
+Game "1..1" -- "2..4" Player
+Tile "0..1" -- "1..1" Game
+ConnectionPiece "1..1" -- "1" Tile
+ActionCard "1..1" -- "1..1" Game
+Player "1..1" -- "1..1" Game
+Player "1..1" -- "1..1" PlayingPiece
+Die "1..1" -- "1..1" Game
+Tile "0..1" -- "1..1" ActionTile
+ActionTile "1..1" -- "1..1" Tile
+Player "1..1" -- "1..1" PlayingPiece
+PlayingPiece "1..1" -- "1..1" Player
+Game "1..1" -- "1..1" Die
+
+@enduml

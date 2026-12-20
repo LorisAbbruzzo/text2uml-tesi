@@ -1,0 +1,10 @@
+CLASSES
+Student:
+Course:
+TeachingAssistant:
+Appointment:
+RELATIONS
+Student 1..* -- 0..* Appointment
+Course 1..* -- 0..* Appointment
+TeachingAssistant 1..* -- 0..* Appointment
+END

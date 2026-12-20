@@ -1,0 +1,9 @@
+Aircraft
+Airline
+Contract
+Salesperson
+SalesAgreement
+Airline 1..* -- 0..* Airline
+Salesperson 1..* -- 0..* Contract
+Contract 1..* -- 1..* SalesAgreement
+Airline 1..* -- 0..* Contract

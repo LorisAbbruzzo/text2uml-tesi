@@ -1,0 +1,15 @@
+CLASSES
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String
+BusinessAccount: CompanyName String, MonthlyFee Float
+PersonalAccount: 
+Page: Name String, NumberOfVisits Integer
+AdvertisementPage: BounceRate Float, ClickThroughRate Float, ConversionRate Float
+RELATIONS
+User 1..1 -- 1..1 Account
+Account 1..1 -- 0..* Page
+BusinessAccount ISA Account
+PersonalAccount ISA Account
+Page 1..1 -- 0..* Page
+AdvertisementPage ISA Page
+END

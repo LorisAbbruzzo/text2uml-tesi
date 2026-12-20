@@ -1,0 +1,22 @@
+@startuml
+class WebPortal{ String versionNumber, String urlAddress }
+class Building{ String id, String name, String energyClass, String address, Integer yearOfConstruction }
+class User{ String username, String emailAddress, String password }
+class Administrator{ String idCardNumber }
+class Entry{ String name, String content}
+class Image{ String fileName}
+
+User <|-- Administrator
+
+WebPortal "1" -- "1..*" Building : provides catalog of
+Building "1" -- "1" User : assigned to owner
+User "1..*" -- "0..*" Building : can create
+User "1..*" -- "0..*" Entry : can add
+User "1..*" -- "0..*" Entry : can release publicly
+User "1..*" -- "0..*" Building : can comment on
+WebPortal "1" -- "0..*" User : visitors can register with
+
+Building "1" -- "1..*" Image : has
+Building "1" -- "0..*" Entry : has
+
+@enduml

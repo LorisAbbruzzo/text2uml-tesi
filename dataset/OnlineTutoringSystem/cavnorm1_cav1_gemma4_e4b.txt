@@ -1,0 +1,27 @@
+Person: name String, email String
+Tutor: Person
+Student: Person
+Subject: name String
+ExpertiseLevel: PrimarySchoolLevel, HighSchoolLevel, UniversityLevel
+TutoringOffer: name String, expertiseLevel ExpertiseLevel, hourlyPrice Money
+Availability: DayOfWeek, TimeSlot
+TutoringRequest: date Date, time Time
+TutoringSession: date Date, time Time, status SessionStatus
+Payment: amount Money, method PaymentMethod
+TutorOfTheMonth: Subject
+enum SessionStatus: Scheduled, Confirmed, Cancelled
+enum PaymentMethod: CreditCard, WireTransfer
+Person 1..1 -- 0..* Tutor
+Person 1..1 -- 0..* Student
+Tutor 1..* -- 0..* TutoringOffer
+Subject 1..* -- 0..* TutoringOffer
+Tutor 1..* -- 0..* Availability
+Student 1..* -- 0..* TutoringRequest
+Tutor 1..* -- 0..* TutoringRequest
+TutoringRequest 1..1 -- 1..1 TutoringSession
+Tutor 1..1 -- 0..* TutoringSession
+Student 1..1 -- 0..* TutoringSession
+TutoringSession 1..1 -- 0..1 TutoringSession
+TutoringSession 1..1 -- 0..1 Payment
+Tutor 1..* -- 0..* TutorOfTheMonth
+Subject 1..* -- 0..* TutorOfTheMonth

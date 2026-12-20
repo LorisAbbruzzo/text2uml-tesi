@@ -1,0 +1,60 @@
+@startuml
+
+class Sensor {
+    String VendorID
+    String Description
+    String Unit
+}
+
+class TemperatureSensor {
+    Double MinValue
+    Double MaxValue
+}
+
+class PowerSensor {
+    Double TotalPowerConsumption
+}
+
+class SensorController {
+}
+
+class Apartment {
+    String Address
+}
+
+class Inhabitant {
+    String Username
+    String Password
+    Boolean HasAdminRights
+}
+
+class Room {
+    String Description
+}
+
+class SensorValue {
+    DateTime Timestamp
+    Double Value
+}
+
+class EMonitor {
+}
+
+class AlertMessage {
+}
+
+Sensor "1" -- "0..*" SensorValue
+Sensor "1" -- "0..1" LastValue
+TemperatureSensor -- "1" Sensor
+PowerSensor -- "1" Sensor
+Sensor "0..*" -- "1" Room
+Room "1..*" -- "1" Apartment
+Inhabitant "0..*" -- "1" Apartment
+Inhabitant "0..*" -- "0..*" Sensor
+Apartment "1" -- "1" SensorController
+SensorController "1" -- "0..*" Sensor
+EMonitor "1" -- "0..*" Sensor
+EMonitor "1" -- "0..*" AlertMessage
+Apartment "1" -- "0..*" AlertMessage
+
+@enduml

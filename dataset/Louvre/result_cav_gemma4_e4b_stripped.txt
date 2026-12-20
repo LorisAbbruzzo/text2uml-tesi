@@ -1,0 +1,13 @@
+@startuml
+
+
+Museum "1..*" -- "1..*" Location
+Location "1..*" -- "0..*" Exhibition
+Exhibition "1..1" -- "0..*" ExhibitionItem
+ExhibitionItem "1..*" -- "1..*" Collector
+Exhibition "1..1" -- "1..*" Employee
+Employee <|-- JuniorEmployee
+Employee <|-- SeniorEmployee
+JuniorEmployee "0..*" -- "1..*" SeniorEmployee
+
+@enduml

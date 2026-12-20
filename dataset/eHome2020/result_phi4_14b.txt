@@ -1,0 +1,57 @@
+```plantuml
+@startuml
+
+class Sensor {
+    String vendorId
+    String description
+    String unit
+}
+
+class TemperatureSensor extends Sensor {
+    float minValue
+    float maxValue
+}
+
+class PowerSensor extends Sensor {
+    float counterReading
+}
+
+class SensorController {
+    String apartmentInfo
+    String username
+    String password
+}
+
+class Inhabitant {
+    String username
+    String password
+    boolean isAdmin
+}
+
+class Room {
+    String description
+}
+
+class Apartment {
+    String address
+}
+
+class SensorValue {
+    Date timestamp
+    float value
+}
+
+class EMonitor {
+}
+
+SensorController "1" -- "1..*" Inhabitant
+SensorController "1" -- "1..*" Sensor
+Sensor "1" -- "1" Room
+Apartment "1" -- "2..*" Room
+Sensor "1" -- "1..*" SensorValue
+EMonitor "1" -- "1..*" Sensor
+
+@enduml
+```
+
+This UML diagram represents the classes and their relationships based on the provided specification text. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

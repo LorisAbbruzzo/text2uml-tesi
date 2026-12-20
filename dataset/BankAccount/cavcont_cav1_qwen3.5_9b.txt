@@ -1,0 +1,8 @@
+RELATIONS
+Bank 1..1 -- 1..* Branch
+Bank 1..1 -- 0..* Customer
+Customer 1..1 -- 1..5 Account
+Account 1..1 -- 1..1 Customer
+CurrentAccount ISA Account
+SavingsAccount ISA Account
+END

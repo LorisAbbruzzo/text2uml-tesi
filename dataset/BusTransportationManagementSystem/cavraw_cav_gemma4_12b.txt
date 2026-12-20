@@ -1,0 +1,13 @@
+Driver: Name String, ID String, IsSick Leave Boolean
+BusRoute: RouteNumber Integer
+Bus: LicencePlate String, IsInRepair Shop Boolean
+Shift: ShiftType Enum
+Schedule: ScheduleDate Date
+
+Shift ISA ShiftType
+enum ShiftType: Morning, Afternoon, Night
+
+Bus 0..* -- 0..* BusRoute
+Driver 0..* -- 0..* Shift
+Bus 0..* -- 0..* Shift
+Shift 0..* -- 0..* BusRoute

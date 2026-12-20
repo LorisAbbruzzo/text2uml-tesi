@@ -1,0 +1,13 @@
+SensorController: Name String, VendorId String, Description String, Unit String, MinValue Double, MaxValue Double, Threshold Double
+Apartment: Address String
+Room: Description String
+Inhabitant: Username String, Password String, EmailAddress String, HasAdminRights Boolean
+Sensor: Type String, VendorId String, Description String, Unit String, MinValue Double, MaxValue Double, Threshold Double
+MeasuredValue: Timestamp DateTime, Value Double
+AlertMessage
+
+Apartment 1 -- 0..* Room
+Room 1 -- 0..* Sensor
+Apartment 1 -- 0..* Inhabitant
+Sensor 1 -- 0..* MeasuredValue
+Inhabitant 0..* -- 0..* Apartment

@@ -1,0 +1,13 @@
+HospitalHouseMD
+Patient: Name String, ConsentGiven Boolean
+Doctor: Name String
+Diagnosis: IllnessName String, PriorityScore String, Status String
+Treatment: Stage Int, TreatmentType String
+Nurse
+Illness: PriorityScore String
+
+Patient 1 -- 0..* Diagnosis
+Diagnosis 1 -- 0..* Doctor
+Diagnosis 1 -- 0..* Treatment
+Doctor 1 -- 0..* Diagnosis
+Treatment 1 -- 0..* Nurse

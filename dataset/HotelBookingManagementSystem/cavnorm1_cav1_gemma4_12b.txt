@@ -1,0 +1,20 @@
+Traveller: Name String, BillingInfo String, TravelPreferences String, ReliabilityRating Float
+BillingInfo: CompanyName String, Address String
+RoomType: TypeName String
+Hotel: Name String, Address String, Rating Int, City String
+HotelChain: Name String
+Offer: Price Float, CityArea String, Rating Int, Preferences String, OfferID String
+Booking: BookingID String, ArrivalDate Date, DepartureDate Date, RoomCount Int, TotalPrice Float, CancellationDeadline Date
+PreliminaryBooking ISA Booking
+FinalizedBooking ISA Booking
+PrePaidBooking ISA FinalizedBooking
+PaidAtHotelBooking ISA FinalizedBooking
+CreditCard: CardNumber String, ExpiryDate Date
+Traveller 1..1 -- 1..* Booking
+Traveller 1..1 -- 1..1 BillingInfo
+Booking 1..1 -- 1..1 CreditCard
+Booking 1..1 -- 0..* Offer
+Hotel 1..1 -- 0..* Offer
+Hotel 1..1 -- 0..* Booking
+Hotel 0..* -- 1..1 HotelChain
+Hotel 1..1 -- 1..* RoomType

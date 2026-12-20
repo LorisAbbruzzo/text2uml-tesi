@@ -1,0 +1,22 @@
+CLASSES
+EBike: ModelName String
+Frame: Material String
+DriveSystem
+Motor
+Battery: StoredEnergy Wh
+Controller: State State
+BasicController
+AdvancedController: NextInspectionDate Date
+enum State: On, Off, Charging
+RELATIONS
+EBike 1..1 -- 1..1 Frame
+EBike 1..1 -- 1..1 DriveSystem
+EBike 1..1 -- 1..1 Controller
+EBike 0..* -- 0..* Battery
+Frame 1..1 -- 2..2 Wheel
+DriveSystem 1..1 -- 1..1 Motor
+Controller 1..1 -- 0..* Battery
+Controller 1..1 -- 1..1 DriveSystem
+BasicController ISA Controller
+AdvancedController ISA Controller
+END

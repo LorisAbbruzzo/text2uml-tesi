@@ -1,0 +1,29 @@
+@startuml
+
+class Location {
+  Name : String
+  Description : String
+}
+class Exhibition {
+  Title : String
+  OpeningDate : Date
+  Coordinator : Employee
+  Status : String
+}
+class ExhibitionItem {
+  DesiredItemType : String
+  Quantity : Integer
+  RequestedPiece : String
+}
+class Collector {
+  Name : String
+  ContactInfo : String
+}
+class Employee {
+  Name : String
+  Role : String
+  Coach : Employee
+}
+
+
+@enduml

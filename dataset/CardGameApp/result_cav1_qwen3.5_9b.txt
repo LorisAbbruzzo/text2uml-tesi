@@ -1,0 +1,79 @@
+@startuml
+
+class Game {
+  ID : String
+}
+class Deck {
+  ID : String
+}
+class Card {
+  ID : String
+  Suit : String
+  HeightComparison : Method
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+}
+class JackRound {
+  ID : String
+}
+class SoloRound {
+  ID : String
+}
+class MandatorySoloRound {
+  ID : String
+}
+class TrumpSolo {
+  ID : String
+}
+class JackSolo {
+  ID : String
+}
+class QueenSolo {
+  ID : String
+}
+class SoloPlayer {
+  ID : String
+}
+class WinningPlayer {
+  ID : String
+}
+class PointValue {
+  Integer
+}
+enum Suit {
+  Diamonds
+  Hearts
+  Spades
+  Clubs
+}
+enum HeightComparison {
+  Lower
+  Equal
+  Higher
+}
+enum SoloType {
+  Trump
+  Jack
+  Queen
+}
+
+Game "1..1" -- "1..*" Deck
+Game "1..1" -- "1..*" ScoringTable
+Deck "1..1" -- "1..48" Card
+ScoringTable "1..1" -- "0..*" Round
+JackRound <|-- Round
+SoloRound <|-- Round
+JackRound "1..1" -- "0..*" WinningPlayer
+SoloRound "1..1" -- "1..1" SoloPlayer
+SoloRound "1..1" -- "1..1" PointValue
+SoloRound <|-- MandatorySoloRound
+SoloRound "1..1" -- "1..1" TrumpSolo
+SoloRound "1..1" -- "1..1" JackSolo
+SoloRound "1..1" -- "1..1" QueenSolo
+SoloPlayer "1..1" -- "0..*" WinningPlayer
+
+@enduml

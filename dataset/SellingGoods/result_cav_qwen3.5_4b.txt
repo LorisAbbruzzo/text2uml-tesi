@@ -1,0 +1,20 @@
+@startuml
+
+class Customer {
+  Name : String
+  Address : Address
+  VATNumber : String
+}
+class Product {
+  Name : String
+  Stock : Integer
+}
+class OrderLine {
+  Order : OrderRef
+  Product : ProductRef
+  Quantity : Integer
+  Shipped : Boolean
+}
+
+
+@enduml

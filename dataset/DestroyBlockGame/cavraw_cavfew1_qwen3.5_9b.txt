@@ -1,0 +1,9 @@
+CLASSES
+User: Username String, Password String, AdminMode Boolean, PlayMode Boolean
+Game: Name String, HallOfFame HighScoreList
+Block: Color String, Points Int
+Level: LevelNumber Int, IsRandom Boolean, StartingBlocks List<Block>, MinSpeed Double, SpeedIncreaseFactor Double, MaxPaddleLength Double, MinPaddleLength Double
+Ball: PositionX Int, PositionY Int, DirectionX Int, DirectionY Int, Speed Double
+Paddle: PositionX Int, Length Double
+GameState: Lives Int, TotalScore Int, Paused Boolean, CurrentLevel Int
+END

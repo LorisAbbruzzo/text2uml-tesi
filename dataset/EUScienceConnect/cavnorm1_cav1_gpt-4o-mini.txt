@@ -1,0 +1,12 @@
+Person: PersonID String, PhoneNumber String, Keywords List<String>, InstitutionCode String
+Institution: InstitutionCode String
+Article: DOI String, Title String, Authors List<String>, Position List<Integer>
+PeerReviewedPaper: CitationCount Integer, Reviewer String
+TechnicalReport
+Publisher: Name String
+Journal: Title String, ImpactFactor Float
+Person 1..1 -- 0..* Article
+Institution 1..1 -- 0..* TechnicalReport
+Institution 1..1 -- 0..* PeerReviewedPaper
+Publisher 1..1 -- 0..* Journal
+Journal 1..* -- 0..* PeerReviewedPaper

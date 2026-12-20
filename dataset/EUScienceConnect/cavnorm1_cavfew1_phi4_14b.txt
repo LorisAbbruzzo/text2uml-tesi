@@ -1,0 +1,21 @@
+Person: PersonID String, PhoneNumber String, Keywords List<String>, Institution Institution
+Institution: InstitutionCode String
+Article: DOI String, Title String
+Author: Position Int
+PeerReviewedPaper ISA Article
+PeerReviewedPaper: CitationCount Int, Reviewers List<Reviewer>
+TechnicalReport ISA Article
+TechnicalReport: Institution Institution
+Reviewer: Name String
+Publisher: Name String
+Journal: Name String, ImpactFactor Double
+Person 1 -- 0..* Article
+Person 1 -- 1 PeerReviewedPaper
+Person 1 -- 0..* TechnicalReport
+Article 1 -- 0..* Author
+PeerReviewedPaper 1 -- 0..* Reviewer
+TechnicalReport 1 -- 1 Institution
+Institution 1 -- 0..* Person
+Institution 1 -- 0..* TechnicalReport
+Publisher 1 -- 0..* Journal
+Journal 1 -- 0..* Article

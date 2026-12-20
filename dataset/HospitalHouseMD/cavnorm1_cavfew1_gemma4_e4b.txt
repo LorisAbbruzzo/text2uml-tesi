@@ -1,0 +1,24 @@
+Patient
+Doctor
+Illness: PriorityScore
+Treatment
+Diagnosis
+Nurse
+Patient
+Doctor
+Illness: PriorityScore
+Treatment
+Diagnosis
+Nurse
+Patient 1..* -- 1..* Doctor
+Patient 1..* -- 1..* Illness
+Illness 1 -- 0..* Diagnosis
+Diagnosis 1 -- 0..* Treatment
+Treatment 1 -- 0..* Illness
+Doctor 1..* -- 1..* Diagnosis
+Patient 1..* -- 0..* Treatment
+Treatment 1 -- 0..* Stage
+Stage 1 -- 0..* Treatment
+Stage 2 -- 0..* Treatment
+Stage 3 -- 0..* Treatment
+Illness 1 -- 0..* PriorityScore

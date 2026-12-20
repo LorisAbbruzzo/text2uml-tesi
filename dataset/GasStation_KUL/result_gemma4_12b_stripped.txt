@@ -1,0 +1,43 @@
+@startuml
+
+class OilCompany
+class GasStation
+class Pump
+class Reservoir
+class GasolineType
+class Customer
+class RefuelCard
+class RefuelTurn
+class Invoice
+class Payment
+class Nozzle
+class Report
+
+class OilCompany
+class GasStation
+class Pump
+class Reservoir
+class GasolineType
+class Customer
+class RefuelCard
+class RefuelTurn
+class Invoice
+class Payment
+class Nozzle
+class Report
+
+OilCompany "1..1" -- "0..*" GasStation
+GasStation "1..1" -- "0..*" Pump
+Pump "1..1" -- "1..1" Reservoir
+Pump "1..1" -- "1..1" GasolineType
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+Customer "1..1" -- "0..*" Payment
+Customer "1..1" -- "0..*" RefuelCard
+RefuelCard "1..1" -- "0..*" RefuelTurn
+RefuelTurn "1..1" -- "0..*" Invoice
+Invoice "1..1" -- "0..*" Payment
+Pump "1..1" -- "0..*" Nozzle
+GasStation "1..1" -- "0..*" Report
+
+@enduml

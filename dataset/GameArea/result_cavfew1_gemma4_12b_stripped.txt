@@ -1,0 +1,29 @@
+@startuml
+
+class GameArea {
+  Name : String
+}
+class GameElement {
+  X : long
+  Y : long
+}
+class Shape
+class Object
+class Opponent {
+  Lives : int
+}
+class GamePiece
+
+GameArea "1..1" -- "1..*" GameElement
+GameArea "1..1" -- "1..2" GamePiece
+Shape <|-- GameElement
+Object <|-- GameElement
+Opponent <|-- GameElement
+Shape "0..*" -- "0..*" Shape
+GameArea "1..1" -- "0..1" Opponent
+GameArea "1..1" -- "1..*" GameElement
+GameArea "1..1" -- "1..2" GamePiece
+Shape "0..*" -- "0..*" Shape
+GameArea "1..1" -- "0..1" Opponent
+
+@enduml

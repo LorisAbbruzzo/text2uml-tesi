@@ -1,0 +1,12 @@
+CLASSES
+ScoutingSystem
+HeadCoach
+Director
+Scout
+PlayerProfile: Position String, Attributes List<String>
+TargetPosition
+ScoutAssignment: PlayerName String
+ScoutingReport: Pros String, Cons String, Recommendation String
+ShortList
+Offer: Status String
+END

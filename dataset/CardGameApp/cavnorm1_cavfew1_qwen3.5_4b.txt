@@ -1,0 +1,23 @@
+Game: NumberOfPlayers Int, Deck Card[], ScoringTable ScoringTable
+Card: Suit String, Height ComparisonMethod
+Deck: NumberOfCards Int
+ScoringTable: NumberOfRounds Int, Rounds Round[]
+Round: WinningPlayers Player[], Points Int
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+Solo: Type String
+SoloPlayer: PlayerID String
+CardHolder: ID String
+Game 1 -- 0..* Card
+Game 1 -- 0..* ScoringTable
+Deck 1 -- 0..* Card
+ScoringTable 1 -- 0..* Round
+Round 1 -- 0..* JackRound
+Round 1 -- 0..* SoloRound
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+SoloRound 1 -- 0..* Solo
+SoloRound 1 -- 0..* SoloPlayer
+CardHolder 1 -- 0..* Card

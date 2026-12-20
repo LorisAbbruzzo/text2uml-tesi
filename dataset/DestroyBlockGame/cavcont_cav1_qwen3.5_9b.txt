@@ -1,0 +1,7 @@
+RELATIONS
+User 1..* -- 0..1 Game
+Game 1..1 -- 1..* Level
+Level 1..1 -- 0..* Block
+Level 1..1 -- 0..* Cell
+ScoreRecord 1..1 -- 1..* User
+END

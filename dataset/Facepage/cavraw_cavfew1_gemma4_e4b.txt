@@ -1,0 +1,15 @@
+CLASSES
+User: id String, name String, email String, dateOfBirth Date
+Account: accountNumber String
+BusinessAccount: companyName String
+PersonalAccount
+Page: pageName String, visits Int
+AdvertisementPage: bounceRate Double, clickThroughRate Double, conversionRate Double
+RELATIONS
+User 1 -- 1 Account
+Account 1 -- 0..* Page
+BusinessAccount ISA Account
+PersonalAccount ISA Account
+Account 1 -- 0..* AdvertisementPage
+Page 1 -- 1 Account
+END

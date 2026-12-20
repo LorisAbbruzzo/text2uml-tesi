@@ -1,0 +1,10 @@
+GasStation: StationID String, Address String
+FuelPump: PumpNumber Integer, SelfService Boolean
+Fuel: FuelName String, OctaneRating Integer
+DailyPrice: Date Date, FuelName String, GasStationName String, PricePerLiter Decimal
+FuelPurchase: PurchaseID String, PumpNumber Integer, FuelName String, DailyPriceDate Date, Liters Dispensed Decimal
+
+GasStation 1..* FuelPump
+FuelPump 1..* Fuel
+DailyPrice 1..* FuelPurchase
+FuelPurchase 1..* GasStation

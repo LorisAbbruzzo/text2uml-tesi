@@ -1,0 +1,46 @@
+@startuml
+
+class Doctor {
+  PractitionerNumber : String
+  Signature : Image
+  FullName : String
+  Address : String
+  PhoneNumber : String
+  ValidFromDate : Date
+}
+class Patient {
+  HealthNumber : String
+  FirstName : String
+  LastName : String
+  DateOfBirth : Date
+  Address : String
+  PhoneNumber : String
+}
+class Test {
+  Duration : DurationType
+  GroupName : String
+}
+class Lab {
+  Address : String
+  RegistrationNumber : String
+  BusinessHours : Hours
+  Fee : Float
+}
+enum Interval {
+  Weekly
+  Monthly
+  HalfYearly
+  Yearly
+}
+enum DurationType {
+  Single
+  Multiple
+}
+
+Doctor "1..1" -- "0..*" Requisition
+Patient "1..1" -- "0..*" Requisition
+Requisition "1..1" -- "1..*" Test
+Requisition "1..1" -- "1..1" Appointment
+Lab "1..1" -- "1..*" Appointment
+
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+
+class Resident {
+    String Name
+    String StreetAddress
+    String PhoneNumber
+    String Email
+    String PickupDescription
+}
+
+class Vehicle {
+    String LicensePlate
+    Double StorageCapacity
+}
+
+class VolunteerDriver {
+    String Name
+    List<Day> AvailableDays
+}
+
+class PickupRoute {
+    Date ScheduledDate
+    Time StartTime
+    Time EndTime
+}
+
+class Item {
+    String Description
+    String Category
+    Boolean IsFood
+    Double Weight
+    Dimension Dimensions
+}
+
+class DistributionCenter {
+    String LocationName
+}
+
+class FoodBank {
+    String LocationName
+}
+
+class DeliveryOrder {
+    Date DropOffDate
+    String ClientAddress
+}
+
+Resident "1" -- "0..*" PickupRoute
+PickupRoute "1" -- "0..*" Vehicle
+Vehicle "1" -- "0..*" VolunteerDriver
+PickupRoute "1" -- "0..*" Item
+Item "1" ..> DistributionCenter
+Item "1" ..> FoodBank
+Resident "1" -- "0..*" DeliveryOrder
+
+@enduml

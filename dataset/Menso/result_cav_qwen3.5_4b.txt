@@ -1,0 +1,38 @@
+@startuml
+
+class BusCompany {
+  Name : String
+  Location : String
+}
+class Trajectory {
+  ID : Integer
+  StartLocation : String
+  EndLocation : String
+  Status : String
+}
+class MensoTicket {
+  TicketID : Integer
+  ValidFrom : Date
+  ValidTo : Date
+  TotalPrice : Decimal
+}
+class User {
+  UserID : Integer
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : TimeRange
+}
+class Invoice {
+  InvoiceID : Integer
+  Amount : Decimal
+  Discount : Decimal
+  Status : String
+}
+class Payment {
+  PaymentID : Integer
+  Amount : Decimal
+  Method : String
+}
+
+
+@enduml

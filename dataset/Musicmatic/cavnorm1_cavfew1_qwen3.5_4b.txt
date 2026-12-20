@@ -1,0 +1,18 @@
+Song: Title String, Year Int, Length Double, Genre String
+Artist: Name String, DateOfBirth Date, URL String
+User: ID String, Name String, Address String
+BusinessUser: VATNumber String
+Single: SongRef Song, Type String
+Album: AlbumID String, Hits List<Hit>
+Hit: TrackNumber Int, SongRef Song
+Purchase: UserRef User, SongRef Song, Quantity Int
+Suggestion: UserRef User, PurchaseRef Purchase
+
+Song 1 -- 0..* Artist
+Artist 1 -- 0..* Song
+User 1 -- 0..* Single
+Single 1 -- 1 Album
+Album 1 -- 0..* Hit
+Hit 1 -- 1 Song
+User 1 -- 0..* Purchase
+Purchase 1 -- 0..* Suggestion

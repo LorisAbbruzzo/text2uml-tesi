@@ -1,0 +1,58 @@
+@startuml
+
+class Traveller {
+    String name
+    String billingAddress
+    String companyName
+    List<String> travelPreferences
+    double reliabilityRating
+}
+
+class Hotel {
+    String name
+    String address
+    String city
+    String hotelChain
+    int rating
+}
+
+class RoomType {
+    String type
+    boolean breakfastIncluded
+    boolean freeWifi
+    boolean frontDesk247
+}
+
+class BookingOffer {
+    double pricePerNight
+    String cityArea
+    List<String> keyPreferences
+    String uniqueBookingIdentifier
+    PaymentMethod paymentMethod
+    Date cancellationDeadline
+}
+
+class PreliminaryBooking {
+    List<HotelOffer> competitorOffers
+    Date deadline
+}
+
+class FinalizedBooking {
+    boolean isPrePaid
+    boolean isConfirmed
+    Date confirmationDate
+}
+
+class HotelOffer {
+    double specialPrice
+    String offerDescription
+}
+
+Traveller "1" -- "0..*" BookingOffer
+Hotel "1" -- "0..*" RoomType
+RoomType "1" -- "0..*" BookingOffer
+BookingOffer "1" -- "0..*" PreliminaryBooking
+PreliminaryBooking "1" -- "0..*" HotelOffer
+FinalizedBooking "1" -- "0..*" PreliminaryBooking
+
+@enduml

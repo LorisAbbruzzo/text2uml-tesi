@@ -1,0 +1,17 @@
+HospitalHouseMD
+Patient: Name String, ConsentForm ConsentForm
+Doctor: Name String, ID String
+Illness: Name String, PriorityScore PriorityScore
+Treatment: TreatmentID String, Stage Integer
+ConsentForm: Signature Date, IsRetracted Boolean
+PriorityScore: Level String
+enum Stage: Stage1, Stage2, Stage3
+HospitalHouseMD 1..1 -- 0..* Patient
+HospitalHouseMD 1..1 -- 0..* Doctor
+Patient 1..1 -- 1..* Doctor
+Patient 1..1 -- 0..* ConsentForm
+Doctor 1..1 -- 0..* Treatment
+Illness 1..1 -- 0..* Treatment
+Treatment 1..1 -- 1..1 ConsentForm
+Treatment 1..1 -- 1..1 Stage
+Illness 1..1 -- 1..1 PriorityScore

@@ -1,0 +1,25 @@
+@startuml
+class HospitalHouseMD { String Name }
+class Patient { String Name, Boolean ConsentSigned, Integer FollowUpRate }
+class Doctor { String Name, String Specialty }
+class Illness { String Name, String Description, Integer PriorityScore }
+class Treatment { String Name, Integer Stage, Boolean Active }
+class Diagnosis { String Symptoms, String Conclusion }
+class ConsentForm { String FormNumber, Date SignedDate }
+
+HospitalHouseMD "1..*" has Patient
+Patient "1..*" assigned Doctor
+Doctor "1..*" makes Diagnosis
+Illness "1..*" has Treatment
+Treatment "1..*" applied to Diagnosis
+Diagnosis "1..*" approved by Doctor
+Doctor "1" approves Diagnosis
+Treatment "1" moves to Stage 2 or Stage 3
+Patient "1" signs ConsentForm
+ConsentForm "1" allows Treatment upgrade
+Treatment "0..*" requires Nurse follow-up
+Nurse "1" checks Patient
+Illness "1" has PriorityScore
+PriorityScore "1" determines Treatment Stage
+
+@enduml

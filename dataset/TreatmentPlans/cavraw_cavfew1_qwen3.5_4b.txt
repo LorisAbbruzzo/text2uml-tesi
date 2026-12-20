@@ -1,0 +1,17 @@
+CLASSES
+Hospital: Name String, HasPermission List<String>
+ExaminationType: Name String
+TreatmentPlan: ProblemName String, AdvisedExaminations List<ExaminationType>
+Doctor: Name String, AffiliatedHospital Hospital
+Patient: Name String, CurrentProblem String
+Treatment: PatientName String, DeviatesFromPlan Boolean, MedicalActions List<String>, ActualExaminations List<ExaminationType>
+Prescription: DoctorName String, ExaminationType ExaminationType, PermittedByHospital Hospital
+
+RELATIONS
+Doctor 1 -- 0..* Prescription
+Patient 1 -- 0..* Treatment
+Treatment 1 -- 0..* ExaminationType
+Treatment 1 -- 0..* Patient
+ExaminationType 0..* -- 1 Hospital
+Hospital 0..* -- 1 Doctor
+END

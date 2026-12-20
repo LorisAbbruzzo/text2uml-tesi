@@ -1,0 +1,42 @@
+@startuml
+
+class Person {
+  Name : String
+  Email : String
+}
+class Student {
+  StudentID : String
+}
+class Tutor {
+  BankAccount : String
+  ExpertiseLevel : String
+  HourlyPrice : Decimal
+  WeeklyAvailability : List<String>
+}
+class Subject {
+  SubjectName : String
+}
+class TutoringOffer {
+  Subject : Subject
+  ExpertiseLevel : String
+  HourlyPrice : Decimal
+}
+class TutoringRequest {
+  TargetDateTime : DateTime
+  TutoringLevel : String
+  Status : String
+}
+class TutoringSession {
+  SessionDateTime : DateTime
+  Status : String
+  FinalPrice : Decimal
+}
+class PaymentMethod {
+  MethodType : String
+}
+class Award {
+  AwardName : String
+}
+
+
+@enduml

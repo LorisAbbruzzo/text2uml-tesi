@@ -1,0 +1,20 @@
+Traveller: name String, billingInfo BillingInfo, travelPreferences List<Preference>
+BillingInfo: companyName String, address String
+Preference: name String
+Hotel: name String, address String, hotelChain HotelChain
+HotelChain
+AccommodationOffer: price Money, cityArea String, hotelRating int, keyPreferences List<Preference>
+Booking: bookingId String, arrivalDate Date, departureDate Date, numberOfRooms int, roomType String, minRating int, budget Money, isPrepaid boolean, cancellationDeadline Date
+Search: city String, arrivalDate Date, departureDate Date, numberOfRooms int, roomType String, minRating int, budget Money, travelPreferences List<Preference>
+BookingStatus: Preliminary, Finalized, Cancelled
+BookingType: Prepaid, PaidAtHotel
+Traveller 1..* -- 0..* Booking
+Hotel 1..* -- 0..* AccommodationOffer
+AccommodationOffer 1..1 -- 1..* Booking
+Traveller 1..* -- 0..* Search
+Search 1..* -- 0..* AccommodationOffer
+Booking 1..1 -- 1..* BookingType
+Booking 1..1 -- 1..* BookingStatus
+Hotel 1..* -- 0..* HotelChain
+Traveller 1..* -- 0..* Booking
+Booking 1..1 -- 1..* Hotel

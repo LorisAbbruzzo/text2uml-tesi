@@ -1,0 +1,14 @@
+Song: Title String, Year Integer, Length Integer, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID Integer, Name String, Address String
+BusinessUser: VATNumber String
+Single: Type String
+Hit: TrackNumber Integer
+Album: SuggestionText String
+
+Song 1..* -- 1 Artist
+User 0..* -- 0..* BusinessUser
+User 0..* -- 0..* Single
+User 0..* -- 0..* Hit
+Single 1..1 -- 0..* Album
+Hit 1..1 -- 0..* Album

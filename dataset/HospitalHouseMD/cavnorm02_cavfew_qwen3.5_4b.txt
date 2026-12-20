@@ -1,0 +1,14 @@
+HospitalHouseMD: Name String
+Patient: Name String, ConsentGranted Boolean
+Doctor: Name String
+Illness: PriorityScore String
+Treatment: Stage Int, Status String
+ConsentForm: FormDate Date
+Nurse: Name String
+
+Patient 1 -- 0..* Doctor
+Patient 1 -- 0..* ConsentForm
+Doctor 1 -- 0..* Patient
+Illness 1 -- 0..* Treatment
+Treatment 1 -- 0..* Nurse
+HospitalHouseMD 1 -- 0..* Illness

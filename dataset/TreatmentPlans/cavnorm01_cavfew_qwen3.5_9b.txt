@@ -1,0 +1,7 @@
+Hospital: Name String, HasPermissionForExamination Boolean
+Doctor: Name String, AffiliatedHospital Hospital
+Patient: Name String, Problem String
+TreatmentPlan: Problem String, AdvisedExaminations List<ExaminationType>
+Treatment: Patient Patient, Doctor Doctor, ActualExaminations List<Examination>, MedicalActions List<String>
+Examination: Type String, PerformedAt Hospital
+ExaminationType: TypeName String

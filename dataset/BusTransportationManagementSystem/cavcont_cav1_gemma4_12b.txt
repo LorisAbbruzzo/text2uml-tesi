@@ -1,0 +1,7 @@
+RELATIONS
+Bus * -- * Route
+Driver * -- * Shift
+Shift * -- 1..1 Bus
+Shift * -- 1..1 Route
+Shift * -- 1..* Driver
+END

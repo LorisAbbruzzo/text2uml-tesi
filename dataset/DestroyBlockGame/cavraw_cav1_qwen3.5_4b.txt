@@ -1,0 +1,20 @@
+CLASSES
+User: Username String, Password String, Role Enum
+Game: Name String, HallOfFame List<User>, Admin User, MinSpeed Double, SpeedIncreaseFactor Double, MaxPaddleLength Double, MinPaddleLength Double
+Block: Color String, Points Integer
+Level: LevelNumber Integer, IsRandom Boolean, BlockArrangement List<Block>
+Ball: Position Point, Speed Double, Direction Vector
+Paddle: Length Double, Position Point
+Life: Count Integer
+Score: TotalPoints Integer
+
+RELATIONS
+User 1..1 -- 0..1 GameRole
+Game 1..1 -- 1 Admin
+Game 1..* -- Level
+Level 1..* -- Block
+Game 1..* -- Ball
+Ball 1..1 -- Paddle
+Game 1..* -- Score
+Score 1..1 -- HallOfFame
+END

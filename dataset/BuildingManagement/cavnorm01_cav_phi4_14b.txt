@@ -1,0 +1,60 @@
+```plaintext
+WebPortal: VersionNumber String, URL String
+Building: ID String, Name String, EnergyClass String, Address String, YearOfConstruction Integer, Owner User
+User: UserName String, Email String, Password String
+Entry: Name String, Content String, Unit String, IsPublic Boolean
+Image: FileName String
+Administrator ISA User
+Administrator: IDCardNumber String
+
+WebPortal 1..1 -- 0..* Building
+Building 1..1 -- 1..1 User
+Building 1..1 -- 0..* Entry
+Entry 0..1 -- 1..1 Building
+User 0..1 -- 1..* Building
+Image 1..* -- 1..1 Building
+
+UseCase: RegisterUser
+Actor: Visitor
+RegisterUser 1..1 -- 1..1 Visitor
+
+UseCase: CheckUserName
+Actor: System
+CheckUserName 1..1 -- 1..1 System
+
+UseCase: SendConfirmationEmail
+Actor: System
+SendConfirmationEmail 1..1 -- 1..1 System
+
+UseCase: SetupUserAccount
+Actor: Administrator
+SetupUserAccount 1..1 -- 1..1 Administrator
+
+UseCase: ActivateUser
+Actor: System
+ActivateUser 1..1 -- 1..1 System
+
+UseCase: CreateBuilding
+Actor: User
+CreateBuilding 1..1 -- 1..1 User
+
+UseCase: ManageEntries
+Actor: User
+ManageEntries 1..1 -- 1..1 User
+
+UseCase: CommentOnBuilding
+Actor: User
+CommentOnBuilding 1..1 -- 1..1 User
+
+UseCase: SearchBuildings
+Actor: Visitor
+SearchBuildings 1..1 -- 1..1 Visitor
+
+UseCase: SetupUserAccounts
+Actor: Administrator
+SetupUserAccounts 1..1 -- 1..1 Administrator
+
+UseCase: DeleteComments
+Actor: Administrator
+DeleteComments 1..1 -- 1..1 Administrator
+```

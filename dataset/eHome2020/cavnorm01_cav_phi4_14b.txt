@@ -1,0 +1,22 @@
+Sensor: VendorID String, Description String, Unit String, RoomID Integer
+TemperatureSensor ISA Sensor
+TemperatureSensor: MinValue Float, MaxValue Float
+PowerSensor ISA Sensor
+PowerSensor: CounterReading Float
+SensorController: Username String, Password String, ApartmentID Integer
+Apartment: Address String, RoomID Integer
+Room: Description String
+Inhabitant: Username String, Password String, EmailAddress String, AdminRights Boolean
+EMonitor: AlertThreshold Float
+
+Sensor 1..1 -- 1 Apartment
+Sensor 1..1 -- 1 Room
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor
+SensorController 1..1 -- 1..* Inhabitant
+SensorController 1..1 -- 1..* Sensor
+EMonitor 1..1 -- 1..* Sensor
+Inhabitant 0..* -- 1..1 SensorController
+Apartment 1..1 -- 2..* Room
+
+Note: The cardinality for the relation between Inhabitant and SensorController is set to 0..* -- 1..1, assuming an inhabitant can have administrative rights over multiple apartments but each inhabitant is associated with at least one apartment. The cardinality for Apartment and Room is set to 1..1 -- 2..*, assuming each apartment has at least two rooms.

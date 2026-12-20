@@ -1,0 +1,383 @@
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+Category: CategoryName String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1 -- 0..* PickupItem
+PickupItem 1 -- 0..* PickupVehicle
+PickupVehicle 1 -- 0..* VolunteerDriver
+VolunteerDriver 1 -- 0..* DeliveryRoute
+H2SEmployee 1 -- 0..* Category
+Category 1 -- 0..* PickupItem
+H2SEmployee 1 -- 0..* DeliveryRoute
+
+Resident: Name String, StreetAddress String, PhoneNumber String, Email String, ItemDescription String
+PickupItem: CategoryName String, Quantity Int
+PickupVehicle: Capacity Int, Volume Int, WeightLimit Double
+VolunteerDriver: AvailableDays Boolean
+H2SEmployee: Name String
+DeliveryRoute: StartLocation String, EndLocation String
+
+Resident 1

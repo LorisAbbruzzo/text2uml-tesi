@@ -1,0 +1,20 @@
+PlayerProfile: Position String, Attributes List<String>
+Player: Name String, Pros String, Cons String, Recommendation String
+ScoutingReport: PlayerName String, Pros String, Cons String, Recommendation String
+Scout: Name String
+HeadCoach: Name String
+Director: Name String
+ScoutingAssignment: Description String
+LongList: Player List<Player>
+ShortList: Player List<Player>
+
+HeadCoach 1 -- 0..* PlayerProfile
+Scout 1 -- 0..* ScoutingReport
+ScoutingReport 1 -- 0..1 Player
+Scout 1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1 -- 0..1 ScoutingReport
+HeadCoach 1 -- 0..* LongList
+LongList 1 -- 0..* Player
+HeadCoach 1 -- 0..* ShortList
+ShortList 1 -- 0..* Player
+Director 1 -- 0..* Player

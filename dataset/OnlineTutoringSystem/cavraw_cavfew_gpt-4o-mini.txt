@@ -1,0 +1,11 @@
+Student: Name String, Email String
+Tutor: Name String, Email String, BankAccount String
+TutoringOffer: Subject String, ExpertiseLevel String, HourlyPrice Double
+TutoringRequest: TargetDateTime Date
+TutoringSession: Price Double, IsCancelled Boolean
+Invoice: PaymentMethod String
+
+Tutor 1 -- 0..* TutoringOffer
+Student 1 -- 0..* TutoringRequest
+TutoringRequest 1 -- 0..1 TutoringSession
+TutoringSession 1 -- 0..1 Invoice

@@ -1,0 +1,15 @@
+Boeing: Name String
+AirlineCompany: Name String, FoundedDate Date
+SalesAgreement: AgreementID String, Status String
+Contract: ContractID String, DeliveryConditions String, LegalAspects String
+Acquisition: AcquisitionID String, Model String, Price Currency, Price Amount Decimal, Options String, Customizations String, DeliveryDate Date
+Salesperson: EmployeeID String, Name String
+MotherAirline: AirlineCompany
+DaughterAirline: AirlineCompany
+
+Boeing 1..* -- 0..* SalesAgreement
+SalesAgreement 1..1 -- 1..* Contract
+Contract 1..1 -- 0..* Acquisition
+Salesperson 1..1 -- 0..* Contract
+MotherAirline ISA AirlineCompany
+DaughterAirline ISA AirlineCompany

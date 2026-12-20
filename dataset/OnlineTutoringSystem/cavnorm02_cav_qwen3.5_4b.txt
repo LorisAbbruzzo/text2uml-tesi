@@ -1,0 +1,13 @@
+Student: Name String, Email String
+Tutor: Name String, Email String, BankAccount String, Subject String, ExpertiseLevel String, HourlyPrice Decimal, WeeklyAvailability String
+TutorOfTheMonth Award String
+TutorOfTheMonth: Tutor String, Subject String
+TutoringSession: Date Time, Student String, Tutor String, Price Decimal, Cancelled Boolean
+TutoringOffer: Subject String, Tutor String, Price Decimal
+
+Student 0..* -- 1 Tutor
+Tutor 0..* -- 1 Student
+Tutor 0..* -- 1 TutorOfTheMonth
+TutoringSession 0..* -- 1 Student
+TutoringSession 0..* -- 1 Tutor
+TutoringOffer 0..* -- 1 Tutor

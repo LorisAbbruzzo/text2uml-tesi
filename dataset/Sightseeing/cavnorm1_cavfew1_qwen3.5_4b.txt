@@ -1,0 +1,11 @@
+City: Name String, Inhabitants Int
+Attraction: Name String, Address String
+GuidedTour: Duration Int, NumberOfVisitors Int, DiscountAmount Double
+Visitor: Name String
+Guide: Name String
+City 1 -- 0..* Attraction
+Attraction 1 -- 0..* GuidedTour
+GuidedTour 1 -- 0..* Visitor
+GuidedTour 1 -- 0..* Guide
+Visitor 0..* -- 0..* GuidedTour
+Guide 0..* -- 0..* GuidedTour

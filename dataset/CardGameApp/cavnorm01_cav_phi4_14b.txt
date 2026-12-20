@@ -1,0 +1,55 @@
+Game: ID String
+Player: ID String
+Deck: ID String, NumberOfCards Integer
+Card: ID String, Suit String
+ScoringTable: ID String
+Round: ID String
+WinningPlayer: ID String
+PointValue: Integer
+JackRound: ID String
+SoloRound: ID String
+MandatorySoloRound: ID String
+SoloType: String
+SoloPlayer: ID String
+
+Game 1..1 -- 4..4 Player
+Game 1..1 -- 1..1 Deck
+Game 1..1 -- 1..* ScoringTable
+Deck 1..1 -- 1..48 Card
+ScoringTable 1..1 -- 0..* Round
+Round 1..1 -- 1..* WinningPlayer
+Round 1..1 -- 1 JackRound
+Round 1..1 -- 1 SoloRound
+SoloRound 1..1 -- 1 MandatorySoloRound
+SoloRound 1..1 -- 1 SoloType
+SoloRound 1..1 -- 1 SoloPlayer
+
+Card ISA Object
+Player ISA Object
+Deck ISA Object
+ScoringTable ISA Object
+Round ISA Object
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+SoloType ISA Object
+SoloPlayer ISA Player
+
+Object: ID String
+
+enum Suit: Diamonds, Hearts, Spades, Clubs
+enum ComparisonResult: Lower, Equal, Higher
+
+Card 1..1 -- 1 ComparisonResult
+
+Player 1..1 -- 1..1 Game
+Deck 1..1 -- 1..1 Game
+ScoringTable 1..1 -- 1..1 Game
+Round 1..1 -- 1..1 ScoringTable
+JackRound 1..1 -- 1..1 Round
+SoloRound 1..1 -- 1..1 Round
+MandatorySoloRound 1..1 -- 1..1 SoloRound
+SoloType 1..1 -- 1..1 SoloRound
+SoloPlayer 1..1 -- 1..1 SoloRound
+WinningPlayer 1..1 -- 1..1 Round
+PointValue 1..1 -- 1..1 Round

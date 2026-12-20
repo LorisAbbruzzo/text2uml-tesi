@@ -1,0 +1,35 @@
+@startuml
+
+class User{ }
+class SmartHome{ String physicalAddress }
+class Room{ }
+class Device{ String deviceIdentifier }
+class SensorDevice{ String deviceIdentifier }
+class ActuatorDevice{ String deviceIdentifier }
+class SensorReading{ String measuredValue, Date timestamp }
+class ControlCommand{ String commandName, Date timestamp, String status }
+class ActivityLog{ }
+class AutomationRule{ String precondition, String action }
+class Owner{ }
+
+User "1" -- "0..*" SmartHome
+SmartHome "1" -- "1..*" Room
+Room "1" -- "0..*" SensorDevice
+Room "1" -- "0..*" ActuatorDevice
+SensorDevice "1" -- "0..*" SensorReading
+ActuatorDevice "1" -- "0..*" ControlCommand
+SmartHome "1" -- "0..*" ActivityLog
+Owner "1" -- "0..*" AutomationRule
+AutomationRule "1" -- "0..*" ControlCommand
+AutomationRule "0..*" -- "0..*" AutomationRule
+
+SensorDevice "1" -- "1" Device
+ActuatorDevice "1" -- "1" Device
+
+SensorReading "1" -- "1" SensorDevice
+ControlCommand "1" -- "1" ActuatorDevice
+
+ActivityLog "1" -- "0..*" SensorReading
+ActivityLog "1" -- "0..*" ControlCommand
+
+@enduml

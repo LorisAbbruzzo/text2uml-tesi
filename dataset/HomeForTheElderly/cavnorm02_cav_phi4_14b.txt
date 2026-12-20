@@ -1,0 +1,58 @@
+Home
+Department
+Room
+Bed
+Category
+Price
+Inhabitant
+Stay
+Registration
+Assessment
+WaitingList
+Invoice
+Payment
+CreditNote
+InhabitantData
+InhabitantAbility
+
+Home
+Department
+Room
+Bed
+Category
+Inhabitant
+Inhabitant
+Stay
+Stay
+Stay
+Registration
+Inhabitant
+Inhabitant
+Assessment
+Assessment
+Inhabitant
+WaitingList
+Stay
+Invoice
+Payment
+Invoice
+CreditNote
+
+enum Category: RestHome, RestNursingHome, ServiceFlat
+
+Stay ISA Inhabitant
+Stay 1..* -- 1..* Stay
+Stay 1..1 -- 1..1 Category
+Inhabitant 1..1 -- 1..* Stay
+Inhabitant 1..1 -- 1..1 Registration
+Registration 1..1 -- 1..1 Inhabitant
+Assessment 1..1 -- 1..1 Inhabitant
+Assessment 1..1 -- 1..1 Stay
+Assessment 1..1 -- 1..* InhabitantAbility
+Inhabitant 1..1 -- 1..* WaitingList
+WaitingList 1..* -- 1..* Stay
+Stay 1..* -- 1..* Invoice
+Invoice 1..* -- 0..* Payment
+Payment 1..* -- 1..1 Invoice
+Invoice 0..1 -- 1..1 CreditNote
+CreditNote 1..1 -- 1..1 Payment

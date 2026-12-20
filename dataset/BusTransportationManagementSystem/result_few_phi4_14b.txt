@@ -1,0 +1,40 @@
+```plantuml
+@startuml
+
+class City {
+    String Name
+}
+
+class Bus {
+    String LicencePlate
+    Boolean InRepairShop
+}
+
+class BusRoute {
+    Int RouteNumber
+}
+
+class Driver {
+    String Name
+    Int DriverID
+    Boolean OnSickLeave
+}
+
+class Shift {
+    String TimeOfDay
+}
+
+class Assignment {
+    Date Date
+}
+
+City "1" -- "0..*" BusRoute
+BusRoute "1" -- "0..*" Assignment
+Assignment "1" -- "0..*" Bus
+Assignment "1" -- "0..*" Shift
+Shift "1" -- "0..*" Driver
+
+@enduml
+```
+
+This UML diagram represents the Bus Transportation Management System (BTMS) as described in the specification text. It includes classes for `City`, `Bus`, `BusRoute`, `Driver`, `Shift`, and `Assignment`, with appropriate attributes and relationships. The relationships are bi-directional with default cardinality where specific cardinality is not mentioned.

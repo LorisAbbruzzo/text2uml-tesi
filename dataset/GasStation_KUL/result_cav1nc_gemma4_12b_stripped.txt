@@ -1,0 +1,62 @@
+@startuml
+
+class GasStation {
+  Name : String
+  Location : String
+}
+class Pump {
+  ID : String
+  GasolineType : String
+  CurrentLevel : Float
+  ReorderingLevel : Float
+  CriticalLevel : Float
+  IsBlocked : Boolean
+}
+class Reservoir {
+  Capacity : Float
+  CurrentVolume : Float
+}
+class Nozzle {
+  ID : String
+  IsAvailable : Boolean
+}
+class RefuelTurn {
+  Amount : Float
+  Date : Date
+  Status : String
+}
+class Customer {
+  Name : String
+  Status : String
+  CreditLimit : Float
+}
+class CreditCard {
+  CardNumber : String
+  IsBlocked : Boolean
+}
+class Invoice {
+  InvoiceNumber : String
+  Amount : Float
+  Discount : Float
+  DateIssued : Date
+  IsPaid : Boolean
+}
+class Payment {
+  PaymentID : String
+  Amount : Float
+  PaymentDate : Date
+}
+class Report {
+  ReportDate : Date
+  PumpID : String
+  CurrentLevel : Float
+  OrderQuantity : Float
+}
+enum PaymentMethod {
+  Cash
+  CreditCard
+  RefuelCard
+}
+
+
+@enduml

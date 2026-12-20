@@ -1,0 +1,30 @@
+HospitalHouseMD:  
+Patient:  
+Doctor:  
+Diagnosis:  
+Treatment: Stage Integer, Consent Boolean  
+Illness: PriorityScore String  
+Nurse:  
+
+Patient 1..1 -- 1..* Doctor  
+Patient 1..1 -- 1..* Diagnosis  
+Doctor 1..1 -- 1..* Diagnosis  
+Diagnosis 1..1 -- 1..* Treatment  
+Illness 1..1 -- 1..* Treatment  
+Treatment 1..1 -- 1..* Stage  
+Patient 1..1 -- 1..* Treatment  
+Doctor 1..1 -- 1..* Treatment  
+Nurse 1..1 -- 1..* Treatment  
+
+Doctor ISA Employee  
+abstract Employee: Name String  
+
+enum PriorityScore: High, Low  
+
+Treatment 1..1 -- 1..* Stage  
+Stage: Level Integer  
+Treatment 1..1 -- 1..* Patient  
+Treatment 1..1 -- 1..* Illness  
+Illness 1..1 -- 1..* PriorityScore  
+PriorityScore ISA Enum  
+Stage 1..1 -- 1..* Treatment

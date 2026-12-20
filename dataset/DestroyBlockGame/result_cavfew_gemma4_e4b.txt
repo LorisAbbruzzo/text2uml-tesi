@@ -1,0 +1,38 @@
+@startuml
+
+class User {
+  Username : String
+}
+class Player
+class Admin
+class Game {
+  Name : String
+}
+class Block {
+  Color : String
+  Points : Int
+}
+class Level {
+  LevelNumber : Int
+}
+class GameSetting {
+  MinSpeed : Double
+  SpeedIncreaseFactor : Double
+  MaxPaddleLength : Double
+  MinPaddleLength : Double
+}
+class Ball
+class Paddle
+class HallOfFame
+
+Game "1" -- "0..*" Block
+Game "1" -- "1..*" Level
+Game "1" -- "0..*" GameSetting
+Game "1" -- "1..*" HallOfFame
+User "1" -- "0..*" Player
+User "1" -- "0..*" Admin
+Player "1" -- "0..*" Game
+Admin "1" -- "1..*" Game
+Game "1" -- "0..*" Ball
+
+@enduml

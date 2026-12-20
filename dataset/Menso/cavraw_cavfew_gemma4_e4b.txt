@@ -1,0 +1,12 @@
+Trajectory: ApprovalStatus String
+Bus: LineNumber Int
+Line
+MENSO: Category String
+Ticket: TicketType String
+Customer: HomeAddress String, OfficeAddress String, WorkingHours String
+Approval
+Trip: DateTime DateTime, Line Line
+Invoice: Amount Double, Discount Double
+Payment
+Category
+Trajectory ISA Line

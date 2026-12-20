@@ -1,0 +1,43 @@
+@startuml
+
+class HospitalHouseMD
+class Patient
+class Doctor
+class Diagnosis
+class Treatment {
+  Stage : Integer
+  Consent : Boolean
+}
+class Illness {
+  PriorityScore : String
+}
+class Nurse
+abstract class Employee {
+  Name : String
+}
+class Stage {
+  Level : Integer
+}
+enum PriorityScore {
+  High
+  Low
+}
+
+Patient "1..1" -- "1..*" Doctor
+Patient "1..1" -- "1..*" Diagnosis
+Doctor "1..1" -- "1..*" Diagnosis
+Diagnosis "1..1" -- "1..*" Treatment
+Illness "1..1" -- "1..*" Treatment
+Treatment "1..1" -- "1..*" Stage
+Patient "1..1" -- "1..*" Treatment
+Doctor "1..1" -- "1..*" Treatment
+Nurse "1..1" -- "1..*" Treatment
+Employee <|-- Doctor
+Treatment "1..1" -- "1..*" Stage
+Treatment "1..1" -- "1..*" Patient
+Treatment "1..1" -- "1..*" Illness
+Illness "1..1" -- "1..*" PriorityScore
+Enum <|-- PriorityScore
+Stage "1..1" -- "1..*" Treatment
+
+@enduml

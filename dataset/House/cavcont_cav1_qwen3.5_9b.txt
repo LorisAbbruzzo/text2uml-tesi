@@ -1,0 +1,10 @@
+RELATIONS
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+SemiDetachedHouse ISA House
+House 1..1 -- 0..* Basement
+House 1..1 -- 2..* Carport
+House 1..1 -- 0..1 Garage
+House 1..1 -- * Company
+Company 1..1 -- 0..* JobLog
+END

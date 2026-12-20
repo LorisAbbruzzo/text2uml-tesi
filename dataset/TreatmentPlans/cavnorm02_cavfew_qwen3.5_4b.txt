@@ -1,0 +1,14 @@
+Examination: Type String
+TreatmentPlan: ProblemType String, AdvisedExaminations List
+ActualTreatment: PatientName String, Deviations String
+Doctor: Name String, Hospital String
+Hospital: Name String, AllowedExaminations List
+PatientProblem: ProblemType String
+PermissionApplication: ExaminationType String
+
+Examination 1 -- 0..* TreatmentPlan
+TreatmentPlan 1 -- 0..* ActualTreatment
+Doctor 1 -- 0..* ActualTreatment
+Doctor 1 -- 0..* Hospital
+Hospital 1 -- 0..* PermissionApplication
+PatientProblem 1 -- 0..* TreatmentPlan

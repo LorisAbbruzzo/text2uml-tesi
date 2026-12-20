@@ -1,0 +1,14 @@
+@startuml
+class Traveller { String Name, String BillingInfo, Date ReliabilityRating }
+class Hotel { String Address, String City, String ChainName, Date ReliabilityRating }
+class RoomType { String Type, String AvailabilityStatus }
+class Booking { String BookingID, String Price, String PaymentMethod, Date ConfirmationDate, Date CancellationDeadline }
+
+Traveller "1..*" -- "0..*" Hotel
+Hotel "1..*" -- "0..*" City
+Hotel "1..*" -- "0..*" RoomType
+Booking "1..*" -- "0..*" Traveller
+Booking "1..*" -- "0..*" Hotel
+Booking "1..*" -- "0..*" RoomType
+
+@enduml

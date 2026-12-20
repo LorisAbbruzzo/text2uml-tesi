@@ -1,0 +1,28 @@
+EBike: FrameMaterial String, DriveSystem DriveSystem, Controller Controller
+Frame: Material String
+DriveSystem: Motor Motor
+Motor
+Battery: StoredEnergy Double
+Controller: State String
+BasicController ISA Controller
+AdvancedController ISA Controller
+
+EBike 1 -- 2 Frame
+Frame 1 -- 2 Wheel
+EBike 0..1 -- 1 Battery
+Controller 1 -- 1 DriveSystem
+AdvancedController 1 -- 1 NextInspectionDate Date
+
+Wheel
+BasicController
+AdvancedController
+Motor
+Battery
+DriveSystem
+
+Frame 1 -- 2 Wheel
+EBike 0..1 -- 1 Battery
+Controller 1 -- 1 DriveSystem
+AdvancedController 1 -- 1 NextInspectionDate Date
+
+Note: The Wheel class is implied but not explicitly mentioned in the specification, so it is included as a separate class for completeness.

@@ -1,0 +1,12 @@
+Patient: Name String, ConsentGiven Boolean
+Doctor: Name String
+HeadDoctor: Name String
+Illness: PriorityScore String
+Treatment: Stage Int
+ConsentForm: Signature String
+
+Patient 1 -- 0..* Doctor
+Doctor 0..1 -- 1..* HeadDoctor
+Illness 1 -- 0..* Treatment
+Treatment 0..* -- 0..* Patient
+Treatment 1 -- 0..1 ConsentForm

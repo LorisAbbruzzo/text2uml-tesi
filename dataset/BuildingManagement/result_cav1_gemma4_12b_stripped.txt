@@ -1,0 +1,92 @@
+@startuml
+
+class WebPortal {
+  VersionNumber : String
+  URL : String
+}
+class Building {
+  ID : String
+  Name : String
+  EnergyClass : EnergyClass
+  Address : String
+  ConstructionYear : Integer
+}
+class EnergyClass {
+  A
+  B
+  C
+  D
+}
+class User {
+  Username : String
+  Email : String
+  Password : String
+  IsActivated : Boolean
+}
+class Administrator {
+  IDCardNumber : String
+}
+class AdditionalEntry {
+  Name : String
+  IsPublic : Boolean
+}
+class TextualEntry {
+  Content : String
+}
+class NumericEntry {
+  Value : Float
+  Unit : String
+}
+class Image {
+  FileName : String
+}
+class Comment {
+  Content : String
+}
+class UseCase {
+  Name : String
+}
+class RegisterVisitor {
+  Name : String
+}
+class SetupUser {
+  Name : String
+}
+class ActivateUser {
+  Name : String
+}
+class CreateBuilding {
+  Name : String
+}
+class ManageEntries {
+  Name : String
+}
+class CommentOnBuilding {
+  Name : String
+}
+class SearchBuildings {
+  Name : String
+}
+class DeleteComment {
+  Name : String
+}
+
+User <|-- Administrator
+WebPortal "1..1" -- "1..*" Building
+User "1..1" -- "0..*" Building
+Building "1..1" -- "0..*" AdditionalEntry
+AdditionalEntry "1..1" -- "0..*" Image
+Building "1..1" -- "0..*" Image
+Building "1..1" -- "0..*" Comment
+AdditionalEntry <|-- TextualEntry
+AdditionalEntry <|-- NumericEntry
+RegisterVisitor "1..1" -- "1..1" User
+SetupUser "1..1" -- "1..1" User
+ActivateUser "1..1" -- "1..1" User
+CreateBuilding "1..1" -- "1..1" Building
+ManageEntries "1..1" -- "1..*" AdditionalEntry
+CommentOnBuilding "1..1" -- "1..*" Comment
+SearchBuildings "1..1" -- "1..*" Building
+DeleteComment "1..1" -- "1..*" Comment
+
+@enduml

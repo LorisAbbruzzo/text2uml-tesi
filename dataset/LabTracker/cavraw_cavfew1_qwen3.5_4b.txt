@@ -1,0 +1,15 @@
+CLASSES
+Doctor: PractitionerNumber String, Signature Image, Name String, Address String, PhoneNumber String, ValidFrom Date
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: TestGroup String, RepeatCount Int, RepeatInterval String
+Test: Duration Int, RequiresAppointment Boolean, DropOffOnly Boolean
+Lab: RegistrationNumber String, BusinessHours String, Fee Double
+Appointment: ConfirmationNumber String, StartTime Time, EndTime Time, ChangeFee Double
+RELATIONS
+Doctor 1 -- 0..* Requisition
+Patient 1 -- 0..* Requisition
+Requisition 1 -- 0..* Test
+Lab 1 -- 0..* Appointment
+Doctor 1 -- 0..* Appointment
+Patient 1 -- 0..* Appointment
+END

@@ -1,0 +1,33 @@
+@startuml
+
+class Celebration {
+  Organizer : String
+  Email : String
+  PostalAddress : Address
+  PhoneNumber : String
+  Password : String
+  EventId : Integer
+}
+class Event {
+  Title : String
+  Occasion : String
+  LocationId : Integer
+  StartDateTime : DateTime
+  EndDateTime : DateTime
+}
+class Location {
+  Name : String
+  Address : Address
+}
+class Task {
+  Description : String
+  AssignedToAttendee : Boolean
+}
+class Attendee {
+  Name : String
+  Email : String
+  Password : String
+}
+
+
+@enduml

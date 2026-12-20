@@ -1,0 +1,28 @@
+@startuml
+
+class Cinema
+class Theatre
+class Movie
+class Show
+class Copy
+class Reservation
+class Customer
+class CreditCard
+class Ticket
+class Seat
+
+Cinema "1" -- "1..*" Theatre
+Theatre "1" -- "1..*" Show
+Movie "1" -- "0..*" Show
+Cinema "1" -- "0..*" Copy
+Copy "1" -- "0..*" Theatre
+Show "1" -- "0..*" Copy
+Show "1" -- "0..*" Reservation
+Show "1" -- "0..*" Ticket
+Reservation "1" -- "1" CreditCard
+Reservation "1" -- "1" Seat
+Ticket "1" -- "1" Seat
+Customer "1" -- "0..*" Reservation
+Customer "1" -- "0..*" Ticket
+
+@enduml

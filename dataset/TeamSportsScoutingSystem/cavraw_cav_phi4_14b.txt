@@ -1,0 +1,28 @@
+Employee: Name String  
+HeadCoach ISA Employee  
+Director ISA Employee  
+Scout ISA Employee  
+PlayerProfile: TargetPosition String, Attributes Map<String, String>  
+ScoutingReport: Pros String, Cons String, Recommendation String  
+Player: Name String  
+
+HeadCoach 1..1 -- 1..* PlayerProfile  
+Scout 0..* -- 0..* PlayerProfile  
+ScoutingReport 1..1 -- 1 Player  
+Player 1..1 -- 1..* ScoutingReport  
+Player 0..* -- 0..1 PlayerProfile  
+Director 1..1 -- 1..* Player  
+
+HeadCoach ISA Employee  
+Director ISA Employee  
+Scout ISA Employee  
+PlayerProfile: TargetPosition String, Attributes Map<String, String>  
+ScoutingReport: Pros String, Cons String, Recommendation String  
+Player: Name String  
+
+HeadCoach 1..1 -- 1..* PlayerProfile  
+Scout 0..* -- 0..* PlayerProfile  
+ScoutingReport 1..1 -- 1 Player  
+Player 1..1 -- 1..* ScoutingReport  
+Player 0..* -- 0..1 PlayerProfile  
+Director 1..1 -- 1..* Player

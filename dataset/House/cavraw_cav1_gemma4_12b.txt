@@ -1,0 +1,26 @@
+CLASSES
+House: Address String, BuildingMaterial Material
+Material: Wood, Brick, Concrete
+Basement: Name String, Size Double
+EarthBasement: Humidity Double
+ConcreteBasement: Name String, Size Double
+SemiDetachedHouse: HasGarden Boolean, WindowCount Integer
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: Hours Double, Price Double
+enum Material: Wood, Brick, Concrete
+END
+
+RELATIONS
+House 0..1 -- 0..1 Basement
+Basement ISA Basement
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+SemiDetachedHouse ISA House
+SemiDetachedHouse 1..1 -- 0..* Carport
+SemiDetachedHouse 1..1 -- 0..1 Garage
+House 1..* -- 1..* Company
+House 1..1 -- 0..* JobLog
+Company 1..1 -- 0..* JobLog
+END

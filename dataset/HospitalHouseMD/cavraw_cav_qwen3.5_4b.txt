@@ -1,0 +1,33 @@
+HospitalHouseMD: Name String, Location String
+Patient: Name String, Consent Boolean
+Doctor: Name String, Specialty String
+Illness: Name String, Priority Score Enum
+Treatment: Stage Enum, Status String
+ConsentForm: Patient String, Date Date
+Nurse: Name String, Shift Time Time
+
+Patient 1..* Doctor
+HospitalHouseMD 1..1 Patient
+HospitalHouseMD 1..* Illness
+Illness 1..* Treatment
+Doctor 1..* ConsentForm
+Treatment 0..* Stage Enum
+ConsentForm 1..1 Patient
+HospitalHouseMD 1..* Nurse
+
+abstract Diagnosis: Name String, Doctor String
+Diagnosis 1..* Treatment
+
+enum PriorityScore: High, Low
+enum Stage: Weak, Medium, Strong
+
+Patient 1..* Doctor
+Doctor 0..* ConsentForm
+HospitalHouseMD 1..1 Patient
+HospitalHouseMD 1..* Illness
+Illness 1..* Treatment
+Treatment 1..* Stage Enum
+ConsentForm 1..1 Patient
+HospitalHouseMD 1..* Nurse
+
+Diagnosis 1..* Treatment

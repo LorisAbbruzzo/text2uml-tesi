@@ -1,0 +1,45 @@
+```plaintext
+Location: Address String
+Driver: FirstName String, LastName String
+Vehicle: VehicleNumber String
+Truck ISA Vehicle: Weight Double
+Car ISA Vehicle: NumberOfSeats Int
+Van ISA Vehicle: 
+Order: ExecutionDate Date
+Assignment
+
+Location 1 -- 0..* Driver
+Location 1 -- 0..* Vehicle
+Location 1 -- 0..* Order
+Order 1 -- 0..* Driver
+Order 1 -- 1..1 Assignment
+Assignment 1 -- 1 Driver
+Assignment 1 -- 1 Vehicle
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - **Location:** Has an attribute `Address`.
+   - **Driver:** Has attributes `FirstName` and `LastName`.
+   - **Vehicle:** Has an attribute `VehicleNumber`.
+   - **Truck:** Inherits from `Vehicle` and has an additional attribute `Weight`.
+   - **Car:** Inherits from `Vehicle` and has an additional attribute `NumberOfSeats`.
+   - **Van:** Inherits from `Vehicle` with no additional attributes.
+   - **Order:** Has an attribute `ExecutionDate`.
+   - **Assignment:** A class to manage the relationship between drivers and vehicles.
+
+2. **Relationships:**
+   - **Location to Driver:** A location can have multiple drivers.
+   - **Location to Vehicle:** A location can have multiple vehicles.
+   - **Location to Order:** A location can have multiple orders.
+   - **Order to Driver:** An order is carried out by at least one driver.
+   - **Order to Assignment:** An order is associated with an assignment.
+   - **Assignment to Driver:** An assignment is linked to one driver.
+   - **Assignment to Vehicle:** An assignment is linked to one vehicle.
+
+3. **Inheritance:**
+   - **Truck, Car, Van** inherit from **Vehicle**.
+
+4. **Multiplicity:**
+   - Default multiplicity is used where not specified, such as `0..*` for relationships where no specific cardinality is given.

@@ -1,0 +1,27 @@
+```
+Student: Name String, Email String
+Tutor: Name String, Email String, BankAccount String
+Subject: Name String
+TutoringOffer: Subject Subject, ExpertiseLevel String, HourlyPrice Double, Availability String
+TutoringRequest: Subject Subject, ExpertiseLevel String, TargetDateTime DateTime
+TutoringSession: DateTime DateTime, Tutor Tutor, Student Student, Status String
+CreditCard: Number String, ExpiryDate Date
+WireTransfer: AccountNumber String, BankName String
+Award: Month Date, Subject Subject
+
+Tutor ISA Student
+TutoringOffer 1..* -- 1 Tutor
+TutoringOffer 1..* -- 1..* Subject
+TutoringRequest 1..1 -- 1 TutoringOffer
+TutoringRequest 1..1 -- 1 Student
+TutoringSession 1..1 -- 1 Tutor
+TutoringSession 1..1 -- 1 Student
+Student 0..* -- 0..* TutoringRequest
+Tutor 0..* -- 0..* TutoringOffer
+Tutor 0..* -- 0..* TutoringSession
+Student 0..* -- 0..* TutoringSession
+TutoringSession 0..1 -- 0..1 CreditCard
+TutoringSession 0..1 -- 0..1 WireTransfer
+Tutor 0..* -- 0..* Award
+Award 1..1 -- 1 Subject
+```

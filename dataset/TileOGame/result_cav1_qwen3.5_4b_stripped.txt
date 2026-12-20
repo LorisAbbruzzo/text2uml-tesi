@@ -1,0 +1,44 @@
+@startuml
+
+class Game {
+  Name : String
+  Designer : String
+  HiddenTile : Tile
+  ActionDeck : Deck
+}
+class Board {
+  Tiles : List<Tile>
+  Connections : List<Connection>
+}
+class Tile {
+  Color : String
+  IsHidden : Boolean
+  IsAction : Boolean
+  Position : Integer
+}
+class Player {
+  Name : String
+  CurrentTile : Tile
+  TurnNumber : Integer
+}
+class ConnectionPiece {
+  Type : String
+  Location : Tile
+}
+class ActionCard {
+  Instruction : String
+  ID : Integer
+}
+class Deck {
+  Cards : List<ActionCard>
+  Size : Integer
+}
+
+Game "1..1" -- "0..*" Board
+Board "1..1" -- "0..*" Tile
+Tile "1..1" -- "0..*" ConnectionPiece
+Player "1..1" -- "0..*" Game
+Deck "1..1" -- "0..*" ActionCard
+ActionCard "1..1" -- "1" ActionCard
+
+@enduml

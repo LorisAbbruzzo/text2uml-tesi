@@ -1,0 +1,57 @@
+```plantuml
+@startuml
+
+class Sensor {
+    String VendorId
+    String Description
+    String Unit
+}
+
+class TemperatureSensor extends Sensor {
+    Double MinValue
+    Double MaxValue
+}
+
+class PowerSensor extends Sensor {
+    Double CounterReading
+}
+
+class SensorController {
+    String Address
+}
+
+class Inhabitant {
+    String Username
+    String Password
+    Boolean HasAdminRights
+}
+
+class Room {
+    String Description
+}
+
+class Apartment {
+    String Address
+}
+
+class SensorValue {
+    Date Timestamp
+    Double Value
+}
+
+class AlertMessage {
+    String EmailAddress
+}
+
+SensorController "1" -- "0..*" Sensor
+Sensor "1" -- "1" Room
+Apartment "1" -- "2..*" Room
+Inhabitant "0..*" -- "1" Apartment
+SensorController "1" -- "0..*" Inhabitant
+Sensor "1" -- "0..*" SensorValue
+SensorController "1" -- "0..*" AlertMessage
+
+@enduml
+```
+
+This UML diagram represents the system described in the specification text, capturing the relationships and attributes of the classes involved in the "E-Home-2020" system.

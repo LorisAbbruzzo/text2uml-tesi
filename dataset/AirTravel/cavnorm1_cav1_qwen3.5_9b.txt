@@ -1,0 +1,23 @@
+Aircraft: Name String, YearOfManufacture Integer, NextInspectionDate Date
+Flight: FlightNumber String, Date Date
+Passenger: Name String, PassportNumber String
+Ticket: TicketNumber String, Price Currency, Upgrade Boolean
+SeatCategory: Designation String, HasEntertainment Boolean, SeatCount Integer
+Airline: Name String
+FlightAttendant: Name String, EmploymentDate Date, IsChiefSteward Boolean
+Pilot: Name String, EmploymentDate Date, License String
+Airport: Name String, Address String, NumberOfRunways Integer
+abstract PassengerAircraft: Aircraft
+PassengerAircraft ISA Aircraft
+PassengerAircraft 1..1 -- 0..* Flight
+Flight 1..1 -- 0..* Passenger
+Ticket 1..1 -- 1..1 Flight
+Ticket 1..1 -- 1 SeatCategory
+SeatCategory 1..1 -- 0..* PassengerAircraft
+Airline 1..1 -- 0..* Aircraft
+Airline 1..1 -- 0..* FlightAttendant
+Airline 1..1 -- 0..* Pilot
+Flight 1..1 -- 0..* FlightAttendant
+Flight 1..1 -- 1..2 Pilot
+Airport 1..1 -- 0..* Aircraft
+Airport 1..1 -- 0..* Flight

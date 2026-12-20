@@ -1,0 +1,45 @@
+Employee: Name String, SocialSecurityNumber String, Username String, Password String, ActivityType String
+Driver: Employee
+Planner: Employee
+AdministrativeStaff: Employee
+Customer: Name String, BillingAddress Address
+Vehicle: LicensePlate String, Mileage Integer
+RefrigeratedTruck: Vehicle
+SmallVan: Vehicle
+LoadingPlatform: Vehicle
+BoxTruck: Vehicle
+RepairShop: Name String, Address Address
+Order: Customer String, PackageSize String, PickupAddress Address, DeliveryAddress Address, Comment String, StartDateTime DateTime, EndDateTime DateTime, AssignedPlanner Planner, AssignedDriver Driver, AssignedVehicle Vehicle, PartnerCompany Partner
+PartnerCompany: Name String, Address Address
+Employee 1..* -- 0..1 Username
+Employee 1..* -- 0..1 Password
+Employee 1..* -- 0..1 ActivityType
+Customer 1..* -- 0..1 BillingAddress
+Vehicle 1..* -- 0..1 LicensePlate
+Vehicle 1..* -- 0..1 Mileage
+RefrigeratedTruck ISA Vehicle
+SmallVan ISA Vehicle
+LoadingPlatform ISA Vehicle
+BoxTruck ISA Vehicle
+RepairShop 1..* -- 0..1 Name
+RepairShop 1..* -- 0..1 Address
+Order 1..* -- 0..1 Customer
+Order 1..* -- 0..1 PickupAddress
+Order 1..* -- 0..1 DeliveryAddress
+Order 1..* -- 0..1 Comment
+Order 1..* -- 0..1 StartDateTime
+Order 1..* -- 0..1 EndDateTime
+Order 1..* -- 0..1 AssignedPlanner
+Order 1..* -- 0..1 AssignedDriver
+Order 1..* -- 0..1 AssignedVehicle
+Order 1..* -- 0..1 PartnerCompany
+PartnerCompany 1..* -- 0..1 Name
+PartnerCompany 1..* -- 0..1 Address
+Employee ISA Driver
+Employee ISA Planner
+Employee ISA AdministrativeStaff
+Driver 1..* -- 0..1 Order
+Planner 1..* -- 0..1 Order
+AdministrativeStaff 1..* -- 0..1 Order
+Vehicle 1..* -- 0..1 AssignedVehicle
+RepairShop 1..* -- 0..1 Order

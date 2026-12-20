@@ -1,0 +1,17 @@
+User: Name String, ID Int, Email String, DateOfBirth Date  
+Account: AccountNumber Int, Type String, MonthlyFee Double  
+BusinessAccount ISA Account: CompanyName String  
+PersonalAccount ISA Account  
+Page: PageName String, NumberOfVisits Int  
+AdvertisementPage ISA Page: BounceRate Double, ClickThroughRate Double, ConversionRate Double  
+
+User 1 -- 1 Account  
+Account 1 -- 0..* Page  
+Page 1 -- 0..1 Account  
+PersonalAccount 0..* -- 0..* Page  
+User 0..* -- 0..1 PersonalAccount  
+User 0..* -- 0..1 BusinessAccount  
+AdvertisementPage ISA Page  
+PersonalAccount 0..* -- 0..* Page  
+
+This notation captures the relationships and attributes described in the specification text for the social network site, Facepage.

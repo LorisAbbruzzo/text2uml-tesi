@@ -1,0 +1,17 @@
+CLASSES
+SensorController: Name String, Address String
+Apartment: Address String, EmailAddress String
+Room: Description String
+Inhabitant: Username String, Password String, HasAdminRights Boolean
+Sensor: VendorId String, Description String, Unit String, MinValue Float, MaxValue Float, CounterReading Float
+MeasuredValue: Timestamp Date, Value Float
+AlertMessage: Content String
+enum Unit: CELSIUS, WATT
+RELATIONS
+Apartment 1 -- 0..* Room
+Room 1 -- 0..* Sensor
+Sensor 1 -- 0..* MeasuredValue
+Inhabitant 1 -- 0..* Apartment
+SensorController 1 -- 0..* Inhabitant
+SensorController 1 -- 0..* AlertMessage
+END

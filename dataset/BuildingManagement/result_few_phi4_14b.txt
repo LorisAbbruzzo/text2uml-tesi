@@ -1,0 +1,113 @@
+```plantuml
+@startuml
+
+class WebPortal {
+    String VersionNumber
+    String URL
+}
+
+class Building {
+    String ID
+    String Name
+    String EnergyClass
+    String Address
+    Int YearOfConstruction
+}
+
+class User {
+    String UserName
+    String Email
+    String Password
+}
+
+class Owner extends User {
+}
+
+class Entry {
+    String Name
+}
+
+class TextEntry extends Entry {
+    String Text
+}
+
+class NumericEntry extends Entry {
+    Double Value
+    String Unit
+}
+
+class Image {
+    String FileName
+}
+
+class ProfilePhoto extends Image {}
+
+class Comment {}
+
+class Administrator extends User {
+    String IDCardNumber
+}
+
+WebPortal "1" -- "0..*" Building
+Building "1" -- "1" Owner
+Building "1" -- "0..*" Entry
+Building "1" -- "1" ProfilePhoto
+Building "0..*" -- "0..*" Image
+User "1" -- "0..*" Comment
+User "1" -- "0..*" Building
+Administrator "1" -- "0..*" User
+
+@enduml
+```
+
+### Use Cases and Actors
+
+1. **Register User**
+   - **Actor**: Visitor
+   - **Description**: Visitor registers with a unique username, email, and password.
+
+2. **Activate User**
+   - **Actor**: System
+   - **Description**: System sends confirmation email and activates user upon completion.
+
+3. **Login User**
+   - **Actor**: User
+   - **Description**: User logs in using their credentials.
+
+4. **Create Building**
+   - **Actor**: User
+   - **Description**: User creates a new building entry.
+
+5. **Manage Building Entries**
+   - **Actor**: Owner
+   - **Description**: Owner adds or modifies entries for their buildings.
+
+6. **Comment on Building**
+   - **Actor**: User
+   - **Description**: User comments on another user's building.
+
+7. **Search Buildings**
+   - **Actor**: Visitor
+   - **Description**: Visitor searches for buildings using full-text search.
+
+8. **Set Up User Account**
+   - **Actor**: Administrator
+   - **Description**: Administrator sets up user accounts.
+
+9. **Delete Comment**
+   - **Actor**: Administrator
+   - **Description**: Administrator deletes inappropriate comments.
+
+10. **Release Entry Publicly**
+    - **Actor**: Owner
+    - **Description**: Owner releases additional entries publicly.
+
+### Relationships
+
+- **Generalization**: `Administrator` is a specialized `User`.
+- **Aggregation**: `WebPortal` contains multiple `Building`.
+- **Composition**: `Building` has a `ProfilePhoto` and multiple `Image`.
+- **Association**: `Building` has multiple `Entry`, which can be `TextEntry` or `NumericEntry`.
+- **Association**: `User` can create multiple `Building` and `Comment`.
+
+This UML diagram and use case mapping provide a clear representation of the system's structure and interactions.

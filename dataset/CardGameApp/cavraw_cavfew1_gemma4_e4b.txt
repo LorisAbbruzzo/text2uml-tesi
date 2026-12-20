@@ -1,0 +1,20 @@
+CLASSES
+Card: ID String, Suit String
+Deck: ID String
+Player: ID String
+ScoringTable: ID String
+Round: ID String
+SoloRound: ID String
+JackRound: ID String
+QueenRound: ID String
+Diamond
+Heart
+Spade
+Club
+RELATIONS
+ScoringTable 1 -- 1..* Round
+Round 1 -- 0..1 SoloRound
+Round 1 -- 0..1 JackRound
+Round 1 -- 0..1 QueenRound
+SoloRound 1 -- 1 Player
+END

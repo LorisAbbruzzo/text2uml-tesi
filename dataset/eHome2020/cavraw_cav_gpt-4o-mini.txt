@@ -1,0 +1,14 @@
+SensorController: Username String, Password String
+Apartment: Address String
+Room: Description String
+Sensor: VendorId String, Description String, Unit String
+TemperatureSensor: MinValue Float, MaxValue Float
+PowerSensor: CounterReading Float
+Value: Timestamp Date, MeasuredValue Float
+
+SensorController 1..1 -- 1..* Apartment
+Apartment 1..1 -- 2..* Room
+Room 1..1 -- 1..* Sensor
+Sensor 1..1 -- 0..* Value
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor

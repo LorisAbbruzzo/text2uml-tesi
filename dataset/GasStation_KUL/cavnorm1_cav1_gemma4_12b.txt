@@ -1,0 +1,32 @@
+GasStation: Name String, Location String
+Pump: ID String, GasolineType String, CurrentLevel Float, ReorderingLevel Float, CriticalLevel Float, IsBlocked Boolean
+Reservoir: Capacity Float, CurrentVolume Float
+Nozzle: ID String, IsAvailable Boolean
+RefuelTurn: Amount Float, Date Date, Status String
+Customer: Name String, Status String, CreditLimit Float
+CreditCard: CardNumber String, IsBlocked Boolean
+Invoice: InvoiceNumber String, Amount Float, Discount Float, DateIssued Date, IsPaid Boolean
+Payment: PaymentID String, Amount Float, PaymentDate Date
+Report: ReportDate Date, PumpID String, CurrentLevel Float, OrderQuantity Float
+enum PaymentMethod: Cash, CreditCard, RefuelCard
+
+GasStation 1..1 -- 1..* Pump
+Pump 1..1 -- 1..1 Reservoir
+Pump 1..1 -- 1..1 Nozzle
+Pump 1..* -- 0..* RefuelTurn
+Customer 1..1 -- 0..* RefuelTurn
+Customer 1..1 -- 0..* Invoice
+Customer 1..1 -- 0..* CreditCard
+Invoice 1..1 -- 0..* Payment
+RefuelTurn 1..* -- 1..1 Invoice
+Payment 0..* -- 1..1 Invoice
+GasStation 1..1 -- 1..* Pump
+Pump 1..1 -- 1..1 Reservoir
+Pump 1..1 -- 1..1 Nozzle
+Pump 1..* -- 0..* RefuelTurn
+Customer 1..1 -- 0..* RefuelTurn
+Customer 1..1 -- 0..* Invoice
+Customer 1..1 -- 0..* CreditCard
+Invoice 1..1 -- 0..* Payment
+RefuelTurn 1..* -- 1..1 Invoice
+Payment 0..* -- 1..1 Invoice

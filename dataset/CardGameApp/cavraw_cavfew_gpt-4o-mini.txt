@@ -1,0 +1,21 @@
+Game: ID String
+Player: ID String
+Deck: ID String
+Card: ID String, Suit String
+ScoringTable: ID String
+Round: ID String, PointValue Int
+JackRound: ID String
+SoloRound: ID String, Type String
+MandatorySoloRound: ID String
+SoloPlayer: ID String
+
+Game 1 -- 4 Player
+Game 1 -- 1 Deck
+Deck 1 -- 0..48 Card
+ScoringTable 1 -- 0..* Round
+Round 1 -- 0..* Player
+Round 1 -- 0..* JackRound
+Round 1 -- 0..* SoloRound
+SoloRound 1 -- 1 SoloPlayer
+SoloRound 1 -- 1 Type
+MandatorySoloRound 1 -- 1 SoloRound

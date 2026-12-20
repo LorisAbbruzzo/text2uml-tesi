@@ -1,0 +1,14 @@
+University
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SocialSecurityNumber String, Name String, Email String
+ResearchAssistant: Field String
+Lecturer
+Project: Name String, StartDate Date, EndDate Date
+Course: ID String, Name String, DurationHours Integer
+University 1..* -- 1..* Faculty
+Faculty 1..* -- 1..* Institute
+University 1..* -- 1..* Employee
+Institute 1..* -- 1..* ResearchAssistant
+ResearchAssistant 1..* -- 1..* Project
+ResearchAssistant 0..* -- 0..* Course

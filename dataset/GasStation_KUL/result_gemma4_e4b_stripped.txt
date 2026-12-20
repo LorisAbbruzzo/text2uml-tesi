@@ -1,0 +1,39 @@
+@startuml
+class GasStation{
+  String Name
+}
+class Pump{
+  String PumpID
+  String GasolineType
+  float CurrentGasolineLevel
+  float ReorderingLevel
+  float CriticalLevel
+}
+class Customer{
+  String CustomerID
+  String CustomerType
+}
+class RefuelTurn{
+  String TurnID
+  Date TurnDate
+  float Amount
+}
+class RefuelCard{
+  String CardNumber
+}
+class MonthlyInvoice{
+  String InvoiceID
+  Date InvoiceDate
+  float TotalAmount
+}
+
+GasStation "1..*" -- "1..*" Pump
+Pump "1" -- "1" RefuelTurn
+Customer "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" RefuelCard
+RefuelCard "1" -- "0..*" RefuelTurn
+Customer "1" -- "0..*" MonthlyInvoice
+MonthlyInvoice "1" -- "1..*" RefuelTurn
+Customer "1" -- "0..*" MonthlyInvoice
+
+@enduml

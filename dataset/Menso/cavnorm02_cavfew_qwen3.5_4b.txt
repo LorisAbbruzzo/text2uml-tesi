@@ -1,0 +1,13 @@
+BusLine: Name String, Category String
+Trajectory: Status String, ApprovalStatus String
+Bus: LineNumber Int
+MensoTicket: Price Double
+User: HomeAddress String, OfficeAddress String, WorkingHours String
+Invoice: Amount Double, Discount Double
+Payment
+Trajectory 1 -- 0..* Bus
+Trajectory 0..* -- 0..* Approval
+BusLine 1 -- 0..* Trajectory
+MensoTicket 1 -- 0..* User
+User 1 -- 0..* Invoice
+Invoice 1 -- 0..* Payment

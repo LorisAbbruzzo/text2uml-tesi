@@ -1,0 +1,14 @@
+Bus: lineNumber Integer
+Trajectory: approvalStatus ApprovalStatus
+Approval: status String
+Line: category Category
+MENSO: homeAddress String, officeAddress String, workingHours String
+Customer
+ApprovalStatus: Approved, Refused
+Category: Standard, Premium
+
+Bus 1..* -- 1..* Trajectory
+Trajectory 1..* -- 0..* Approval
+Line 1..* -- 1..* Trajectory
+MENSO 1..1 -- 1..* Customer
+Customer 1..* -- 0..* MENSO

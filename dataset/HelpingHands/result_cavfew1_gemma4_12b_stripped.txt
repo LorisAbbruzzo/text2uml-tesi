@@ -1,0 +1,69 @@
+@startuml
+
+class Resident {
+  Name : String
+  StreetAddress : String
+  PhoneNumber : String
+  Email : String
+  ItemDescription : String
+}
+class PickupRequest {
+  RequestDate : Date
+  RequestTime : Time
+  Status : String
+}
+class Vehicle {
+  LicensePlate : String
+  StorageCapacity : Double
+}
+class VolunteerDriver {
+  Name : String
+  AvailableDays : List<String>
+}
+class Route {
+  RouteID : Int
+}
+class Article {
+  RFIDTag : String
+  Category : String
+  QualityStatus : String
+}
+class FoodItem {
+  FoodType : String
+}
+class DistributionCenter {
+  CenterID : Int
+}
+class Employee {
+  Name : String
+}
+class Client {
+  Name : String
+  HomeAddress : String
+  NeededCategories : List<String>
+}
+
+Resident "1" -- "0..*" PickupRequest
+PickupRequest "1" -- "0..*" Article
+PickupRequest "1" -- "0..*" FoodItem
+Vehicle "1" -- "0..*" Route
+VolunteerDriver "1" -- "0..*" Route
+Route "1" -- "0..*" PickupRequest
+DistributionCenter "1" -- "0..*" Article
+DistributionCenter "1" -- "0..*" FoodItem
+Employee "1" -- "0..*" Article
+Employee "1" -- "0..*" Client
+Client "1" -- "0..*" Article
+Resident "1" -- "0..*" PickupRequest
+PickupRequest "1" -- "0..*" Article
+PickupRequest "1" -- "0..*" FoodItem
+Vehicle "1" -- "0..*" Route
+VolunteerDriver "1" -- "0..*" Route
+Route "1" -- "0..*" PickupRequest
+DistributionCenter "1" -- "0..*" Article
+DistributionCenter "1" -- "0..*" FoodItem
+Employee "1" -- "0..*" Article
+Employee "1" -- "0..*" Client
+Client "1" -- "0..*" Article
+
+@enduml

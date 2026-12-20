@@ -1,0 +1,18 @@
+CLASSES
+Trajectory: ApprovalStatus String
+Bus: LineNumber String
+Line
+MENSO: Category String
+Customer: HomeAddress String, OfficeAddress String, WorkingHours String
+Ticket: TicketType String
+Invoice
+Trip
+RELATIONS
+Trajectory 1..* -- 0..* Bus
+Line 1..* -- 0..* Trajectory
+Customer 1 -- 0..* MENSO
+Customer 1 -- 0..* Ticket
+Ticket 1 -- 0..* Trip
+Line 1 -- 0..* Invoice
+Trip 1 -- 0..* Invoice
+END

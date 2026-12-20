@@ -1,0 +1,11 @@
+Celebration: Name String, StartDateTime DateTime, EndDateTime DateTime, Occasion String, LocationName String, LocationAddress String
+Organizer: FirstName String, LastName String, Email String, PostalAddress String, PhoneNumber String, Password String
+Attendee: FirstName String, LastName String, Email String, Password String
+Location: Name String, Address String
+Task: Description String, IsApplicable Boolean, AssignedToAttendee Boolean
+EventChecklist: TaskName String, Status String (NeedsDone, Done, NotApplicable)
+
+Celebration 1..* -- 0..* Organizer
+Celebration 1..* -- 0..* Attendee
+Location 1..1 -- 0..* Celebration
+Task 1..* -- 0..* EventChecklist

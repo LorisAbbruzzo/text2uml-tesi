@@ -1,0 +1,13 @@
+RELATIONS
+Bus 1..* -- 1..* Line
+Line 1..* -- 1..* Trajectory
+Trajectory 1..1 -- 1..1 BusLine
+BusLine 1..1 -- 1..1 Company
+MENSO 1..* -- 1..* User
+Invoice 1..* -- 1..1 MENSO
+User 1..1 -- 1..* Invoice
+TicketMachine 1..* -- 1..* Trip
+Trip 1..1 -- 1 TicketMachine
+Trajectory 0..* -- 1..1 TownAuthority
+Company 1..1 -- 1..* Trajectory
+END

@@ -1,0 +1,13 @@
+Customer: Name String, Address Address, VATNumber String
+Product: Name String, Stock Integer
+Order: Customer CustomerRef, TotalPrice Decimal, PaymentStatus Enum(Paid, Unpaid), ShippedStatus Enum(Unshipped, PartiallyShipped, FullyShipped)
+OrderLine: Order OrderRef, Product ProductRef, Quantity Integer, Shipped Boolean
+Delivery: Order OrderRef, Status Enum(Packed, InTransit, Delivered), MissingItems Boolean, DamagedItems Boolean
+
+Customer 1..* Order
+Order 1..1 Customer
+Order 0..* OrderLine
+OrderLine 1..1 Product
+OrderLine 1..1 Order
+Order 0..* Delivery
+Delivery 1..1 Order

@@ -1,0 +1,37 @@
+House: Address String, BuildingMaterial String
+Basement: Name String, Size Double
+EarthBasement: Humidity Double
+ConcreteBasement
+SemiDetachedHouse: HasGarden Boolean, WindowCount Int
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: Hours Double, AgreedPrice Double
+
+House 0..1 -- 1..1 Basement
+Basement 1 -- 0..1 EarthBasement
+Basement 1 -- 0..1 ConcreteBasement
+House 0..* -- 0..* Company
+House 1 -- 0..* JobLog
+Company 1 -- 0..* JobLog
+SemiDetachedHouse ISA House
+SemiDetachedHouse 1 -- 0..2 Carport
+SemiDetachedHouse 1 -- 0..1 Garage
+House: Address String, BuildingMaterial String
+Basement: Name String, Size Double
+EarthBasement: Humidity Double
+ConcreteBasement
+SemiDetachedHouse: HasGarden Boolean, WindowCount Int
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: Hours Double, AgreedPrice Double
+House 0..1 -- 1..1 Basement
+Basement 1 -- 0..1 EarthBasement
+Basement 1 -- 0..1 ConcreteBasement
+House 0..* -- 0..* Company
+House 1 -- 0..* JobLog
+Company 1 -- 0..* JobLog
+SemiDetachedHouse ISA House
+SemiDetachedHouse 1 -- 0..2 Carport
+SemiDetachedHouse 1 -- 0..1 Garage

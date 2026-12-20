@@ -1,0 +1,20 @@
+CLASSES
+Song: Title String, Year Int, Length Int, Genre String
+Artist: Name String, DateOfBirth Date, WebsiteURL String
+User: ID Int, Name String, Address String
+RegularUser: Inherits User
+BusinessUser: Inherits User, VATNumber String
+Single: Inherits Song
+Hit: Inherits Song
+Album: TrackNumber Int
+Suggestion: Inherits Album
+RELATIONS
+Song 1 -- 1 BusinessUser
+Artist 1 -- 0..* Song
+User 0..* -- 0..* RegularUser
+User 0..* -- 0..* BusinessUser
+BusinessUser 1 -- 0..* Single
+BusinessUser 1 -- 0..* Hit
+Album 1 -- 0..* Hit
+Suggestion 1 -- 0..* Album
+END

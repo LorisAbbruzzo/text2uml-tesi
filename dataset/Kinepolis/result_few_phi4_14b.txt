@@ -1,0 +1,47 @@
+```plantuml
+@startuml
+
+class Cinema {
+    String Name
+    String Town
+}
+class Theatre {
+    String Name
+}
+class Movie {
+    String Title
+    String Director
+}
+class Show {
+    Date ShowDate
+    Time ShowTime
+}
+class Copy {
+    String Location
+}
+class Reservation {
+    String ReservationId
+    Date ReservationDate
+}
+class Ticket {
+    String TicketId
+    Boolean IsOnline
+}
+class Customer {
+    String Name
+    String Email
+}
+
+Cinema "1" -- "0..*" Theatre
+Cinema "1" -- "0..*" Copy
+Theatre "1" -- "0..*" Show
+Show "1" -- "0..*" Copy
+Show "1" -- "0..*" Reservation
+Show "1" -- "0..*" Ticket
+Reservation "1" -- "1" Customer
+Ticket "1" -- "0..1" Customer
+
+@enduml
+```
+
+This UML diagram represents the relationships and attributes based on the given specification text for Kinepolis cinemas. Each class is defined with relevant attributes, and relationships are established with appropriate cardinalities.

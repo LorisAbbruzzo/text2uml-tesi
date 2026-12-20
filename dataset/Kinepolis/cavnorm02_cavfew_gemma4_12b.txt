@@ -1,0 +1,25 @@
+Cinema: Name String
+Theatre: Name String
+Movie: Title String
+Copy: CopyID String
+Show: ShowID String, StartTime DateTime, Status String
+Reservation: ReservationID String, PaymentStatus String
+CreditCard: CardNumber String
+Ticket: TicketID String, SeatNumber String
+Offer: OfferID String
+Customer: Name String, Email String
+Website
+
+Cinema 1 -- 0..* Theatre
+Theatre 1 -- 0..* Show
+Cinema 1 -- 0..* Copy
+Copy 1 -- 0..* Theatre
+Show 1 -- 0..* Reservation
+Reservation 1 -- 0..1 CreditCard
+Reservation 1 -- 0..1 Customer
+Show 1 -- 0..* Offer
+Offer 1 -- 0..1 Customer
+Customer 1 -- 0..* Ticket
+Show 1 -- 0..* Ticket
+Copy 1 -- 0..* Show
+Cinema 1 -- 0..* Website

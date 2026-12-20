@@ -1,0 +1,12 @@
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String
+BusinessAccount: CompanyName String, MonthlyFee Float
+PersonalAccount: FriendList List<User>
+Page: PageName String, VisitCount Integer
+AdvertisementPage: BounceRate Float, ClickThroughRate Float, ConversionRate Float
+
+User 1..1 -- 1..1 Account
+Account 1..1 -- 0..* Page
+BusinessAccount ISA Account
+PersonalAccount ISA Account
+AdvertisementPage ISA Page

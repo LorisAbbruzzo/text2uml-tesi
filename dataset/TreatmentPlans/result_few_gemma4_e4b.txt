@@ -1,0 +1,40 @@
+@startuml
+
+class Hospital {
+    String Name
+    Boolean HasPermission
+}
+class ExaminationType {
+    String Name
+}
+class Examination {
+    String Name
+}
+class TreatmentPlan {
+    String ProblemType
+}
+class Patient {
+    String Name
+}
+class Doctor {
+    String Name
+}
+class Diagnosis {
+    String ProblemType
+}
+class ActualTreatment {
+    String Description
+}
+
+Hospital "1" -- "0..*" ExaminationType
+ExaminationType "1" -- "0..*" Examination
+Hospital "1" -- "0..*" Examination
+TreatmentPlan "1" -- "0..*" ExaminationType
+Patient "1" -- "0..*" Doctor
+Doctor "1" -- "0..*" Diagnosis
+Diagnosis "1" -- "1" Patient
+TreatmentPlan "1" -- "0..*" Diagnosis
+Doctor "1" -- "0..*" ActualTreatment
+ActualTreatment "1" -- "0..*" Examination
+
+@enduml

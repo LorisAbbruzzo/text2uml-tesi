@@ -1,0 +1,72 @@
+```plantuml
+@startuml
+
+class Employee {
+    String Name
+    String SocialSecurityNumber
+}
+
+class Driver extends Employee {}
+
+class Planner extends Employee {
+    String Username
+    String Password
+}
+
+class AdministrativeStaff extends Employee {
+    String Username
+    String Password
+    String FieldOfActivity
+}
+
+class Customer {
+    String Name
+    String BillingAddress
+}
+
+class Vehicle {
+    String LicensePlateNumber
+    Double Mileage
+}
+
+class RefrigeratedTruck extends Vehicle {}
+
+class SmallVan extends Vehicle {}
+
+class LoadingPlatform extends Vehicle {}
+
+class BoxTruck extends Vehicle {}
+
+class RepairShop {
+    String Name
+    String Address
+}
+
+class Order {
+    String Comment
+    Date StartTime
+    Date EndTime
+}
+
+class OrderAssignment {
+    Planner Planner
+    Driver Driver
+    Vehicle Vehicle
+}
+
+Customer "1" -- "0..*" Order
+Order "1" -- "1" OrderAssignment
+OrderAssignment "1" -- "1" Driver
+OrderAssignment "1" -- "1" Vehicle
+OrderAssignment "1" -- "1" Planner
+Order "1" -- "1" Customer
+Order "1" -- "1" AdministrativeStaff
+Order "1" -- "1" PartnerCompany
+Order "1" -- "1" RepairShop
+Employee "1" -- "1" RepairShop
+Vehicle "1" -- "0..*" RepairShop
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for the transport company's computerized solution. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

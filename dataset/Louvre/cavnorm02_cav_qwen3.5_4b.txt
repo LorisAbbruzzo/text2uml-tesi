@@ -1,0 +1,14 @@
+Museum: Name String, Location Location
+Location: Name String
+Exhibition: Name String, Coordinator Employee, OpeningDate Date
+DesiredItem: Name String, SourceCollector Collector
+Employee: Name String, Role String
+Collector: Name String
+
+Museum 1..1 -- 1..* Location
+Location 1..1 -- 1..* Exhibition
+Exhibition 1..1 -- 1..* DesiredItem
+DesiredItem 1..1 -- 1..* Piece
+Piece 1..1 -- 1..* Collector
+Employee 1..1 -- 0..1 Coach
+Collector 1..1 -- 0..* Piece

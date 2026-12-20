@@ -1,0 +1,19 @@
+CLASSES
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SocialSecurityNumber String, Name String, Email String
+ResearchAssistant: FieldOfResearch String
+Project: Name String, StartDate Date, EndDate Date
+Course: ID String, Name String, WeeklyDuration Hours
+Lecturer
+abstract Employee
+RELATIONS
+Faculty 1..* -- 1..* Institute
+Institute 0..* -- 0..* ResearchAssistant
+Employee 0..* -- 0..* ResearchAssistant
+ResearchAssistant 1..* -- 0..* Project
+ResearchAssistant 0..* -- 0..* Course
+Course 1..1 -- 1..* Lecturer
+Lecturer ISA Employee
+ResearchAssistant ISA Employee
+END

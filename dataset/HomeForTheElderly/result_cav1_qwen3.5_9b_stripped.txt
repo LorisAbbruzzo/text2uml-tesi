@@ -1,0 +1,66 @@
+@startuml
+
+class Home {
+  Name : String
+}
+class Department {
+  Name : String
+}
+class Room {
+  RoomNumber : String
+}
+class Bed {
+  BedNumber : String
+  CategoryID : String
+}
+class Category {
+  Price : Float
+  Type : String
+}
+class Inhabitant {
+  ID : String
+  RegistrationDate : Date
+  WaitingListPosition : Integer
+  Status : String
+}
+class Stay {
+  StayID : String
+  StartDate : Date
+  EndDate : Date
+  InvoicedAmount : Float
+  PaidAmount : Float
+  Discount : Float
+}
+class Invoice {
+  InvoiceID : String
+  Amount : Float
+  Status : String
+  CreatedDate : Date
+}
+class Payment {
+  PaymentID : String
+  Amount : Float
+  ReceivedDate : Date
+}
+class CreditNote {
+  CreditNoteID : String
+  Amount : Float
+  CreatedDate : Date
+}
+abstract class Proposal {
+  ProposalID : String
+  Status : String
+  Validated : Boolean
+}
+
+Home "1" -- "0..*" Department
+Department "1" -- "0..*" Room
+Room "1" -- "0..*" Bed
+Bed "1" -- "1" Category
+Inhabitant "1" -- "0..*" Stay
+Stay "1" -- "0..*" Invoice
+Invoice "1" -- "0..*" Payment
+Category "1" -- "0..*" Proposal
+Inhabitant "1" -- "0..*" Proposal
+
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+
+class Aircraft {
+  Model : String
+  Price : Decimal
+  Options : List<String>
+  DeliveryDate : Date
+}
+class SalesAgreement {
+  ContractID : String
+  CustomerName : String
+  Status : String
+}
+class Contract {
+  ContractID : String
+  LegalAspects : String
+  DeliveryConditions : String
+  AssignedSalesperson : Employee
+}
+class Acquisition {
+  AcquisitionID : String
+  ChosenModel : Aircraft
+  NegotiatedPrice : Decimal
+  Customizations : List<String>
+  DeliveryDate : Date
+}
+class AirlineCompany {
+  CompanyName : String
+  ParentAirline : AirlineCompany
+}
+class Employee {
+  Name : String
+  Role : String
+}
+
+Aircraft "1..1" -- "0..*" SalesAgreement
+SalesAgreement "1..1" -- "1..*" Contract
+Contract "1..1" -- "1..*" Acquisition
+Contract "1..1" -- "1..*" Employee
+AirlineCompany "0..1" -- "1..*" AirlineCompany
+
+@enduml

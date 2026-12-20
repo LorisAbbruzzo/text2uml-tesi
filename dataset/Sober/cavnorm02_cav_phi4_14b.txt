@@ -1,0 +1,21 @@
+Sober: Name String
+Car: RegistrationNumber String, Owner String
+RideHailing: PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, RideDuration Int, Distance Float, NumberOfPassengers Int, Fee Float, RequestType String, LeadCustomerName String
+RideSharing: PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, RideDuration Int, Distance Float, NumberOfCustomers Int, CustomerNames String, NegotiatedFee Float
+Accident: AccidentDate DateTime, Location String, DamageAmount Float
+
+Sober 1..1 -- 1..* Car
+Car 1..1 -- 1..1 Sober
+RideHailing 0..* -- 1..1 Sober
+RideSharing 0..* -- 1..1 Sober
+Car 1..1 -- 0..* Accident
+
+RideHailing ISA RideService
+RideSharing ISA RideService
+
+RideService
+RideHailing: PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, RideDuration Int, Distance Float, NumberOfPassengers Int, Fee Float, RequestType String, LeadCustomerName String
+RideSharing: PickupTime DateTime, DropOffTime DateTime, PickupLocation String, DropOffLocation String, RideDuration Int, Distance Float, NumberOfCustomers Int, CustomerNames String, NegotiatedFee Float
+
+RideHailing
+RideSharing

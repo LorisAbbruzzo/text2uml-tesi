@@ -1,0 +1,23 @@
+House: Address String, BuildingMaterial Material
+Basement: Size Float, Name String
+EarthBasement: Humidity Float
+ConcreteBasement: Name String
+SemiDetachedHouse: HasGarden Boolean, WindowCount Integer
+Carport: IsDouble Boolean, HasFlatRoof Boolean
+Garage: HasAutomaticDoor Boolean
+Company: Name String, Address String
+JobLog: Hours Float, Price Float
+Material: Wood, Brick, Concrete
+enum Material: Wood, Brick, Concrete
+
+House 0..1 -- 0..1 Basement
+House 0..* -- 0..* Company
+House 1..1 -- 0..* JobLog
+JobLog 0..* -- 0..* Company
+
+EarthBasement ISA Basement
+ConcreteBasement ISA Basement
+SemiDetachedHouse ISA House
+
+SemiDetachedHouse 1..1 -- 0..2 Carport
+SemiDetachedHouse 1..1 -- 0..1 Garage

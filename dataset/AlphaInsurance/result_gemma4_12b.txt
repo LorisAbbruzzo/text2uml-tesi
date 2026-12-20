@@ -1,0 +1,28 @@
+@startuml
+
+class InsuranceCompany { String Name }
+class Customer { String Name, String ContactInfo, String AccountNumber }
+class Broker { String Name, String RegistrationNumber }
+class InsurancePolicy { String PolicyType, String CoverageDetails }
+class Contract { Date SigningDate, String BillingCycle, Double Price }
+class Offer { String OfferDetails, String DeliveryMethod }
+class ClaimCase { String CaseID, String Description, Date DateOpened }
+class Estimator { String Name, String ExpertiseArea }
+class EstimatorReport { Date ReportDate, String Findings }
+class CompensationDecision { Double TotalAmount, Double EligibleAmount, Date PaymentDate }
+
+InsuranceCompany "1..1" -- "0..*" Customer
+InsuranceCompany "1..1" -- "0..*" Broker
+Broker "1..1" -- "0..*" Customer
+Customer "1..1" -- "0..*" InsurancePolicy
+Customer "1..1" -- "0..*" Contract
+Customer "1..1" -- "0..*" Offer
+Contract "1..1" -- "0..*" InsurancePolicy
+Offer "0..1" -- "0..1" Contract
+Contract "1..1" -- "0..*" ClaimCase
+ClaimCase "1..1" -- "0..*" EstimatorReport
+Estimator "1..1" -- "0..*" EstimatorReport
+ClaimCase "1..1" -- "0..1" CompensationDecision
+CompensationDecision "1..1" -- "1..1" Customer
+
+@enduml

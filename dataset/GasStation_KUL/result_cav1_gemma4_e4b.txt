@@ -1,0 +1,26 @@
+@startuml
+
+class GasStation
+class Pump
+class Customer
+class RefuelTurn
+class CreditCard
+class RefuelCard
+class MonthlyInvoice
+class GasolineType
+enum PaymentMethod {
+  Cash
+  CreditCard
+  RefuelCard
+}
+
+GasStation "1..*" -- "1..*" Pump
+Pump "1..1" -- "1..*" GasolineType
+Customer "1..*" -- "0..*" RefuelTurn
+RefuelTurn "1..1" -- "1..*" MonthlyInvoice
+Customer "1..1" -- "0..*" RefuelCard
+RefuelCard "1..1" -- "0..*" RefuelTurn
+MonthlyInvoice "1..1" -- "1..*" RefuelTurn
+GasStation "1..1" -- "0..*" Pump
+
+@enduml

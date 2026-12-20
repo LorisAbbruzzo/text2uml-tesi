@@ -1,0 +1,24 @@
+Sober
+TaxiService
+RideHailing: TimeOfPickup DateTime, TimeOfDropoff DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Float, NumberOfPassengers Int, Fee Float, TypeOfRequest String, LeadCustomerName String, LeadCustomerNumber Int
+RideSharing: TimeOfPickup DateTime, TimeOfDropoff DateTime, PickupLocation String, DropoffLocation String, RideDuration Int, Distance Float, CustomerNames List<String>, NegotiatedFee Float
+Car: OwnerName String, OwnerNumber Int
+Accident: AccidentDate DateTime, Location String, DamageAmount Float
+SelfDrivingCar
+User
+App
+ImageRecognitionSystem
+
+Sober 1..1 -- 1..* TaxiService
+TaxiService ISA RideHailing
+TaxiService ISA RideSharing
+RideHailing 1..1 -- 1..* Car
+RideSharing 1..1 -- 1..* Car
+Car 1..1 -- 1..* OwnerName
+Car 1..1 -- 1..* OwnerNumber
+Car 1..1 -- 1..* Accident
+SelfDrivingCar ISA Car
+User 0..* -- 1..* RideHailing
+User 0..* -- 1..* RideSharing
+App 1..1 -- 1..* RideHailing
+ImageRecognitionSystem 1..1 -- 1..* RideHailing

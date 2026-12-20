@@ -1,0 +1,41 @@
+Hospital: Name String
+
+Doctor: Name String
+
+Patient: Name String
+
+Problem: Description String
+
+ExaminationType: Name String
+
+Examination: Name String, Type ExaminationType
+
+TreatmentPlan: Description String
+
+Treatment: Description String
+
+Hospital 1..* -- 0..* ExaminationType
+
+ExaminationType 1..1 -- 1 Examination
+
+Doctor 1..* -- 1..* Hospital
+
+Patient 1..* -- 1..* Hospital
+
+Problem 1..* -- 1..* TreatmentPlan
+
+TreatmentPlan 1..* -- 1..* ExaminationType
+
+Doctor 1..* -- 1..* Treatment
+
+Treatment 1..* -- 1..* Examination
+
+Treatment 1..* -- 1..* MedicalAction
+
+MedicalAction: Description String
+
+Examination 0..1 -- 1 Hospital
+
+TreatmentPlan 1..* -- 1..* Problem
+
+Treatment 1..* -- 1..* Problem

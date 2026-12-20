@@ -1,0 +1,18 @@
+User: Username String, Password String
+GameAdmin: GameName String, HallOfFame List<String>
+Block: Color String, Points Int
+Level: LevelNumber Int, IsRandom Boolean, BlockArrangement List<Block>, SpeedMin Double, SpeedFactor Double, PaddleMaxLength Double, PaddleMinLength Double
+Game: PublishedBy User, Levels List<Level>, Score Int
+Player: Lives Int, TotalScore Int
+RefuelTurn: RefuelTurnNumber Int
+CashTurn
+User 1 -- 0..* GameAdmin
+User 1 -- 0..* Player
+GameAdmin 1 -- 0..* Block
+GameAdmin 1 -- 0..* Level
+Level 1 -- 0..* Block
+Game 1 -- 0..* Level
+Game 1 -- 0..* Player
+Player 1 -- 0..* Game
+User 0..* -- 0..1 GameAdmin
+User 0..* -- 0..1 Player

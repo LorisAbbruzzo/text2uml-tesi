@@ -1,0 +1,52 @@
+@startuml
+
+class GameDesigner {
+  Name : String
+}
+class TileOGame {
+  BoardLayout : String
+  HiddenTile : Position
+  StartPositions : List<Position>
+  ActionTiles : List<Position>
+}
+class Board {
+  TileCount : Int
+  ConnectionCount : Int
+}
+class Tile {
+  Color : String
+  IsHidden : Boolean
+  IsAction : Boolean
+  Position : Position
+}
+class ConnectionPiece {
+  Type : String
+}
+class Player {
+  PlayerNumber : Int
+  CurrentTile : Position
+  PlayingPieceColor : String
+}
+class Deck {
+  CardCount : Int
+}
+class ActionCard {
+  Instruction : String
+}
+class DieRoll {
+  Value : Int
+}
+
+GameDesigner "1" -- "0..*" TileOGame
+TileOGame "1" -- "0..*" Board
+Board "1" -- "0..*" Tile
+Tile "0..1" -- "0..*" ConnectionPiece
+TileOGame "1" -- "0..*" Player
+Player "1" -- "0..*" DieRoll
+DieRoll "1" -- "0..*" TileOGame
+TileOGame "1" -- "0..*" Deck
+Deck "1" -- "0..*" ActionCard
+ActionCard "1" -- "0..*" TileOGame
+Tile "0..*" -- "0..1" ConnectionPiece
+
+@enduml

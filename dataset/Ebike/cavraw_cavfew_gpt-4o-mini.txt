@@ -1,0 +1,16 @@
+EBike: 
+Frame: Material String
+DriveSystem: 
+Motor: 
+Battery: StoredEnergy Double
+Controller: State String, NextInspectionDate Date
+BasicController: 
+AdvancedController: 
+
+EBike 1 -- 1..1 Frame
+EBike 1 -- 1..1 DriveSystem
+EBike 1 -- 0..1 Battery
+DriveSystem 1 -- 1..1 Motor
+EBike 1 -- 1..1 Controller
+Controller 1 -- 0..1 BasicController
+Controller 1 -- 0..1 AdvancedController

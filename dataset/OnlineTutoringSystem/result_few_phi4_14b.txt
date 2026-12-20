@@ -1,0 +1,43 @@
+```plantuml
+@startuml
+
+class Student {
+    String Name
+    String Email
+}
+class Tutor {
+    String Name
+    String Email
+    String BankAccount
+}
+class Subject {
+    String Name
+}
+class TutoringOffer {
+    String LevelOfExpertise
+    Double HourlyPrice
+    String Availability
+}
+class TutoringSession {
+    Date TargetDate
+    Time TargetTime
+    Boolean Confirmed
+}
+class Payment {
+    String Method
+}
+class TutoringAward {
+    String Month
+}
+
+Student "1" -- "0..*" TutoringSession
+Tutor "1" -- "0..*" TutoringOffer
+TutoringOffer "1" -- "1" Subject
+TutoringSession "1" -- "1" TutoringOffer
+TutoringSession "1" -- "0..*" Payment
+Tutor "1" -- "0..*" TutoringAward
+
+@enduml
+```
+
+This UML diagram represents the relationships and attributes described in the specification text for the OTS system. It includes classes for students, tutors, subjects, tutoring offers, tutoring sessions, payments, and awards, with appropriate relationships and multiplicities.

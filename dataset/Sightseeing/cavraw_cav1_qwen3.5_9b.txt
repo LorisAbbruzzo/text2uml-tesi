@@ -1,0 +1,15 @@
+CLASSES
+City: Name String, Inhabitants Integer
+Attraction: Name String, Address String
+GuidedTour: Duration Integer, NumberOfVisitors Integer, DiscountAmount Money
+Visitor: Name String
+Guide: Name String
+enum DiscountType: Standard, Special
+RELATIONS
+City 1..1 -- 1..* Attraction
+Attraction 1..1 -- 0..* GuidedTour
+GuidedTour 1..1 -- 0..20 Visitor
+GuidedTour 1..1 -- 0..1 Guide
+Visitor 1..1 -- 0..* GuidedTour
+Guide 1..1 -- 0..* GuidedTour
+END

@@ -1,0 +1,21 @@
+Game: Players List<Player>, Deck Deck, ScoringTable ScoringTable
+Player: ID String
+Deck: Cards List<Card>
+Card: ID String, Suit String, ComparisonMethod ComparisonMethod
+ScoringTable: Rounds List<Round>
+Round: ID String, WinningPlayers List<Player>, PointValue Integer, Type String
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+Solo: Type String
+Player ISA Player
+
+Game 1..1 -- 4 JackRound
+Game 1..1 -- 1..* Round
+Game 1..1 -- 1..1 Deck
+Game 1..1 -- 1..1 ScoringTable
+Deck 1..1 -- 0..48 Card
+Round 1..1 -- 1..* Player
+Round 1..1 -- 1..1 SoloRound
+SoloRound 1..1 -- 1..1 Solo
+SoloRound 1..1 -- 1..1 Player

@@ -1,0 +1,30 @@
+@startuml
+
+class ResearchGroup {
+  Name : String
+}
+class Department {
+  Name : String
+}
+class Researcher {
+  Name : String
+}
+class Project {
+  Name : String
+}
+class WorkPackage {
+  Name : String
+  WPLeaderGroup : ResearchGroup
+}
+class TeamMemberAssignment {
+  Date : Date
+}
+
+Department "1" -- "0..*" ResearchGroup
+ResearchGroup "1" -- "0..*" Researcher
+Project "1" -- "0..*" WorkPackage
+WorkPackage "1" -- "0..*" TeamMemberAssignment
+Researcher "1" -- "0..*" TeamMemberAssignment
+ResearchGroup "1" -- "0..*" WorkPackage
+
+@enduml

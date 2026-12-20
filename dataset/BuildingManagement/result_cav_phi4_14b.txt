@@ -1,0 +1,67 @@
+@startuml
+
+class WebPortal {
+  VersionNumber : String
+  URL : String
+}
+class Building {
+  ID : String
+  Name : String
+  EnergyClass : String
+  Address : String
+  YearOfConstruction : Integer
+  Owner : User
+}
+class User {
+  UserName : String
+  Email : String
+  Password : String
+}
+class Entry {
+  Name : String
+  Content : String
+  Unit : String
+  IsPublic : Boolean
+}
+class Image {
+  FileName : String
+}
+class UseCase {
+  RegisterUser
+  CheckUserName
+  SendConfirmationEmail
+  SetupUserAccount
+  ActivateUser
+  CreateBuilding
+  ManageEntries
+  CommentOnBuilding
+  SearchBuildings
+  SetupUserAccounts
+  DeleteComments
+}
+class Actor {
+  Visitor
+  System
+  Administrator
+  User
+}
+
+WebPortal "1..1" -- "0..*" Building
+Building "1..1" -- "1..1" User
+Building "1..1" -- "0..*" Entry
+Entry "0..1" -- "1..1" Building
+User "0..1" -- "1..*" Building
+Image "1..*" -- "1..1" Building
+RegisterUser "1..1" -- "1..1" Visitor
+CheckUserName "1..1" -- "1..1" System
+SendConfirmationEmail "1..1" -- "1..1" System
+SetupUserAccount "1..1" -- "1..1" Administrator
+ActivateUser "1..1" -- "1..1" System
+CreateBuilding "1..1" -- "1..1" User
+ManageEntries "1..1" -- "1..1" User
+CommentOnBuilding "1..1" -- "1..1" User
+SearchBuildings "1..1" -- "1..1" Visitor
+SetupUserAccounts "1..1" -- "1..1" Administrator
+DeleteComments "1..1" -- "1..1" Administrator
+
+@enduml

@@ -1,0 +1,61 @@
+```plantuml
+@startuml
+
+class Traveller {
+    String Name
+    String BillingInformation
+    String CompanyName
+    String CompanyAddress
+    String TravelPreferences
+}
+
+class Booking {
+    String UniqueIdentifier
+    String Status
+    Date ArrivalDate
+    Date DepartureDate
+    Int NumberOfRooms
+    String RoomType
+    Int HotelRating
+    Double Budget
+    String PaymentType
+    Date CancellationDeadline
+}
+
+class Hotel {
+    String Name
+    String Address
+    Int Rating
+    String HotelChain
+}
+
+class SpecialOffer {
+    String OfferDetails
+}
+
+class CreditCard {
+    String CardNumber
+    String ExpiryDate
+    String CVV
+}
+
+class BookingConfirmation {
+    Date ConfirmationDate
+}
+
+class ReliabilityRating {
+    Double RatingValue
+}
+
+Traveller "1" -- "0..*" Booking
+Booking "1" -- "0..*" CreditCard
+Booking "1" -- "1" Hotel
+Booking "1" -- "0..1" BookingConfirmation
+Booking "1" -- "0..1" ReliabilityRating
+Hotel "1" -- "0..*" Booking
+Hotel "0..*" -- "0..*" SpecialOffer
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for the HBMS system. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

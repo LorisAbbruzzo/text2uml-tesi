@@ -1,0 +1,35 @@
+@startuml
+
+class Employee{ String Name, String SocialSecurityNumber }
+class CreativeEmployee{ }
+class Director{ String AssistantName }
+class Actor{ String Education }
+class Technician{ String FieldOfActivity }
+class FilmSet{ String Location }
+class Film{ String Title, Integer YearOfRelease }
+class Genre{ String Name }
+class Screenwriter{ String Name, Film MostSuccessfulFilm }
+class Screenplay{ String Title, String Version, Date Date, Integer NumberOfScenes, String Plot }
+class Novel{ String Title, String Author }
+
+Employee <|-- CreativeEmployee
+CreativeEmployee <|-- Director
+CreativeEmployee <|-- Actor
+Employee <|-- Technician
+
+Employee "1..*" -- "0..*" FilmSet : works on
+FilmSet "0..*" -- "0..*" Film : used for
+Film "1..*" -- "1" Genre : assigned to
+Screenwriter "1" -- "0..*" Screenplay : creates
+Screenplay "1" -- "1" Screenwriter : comes from
+Screenplay "0..*" -- "1" Novel : based on
+Film "1" -- "1" Screenplay : based on
+Actor "1..*" -- "0..*" Screenplay : prepares for role
+Director "1" -- "0..*" Film : implements
+
+Actor "0..*" -- "0..*" OscarWinner
+Director "0..*" -- "0..*" OscarWinner
+
+OscarWinner{ Boolean HasOscar }
+
+@enduml

@@ -1,0 +1,15 @@
+CLASSES
+Customer: Address String, VATNumber String
+Product: Name String, CurrentStock Int
+Order: IsPaid Bool, IsShipped Bool, PaidDate Date, ShippedDate Date
+OrderLine: Quantity Int
+Delivery: Status String
+Warehouse: Address String
+RELATIONS
+Customer 1..1 -- 0..* Order
+Order 1..* -- 1..* OrderLine
+OrderLine 1..1 -- 1..1 Product
+Order 1..* -- 0..* Delivery
+Customer 1..1 -- 0..* Warehouse
+Delivery 1..* -- 0..* OrderLine
+END

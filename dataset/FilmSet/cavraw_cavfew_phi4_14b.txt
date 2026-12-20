@@ -1,0 +1,49 @@
+Here is the UML class diagram notation based on the provided specification text:
+
+```plaintext
+Employee: Name String, SocialSecurityNumber String
+Director: AssistantName String
+Actor: Education String
+Technician: FieldOfActivity String
+FilmSet: Location String
+Film: Title String, YearOfRelease Int, Genre String
+Screenwriter: Name String, MostSuccessfulFilm String
+Screenplay: Title String, Version String, Date Date, NumberOfScenes Int, Plot String
+Novel: Title String, Author String
+Concept
+FilmSet 1 -- 0..* Film
+Film 1 -- 1 Screenplay
+Screenplay 1 -- 0..* Actor
+Director ISA Employee
+Actor ISA Employee
+Technician ISA Employee
+Film ISA Screenplay
+Screenplay 0..1 -- 1..* Novel
+Screenplay 0..1 -- 1..* Concept
+```
+
+### Explanation:
+
+1. **Classes and Attributes:**
+   - `Employee` with attributes `Name` and `SocialSecurityNumber`.
+   - `Director` inherits from `Employee` and has an additional attribute `AssistantName`.
+   - `Actor` inherits from `Employee` and has an additional attribute `Education`.
+   - `Technician` inherits from `Employee` and has an additional attribute `FieldOfActivity`.
+   - `FilmSet` with attribute `Location`.
+   - `Film` with attributes `Title`, `YearOfRelease`, and `Genre`.
+   - `Screenwriter` with attributes `Name` and `MostSuccessfulFilm`.
+   - `Screenplay` with attributes `Title`, `Version`, `Date`, `NumberOfScenes`, and `Plot`.
+   - `Novel` with attributes `Title` and `Author`.
+   - `Concept` as an abstract class.
+
+2. **Relationships:**
+   - `FilmSet` can be used for multiple `Film` and vice versa.
+   - Each `Film` is based on exactly one `Screenplay`.
+   - A `Screenplay` can involve multiple `Actor`s.
+   - A `Screenplay` can be based on either a `Novel` or a `Concept`.
+
+3. **Inheritance:**
+   - `Director`, `Actor`, and `Technician` inherit from `Employee`.
+   - `Film` inherits from `Screenplay`.
+
+This notation captures the relationships and attributes as described in the specification text.

@@ -1,0 +1,15 @@
+User: UserID String, Name String, Birthday Date, Address String, LinkedInAccount String
+BusinessOwner: UserID String, Name String, LinkedInAccount String
+PizzaRestaurant: ID String, ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: ID String, Name String, CrustStructure String, Price Double
+Order: OrderID String, DatePlaced DateTime, LatestDeliveryTime DateTime, NumberOfPeople Integer
+EntertainmentOrder: OrderID String, EntertainmentType String, Duration Integer
+Entertainer: UserID String, StageName String, Bio String, PricePer30Minutes Double
+Availability: ID String, DayOfWeek String
+User 1..* -- 0..1 BusinessOwner
+BusinessOwner 1..1 -- 0..* PizzaRestaurant
+PizzaRestaurant 1..1 -- 0..* Pizza
+User 1..* -- 0..* Order
+Order 1..1 -- 0..1 EntertainmentOrder
+EntertainmentOrder 1..1 -- 1..1 Entertainer
+Entertainer 1..* -- 0..* Availability

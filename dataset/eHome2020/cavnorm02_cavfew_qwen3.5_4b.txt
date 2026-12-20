@@ -1,0 +1,11 @@
+Apartment: Address String
+SensorController: Username String, Password String
+Sensor: VendorId String, Description String, Unit String, MinValue Double, MaxValue Double
+Room: Description String
+EnergyValue: Timestamp Date, Value Double
+AlertMessage: EmailAddress String
+
+Sensor 1 -- 0..* EnergyValue
+Apartment 1 -- 0..* Room
+Sensor 1 -- 0..* Apartment
+SensorController 1 -- 0..* AlertMessage

@@ -1,0 +1,93 @@
+@startuml
+
+class Game {
+  ID : String
+}
+class Player {
+  ID : String
+}
+class Deck {
+  ID : String
+  NumberOfCards : Integer
+}
+class Card {
+  ID : String
+  Suit : String
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+}
+class WinningPlayer {
+  ID : String
+}
+class PointValue {
+  Integer
+}
+class JackRound {
+  ID : String
+}
+class SoloRound {
+  ID : String
+}
+class MandatorySoloRound {
+  ID : String
+}
+class SoloType {
+  String
+}
+class SoloPlayer {
+  ID : String
+}
+class Object {
+  ID : String
+}
+enum Suit {
+  Diamonds
+  Hearts
+  Spades
+  Clubs
+}
+enum ComparisonResult {
+  Lower
+  Equal
+  Higher
+}
+
+Game "1..1" -- "4..4" Player
+Game "1..1" -- "1..1" Deck
+Game "1..1" -- "1..*" ScoringTable
+Deck "1..1" -- "1..48" Card
+ScoringTable "1..1" -- "0..*" Round
+Round "1..1" -- "1..*" WinningPlayer
+Round "1..1" -- "1" JackRound
+Round "1..1" -- "1" SoloRound
+SoloRound "1..1" -- "1" MandatorySoloRound
+SoloRound "1..1" -- "1" SoloType
+SoloRound "1..1" -- "1" SoloPlayer
+Object <|-- Card
+Object <|-- Player
+Object <|-- Deck
+Object <|-- ScoringTable
+Object <|-- Round
+Round <|-- JackRound
+Round <|-- SoloRound
+SoloRound <|-- MandatorySoloRound
+Object <|-- SoloType
+Player <|-- SoloPlayer
+Card "1..1" -- "1" ComparisonResult
+Player "1..1" -- "1..1" Game
+Deck "1..1" -- "1..1" Game
+ScoringTable "1..1" -- "1..1" Game
+Round "1..1" -- "1..1" ScoringTable
+JackRound "1..1" -- "1..1" Round
+SoloRound "1..1" -- "1..1" Round
+MandatorySoloRound "1..1" -- "1..1" SoloRound
+SoloType "1..1" -- "1..1" SoloRound
+SoloPlayer "1..1" -- "1..1" SoloRound
+WinningPlayer "1..1" -- "1..1" Round
+PointValue "1..1" -- "1..1" Round
+
+@enduml

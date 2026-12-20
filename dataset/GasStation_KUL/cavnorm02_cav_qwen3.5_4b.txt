@@ -1,0 +1,14 @@
+GasStation: Name String, Location String
+Customer: Name String, CreditCard Boolean, FuelCard Boolean
+RefuelTurn: Amount Double, Date Date
+Invoice: TotalAmount Double, Status String
+Pump: Type String, CurrentLevel Double, ReorderLevel Double, CriticalLevel Double
+Nozzle: PumpID Integer, RefuelingActive Boolean
+
+GasStation -- 1..* Customer
+Customer -- 0..* RefuelTurn
+RefuelTurn -- 1..1 Invoice
+Invoice -- 1..1 Customer
+GasStation -- 1..* Pump
+Pump -- 1..* Nozzle
+Nozzle -- 1..1 Pump

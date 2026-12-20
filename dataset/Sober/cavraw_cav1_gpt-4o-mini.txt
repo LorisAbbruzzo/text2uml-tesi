@@ -1,0 +1,15 @@
+CLASSES
+TaxiCompany: Name String
+SelfDrivingCab: LicensePlate String, Owner String
+RideHailService: PickUpTime Date, DropOffTime Date, PickUpLocation String, DropOffLocation String, RideDuration Duration, Distance Float, NumberOfPassengers Integer, Fee Float, RequestType String, LeadCustomerName String
+RideShareService: PickUpTime Date, DropOffTime Date, PickUpLocation String, DropOffLocation String, RideDuration Duration, Distance Float, NegotiatedFee Float
+Customer: Name String
+Accident: AccidentDate Date, Location String, DamageAmount Float
+RELATIONS
+TaxiCompany 1..1 -- 1..* SelfDrivingCab
+TaxiCompany 1..1 -- 0..* RideHailService
+TaxiCompany 1..1 -- 0..* RideShareService
+RideHailService 1..1 -- 0..* Customer
+RideShareService 1..1 -- 0..* Customer
+SelfDrivingCab 1..1 -- 0..* Accident
+END

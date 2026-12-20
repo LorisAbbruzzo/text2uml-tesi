@@ -1,0 +1,54 @@
+@startuml
+
+class Cinema {
+  Name : String
+}
+class Theatre {
+  Name : String
+}
+class Movie {
+  Title : String
+}
+class Copy {
+  CopyID : String
+}
+class Show {
+  ShowID : String
+  StartTime : DateTime
+  Status : String
+}
+class Reservation {
+  ReservationID : String
+  PaymentStatus : String
+}
+class CreditCard {
+  CardNumber : String
+}
+class Ticket {
+  TicketID : String
+  SeatNumber : String
+}
+class Offer {
+  OfferID : String
+}
+class Customer {
+  Name : String
+  Email : String
+}
+class Website
+
+Cinema "1" -- "0..*" Theatre
+Theatre "1" -- "0..*" Show
+Cinema "1" -- "0..*" Copy
+Copy "1" -- "0..*" Theatre
+Show "1" -- "0..*" Reservation
+Reservation "1" -- "0..1" CreditCard
+Reservation "1" -- "0..1" Customer
+Show "1" -- "0..*" Offer
+Offer "1" -- "0..1" Customer
+Customer "1" -- "0..*" Ticket
+Show "1" -- "0..*" Ticket
+Copy "1" -- "0..*" Show
+Cinema "1" -- "0..*" Website
+
+@enduml

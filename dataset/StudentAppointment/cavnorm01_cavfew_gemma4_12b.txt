@@ -1,0 +1,11 @@
+Student: Name String
+Course: CourseCode String
+TeachingAssistant: Name String
+Appointment: AppointmentID Int
+
+Student 0..* -- 0..* Course
+TeachingAssistant 0..* -- 0..* Course
+Student 0..* -- 0..* Appointment
+TeachingAssistant 0..* -- 0..* Appointment
+Appointment 0..* -- 0..1 Course
+Appointment 0..* -- 0..1 TeachingAssistant

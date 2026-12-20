@@ -1,0 +1,16 @@
+CLASSES
+Game: ID String
+Player: ID String
+Card: ID String, Height String
+Suit: Name String
+ScoringTable: ID String
+Round: ID String, PointValue Int, WinningPlayers List<Player>
+SoloRound: SoloType String, SoloPlayer Player
+MandatorySoloRound ISA SoloRound
+JackRound ISA Round
+TrumpSolo ISA SoloRound
+JackSolo ISA SoloRound
+QueenSolo ISA SoloRound
+enum Suit: Diamonds, Hearts, Spades, Clubs
+enum SoloType: Trump, Jack, Queen
+END

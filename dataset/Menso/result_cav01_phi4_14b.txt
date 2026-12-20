@@ -1,0 +1,68 @@
+@startuml
+
+class Bus {
+  LineNumber : String
+}
+class Trajectory {
+  Description : String
+}
+class Line {
+  Category : String
+}
+class MENSO {
+  ValidityDate : Date
+}
+class Invoice {
+  Amount : Double
+  Discount : Double
+}
+class User {
+  HomeAddress : String
+  OfficeAddress : String
+  WorkingHours : String
+}
+class Approval {
+  Status : String
+}
+class Suspension {
+  Reason : String
+}
+class CancellingAuthority {
+  Name : String
+}
+class Trip {
+  Time : DateTime
+  Date : Date
+  Line : String
+}
+class Payment {
+  Amount : Double
+  Date : Date
+}
+class Pattern {
+  Description : String
+}
+
+Bus "1..*" -- "1..*" Line
+Trajectory "0..*" -- "1..*" Line
+Line "1..*" -- "0..*" Trajectory
+Bus "1..*" -- "0..*" Trajectory
+MENSO "1..1" -- "1..*" Invoice
+User "1..1" -- "1..*" MENSO
+User "1..1" -- "0..*" Invoice
+Trajectory "0..1" -- "1..*" Approval
+Approval "1..1" -- "1..*" Trajectory
+Trajectory "1..1" -- "0..1" Approval
+Trajectory "1..1" -- "0..1" Suspension
+Trajectory "1..1" -- "0..1" Cancellation
+Trajectory "1..1" -- "0..*" Trip
+User "1..1" -- "0..*" Trip
+Trip "1..1" -- "1..*" User
+Invoice "1..1" -- "0..*" Payment
+User "1..1" -- "0..*" Payment
+Payment "1..1" -- "1..*" User
+Trajectory "1..1" -- "0..*" Pattern
+User "1..1" -- "0..*" Pattern
+Pattern "1..1" -- "1..*" User
+
+@enduml

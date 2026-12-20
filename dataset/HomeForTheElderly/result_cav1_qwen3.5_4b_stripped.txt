@@ -1,0 +1,80 @@
+@startuml
+
+class Home {
+  Name : String
+}
+class Department {
+  Name : String
+}
+class Room {
+  Name : String
+}
+class Bed {
+  Category : String
+  Capacity : Integer
+}
+class Inhabitant {
+  Name : String
+  RegistrationDate : Date
+  Abilities : List<String>
+}
+class StayType {
+  RestHome
+  RestNursingHome
+  ServiceFlat
+}
+class Stay {
+  Type : StayType
+  StartDate : Date
+  EndDate : Date
+  Status : String
+  Invoices : List<Invoice>
+  CreditNotes : List<CreditNote>
+}
+class Category {
+  Price : Double
+}
+class RegistrationProcess {
+  Questions : List<String>
+}
+class AssessmentProcess {
+  Needs : List<String>
+}
+class Proposal {
+  Acceptance : Boolean
+  Validated : Boolean
+}
+class WaitingList {
+  Position : Integer
+}
+class Invoice {
+  Amount : Double
+  Paid : Boolean
+  OutstandingAmount : Double
+}
+class PaymentEvent {
+  Amount : Double
+}
+class CreditNote {
+  Amount : Double
+}
+enum StayType {
+  RestHome
+  RestNursingHome
+  ServiceFlat
+}
+
+Home "1..*" -- "0..*" Department
+Department "1..*" -- "0..*" Room
+Room "1..*" -- "1..*" Bed
+Inhabitant "1..*" -- "0..*" Stay
+Category "1..*" -- "1..*" Bed
+RegistrationProcess "1..*" -- "1..*" Inhabitant
+AssessmentProcess "1..*" -- "1..*" Inhabitant
+Proposal "1..*" -- "0..*" WaitingList
+WaitingList "1..*" -- "1..*" Stay
+Invoice "1..*" -- "1..*" Stay
+PaymentEvent "1..*" -- "1..*" Invoice
+CreditNote "1..*" -- "1..*" Stay
+
+@enduml

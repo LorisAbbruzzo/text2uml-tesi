@@ -1,0 +1,48 @@
+```plaintext
+User: Name String, Birthday Date, Address String, UniqueID String
+BusinessOwner: LinkedInAccount String
+PizzaRestaurant: ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: Name String, CrustStructure String, Price Double
+Order: OrderID Int, OrderDate DateTime, LatestDeliveryTime DateTime, NumberOfPeople Int
+EntertainmentOrder: OrderID Int, OrderDate DateTime, LatestDeliveryTime DateTime, NumberOfPeople Int, EntertainmentType String, Duration Int
+Entertainer: StageName String, Bio String, PricePer30Minutes Double
+DeliveryAddress: Address String
+
+User 1 -- 0..* Order
+User 1 -- 0..* EntertainmentOrder
+BusinessOwner ISA User
+BusinessOwner 1 -- 0..* PizzaRestaurant
+PizzaRestaurant 1 -- 0..* Pizza
+Order 1 -- 0..* Pizza
+EntertainmentOrder ISA Order
+Entertainer 1 -- 0..* EntertainmentOrder
+Entertainer 1 -- 0..* PizzaRestaurant
+PizzaRestaurant 1 -- 0..* Entertainer
+```
+
+### Explanation:
+
+User Class: Represents all users of the app, including business owners and entertainers. Each user has a unique ID, name, birthday, and address.
+
+BusinessOwner Class: Inherits from User and includes a LinkedIn account attribute.
+
+PizzaRestaurant Class: Represents pizza restaurants owned by business owners. Attributes include zip code, address, phone number, website, and opening hours.
+
+Pizza Class: Represents pizzas offered by restaurants. Attributes include name, crust structure, and price.
+
+Order Class: Represents orders made by customers. Attributes include order ID, order date, latest delivery time, and number of people.
+
+EntertainmentOrder Class: Inherits from Order and includes additional attributes for entertainment type and duration.
+
+Entertainer Class: Represents entertainers who can fulfill entertainment orders. Attributes include stage name, bio, and price per 30 minutes.
+
+DeliveryAddress Class: Represents the delivery address for orders.
+
+Relationships:
+Users can make multiple orders and entertainment orders.
+Business owners can own multiple pizza restaurants.
+Pizza restaurants can offer multiple pizzas.
+Orders can include multiple pizzas.
+Entertainment orders inherit from orders and include additional entertainment details.
+Entertainers can fulfill multiple entertainment orders and work with multiple pizza restaurants.
+Pizza restaurants can have multiple entertainers working with them.

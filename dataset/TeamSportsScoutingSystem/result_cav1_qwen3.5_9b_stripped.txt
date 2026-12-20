@@ -1,0 +1,95 @@
+@startuml
+
+class TeamSportsScoutingSystem {
+  Name : String
+}
+class Employee {
+  Name : String
+  Role : String
+}
+class HeadCoach {
+  Employee
+}
+class ClubDirector {
+  Employee
+}
+class HeadScout {
+  Employee
+}
+class Scout {
+  Employee
+}
+class PlayerProfile {
+  Name : String
+  TargetPosition : String
+  Attributes : List<Attribute>
+}
+class Attribute {
+  Name : String
+  Value : String
+}
+class TargetPosition {
+  GK
+  LB
+  RB
+  CB
+  CDM
+  CM
+  CAM
+  LW
+  LF
+  ST
+  RF
+  RW
+  LWB
+  RWB
+  LM
+  RM
+  CD
+  C
+  DM
+  M
+  AM
+  F
+  CF
+  SS
+  FL
+  FR
+}
+class Player {
+  Name : String
+  Position : String
+  Pros : List<String>
+  Cons : List<String>
+  Recommendation : String
+}
+class ScoutingAssignment {
+  Player : Profile
+  Scout
+  Status : String
+}
+class ScoutingReport {
+  ScoutingAssignment
+  Pros : List<String>
+  Cons : List<String>
+  Recommendation : String
+}
+class ShortList {
+  Player
+}
+class LongList {
+  Player
+}
+
+Employee <|-- HeadCoach
+Employee <|-- ClubDirector
+Employee <|-- HeadScout
+Employee <|-- Scout
+PlayerProfile "1..*" -- "0..*" Player
+Attribute "1..1" -- "0..*" PlayerProfile
+ScoutingAssignment "1..1" -- "1..1" ScoutingReport
+ScoutingAssignment "1..1" -- "1..1" Scout
+ShortList "1..*" -- "0..*" Player
+LongList "1..*" -- "0..*" Player
+
+@enduml

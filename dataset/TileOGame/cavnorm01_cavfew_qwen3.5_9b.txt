@@ -1,0 +1,7 @@
+Game: Status String
+Designer
+Player: Name String, Color String
+Tile: Type String, IsHidden Boolean, IsAction Boolean, Visited Boolean
+ConnectionPiece: PositionSide String
+ActionCard: Instruction String
+DeckOfActionCards: Size Int

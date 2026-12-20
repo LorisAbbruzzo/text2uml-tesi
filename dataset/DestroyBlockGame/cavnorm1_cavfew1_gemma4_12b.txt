@@ -1,0 +1,23 @@
+User: Username String, Password String, Mode String
+Player
+Admin
+Game: Name String, MinSpeed Double, SpeedFactor Double, MaxLength Double, MinLength Double
+Block: Color String, Points Int
+Level: Number Int, IsRandom Boolean, StartingArrangement String
+GridCell: Position String
+HallOfFame
+Score: Int
+GameSession: Status String
+User 1 -- 0..* Player
+User 1 -- 0..* Admin
+Player 1 -- 0..* GameSession
+Admin 1 -- 0..* Game
+Game 1 -- 1..* Block
+Game 1 -- 1..* Level
+Level 1 -- 1..* GridCell
+GridCell 1 -- 1..1 Block
+Game 1 -- 1..1 HallOfFame
+GameSession 1 -- 1..1 Game
+GameSession 1 -- 0..* Player
+HallOfFame 1 -- 0..* Score
+Score 1 -- 1..1 Player

@@ -1,0 +1,84 @@
+@startuml
+
+class SmartHome {
+  Address : String
+  Rooms : List<Room>
+}
+class Room {
+  Name : String
+  Sensors : List<Sensor>
+  Actuators : List<Actuator>
+}
+class Sensor {
+  DeviceId : String
+  Readings : List<SensorReading>
+}
+class Actuator {
+  DeviceId : String
+  Commands : List<Command>
+}
+class SHAS {
+  InfrastructureMap : Map<String,Room>
+  ActivityLog : List<ActivityLogEntry>
+}
+class SensorReading {
+  Value : Double
+  Timestamp : Date
+}
+class Command {
+  Status : Enum
+  Timestamp : Date
+}
+class AutomationRule {
+  Precondition : BooleanExpression
+  Action : Sequence<Command>
+}
+class Precondition {
+  Terms : List<Term>
+}
+class Term {
+  Type : Enum
+  Value : Object
+}
+class BooleanExpression {
+  Operators : List<BooleanOperator>
+}
+class Sequence {
+  Steps : List<Step>
+}
+class ActivityLogEntry {
+  Timestamp : Date
+  RuleId : String
+  Triggered : Boolean
+}
+class Owner {
+  Name : String
+}
+class RuleHierarchy {
+  ParentRule : Reference
+  ChildRules : List<AutomationRule>
+}
+
+SmartHome "1..*" -- Room
+Room "0..*" -- Sensor
+Room "0..*" -- Actuator
+Sensor "1..1" -- SensorReading
+Actuator "1..1" -- Command
+SHAS "1..*" -- SensorReading
+SHAS "1..*" -- Command
+SHAS "1..*" -- ActivityLogEntry
+AutomationRule "1..*" -- Precondition
+Precondition "0..*" -- Term
+Term "1..1" -- Room
+Term "1..1" -- Sensor
+Term "1..1" -- SensorReading
+Term "1..1" -- Command
+AutomationRule "1..*" -- Action
+Action "1..*" -- Step
+Step "1..1" -- Command
+SHAS "0..*" -- AutomationRule
+Owner "1..*" -- AutomationRule
+AutomationRule "0..*" -- RuleHierarchy
+RuleHierarchy "0..*" -- AutomationRule
+
+@enduml

@@ -1,0 +1,22 @@
+User: Username String, Password String, AdminMode Boolean, PlayMode Boolean
+Admin
+Player
+Game: Name String, HallOfFameHighScore Int
+Level: LevelNumber Int, IsRandom Boolean, SpeedMinSpeed Double, SpeedIncreaseFactor Double, PaddleMaxLength Double, PaddleMinLength Double
+Block: Color String, Points Int, GridPositionX Int, GridPositionY Int
+Ball: DirectionX Int, DirectionY Int, Speed Double
+Paddle: PositionX Int
+Life
+Score
+GameState: Status String
+
+User 1 -- 0..* Admin
+User 1 -- 0..* Player
+Admin 1 -- 0..1 Game
+Game 1 -- 0..* Level
+Level 1 -- 0..* Block
+Game 1 -- 0..* Ball
+Game 1 -- 0..* Paddle
+Game 1 -- 0..* Life
+Game 1 -- 0..* Score
+Game 1 -- 0..* GameState

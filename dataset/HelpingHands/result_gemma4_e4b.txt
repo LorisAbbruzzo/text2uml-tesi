@@ -1,0 +1,37 @@
+@startuml
+class Resident{ String name, String streetAddress, String phoneNumber, String emailAddress, String itemDescription }
+class City{ String name }
+class Location{ String locationId }
+class PickupService{ String serviceId }
+class PickupRequest{ String requestId }
+class Vehicle{ String vehicleId, Integer storageSpace }
+class VolunteerDriver{ String driverId }
+class PickupRoute{ String routeId }
+class Item{ String itemId, String dimensions, String weight }
+class DistributionCenter{ String centerId }
+class H2SEmployee{ String employeeId }
+class Article{ String articleId, String rfidTag }
+class Category{ String categoryId, String categoryName }
+class Client{ String clientId, String homeAddress }
+
+Location "1" -- "1..*" City
+Location "1" -- "1..*" H2SEmployee
+Location "1" -- "1..*" DistributionCenter
+
+Resident "1" -- "0..*" PickupRequest
+PickupRequest "1" -- "1" Resident
+PickupRequest "1" -- "1" Item
+
+Vehicle "1" -- "0..*" PickupRoute
+VolunteerDriver "1" -- "0..*" PickupRoute
+PickupRoute "1" -- "1..*" Vehicle
+PickupRoute "1" -- "0..*" PickupRequest
+
+Item "0..*" -- "1" Article
+Article "1" -- "1" Category
+H2SEmployee "1" -- "0..*" Article
+
+DistributionCenter "1" -- "0..*" Client
+Client "1" -- "0..*" Category
+
+@enduml

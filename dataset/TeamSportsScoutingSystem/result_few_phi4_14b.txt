@@ -1,0 +1,43 @@
+```plantuml
+@startuml
+
+class HeadCoach {
+    String Name
+}
+class Director {
+    String Name
+}
+class Scout {
+    String Name
+}
+class PlayerProfile {
+    String Position
+    String AttributeName
+    String AttributeValue
+}
+class LongListPlayer {
+    String Name
+}
+class ScoutingAssignment {
+    String Description
+}
+class ScoutingReport {
+    String Pros
+    String Cons
+    String Recommendation
+}
+class ShortListPlayer {
+    String Name
+}
+
+HeadCoach "1" -- "0..*" PlayerProfile
+Scout "1" -- "0..*" LongListPlayer
+Scout "1" -- "0..*" ScoutingAssignment
+ScoutingAssignment "1" -- "1" ScoutingReport
+ScoutingReport "1" -- "1" ShortListPlayer
+Director "1" -- "0..*" ShortListPlayer
+
+@enduml
+```
+
+This UML diagram represents the classes and relationships described in the specification text for the Team Sports Scouting System. Each class includes relevant attributes, and relationships are defined with appropriate cardinalities.

@@ -1,0 +1,6 @@
+Customer: Name String, Address String, VATNumber String, HeadOfficeAddress String, Suspended Boolean
+Order: OrderNumber Int, Status String, PaymentDate Date, ShippedDate Date
+OrderLine: Quantity Int, ProductID String, Shipped Boolean
+Product: ProductID String, Name String, StockQuantity Int
+Delivery: DeliveryID String, Status String, ReceivedDate Date, DeliveryService String
+Invoice: InvoiceNumber Int, Amount Double, Paid Boolean

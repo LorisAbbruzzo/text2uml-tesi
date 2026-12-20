@@ -1,0 +1,22 @@
+CLASSES
+User: Name String, Birthday Date, Address String, UniqueID String
+BusinessOwner ISA User: LinkedInAccount String
+PizzaRestaurant: ZipCode String, Address String, PhoneNumber String, Website String, OpeningHours String
+Pizza: Name String, CrustStructure String, Price Float
+Order: OrderID String, OrderDate DateTime, DeliveryTime DateTime, NumberOfPeople Integer, IsEntertainmentOrder Boolean, EntertainmentType String, Duration Integer
+HungryCustomer ISA User: DeliveryAddress String
+Entertainer ISA User: StageName String, Bio String, PricePer30Minutes Float
+EntertainmentOrder ISA Order
+RELATIONS
+User 1..1 -- 1..* BusinessOwner
+User 1..1 -- 1..* HungryCustomer
+User 1..1 -- 1..* Entertainer
+BusinessOwner 1..1 -- 1..* PizzaRestaurant
+PizzaRestaurant 1..1 -- 1..* Pizza
+HungryCustomer 1..1 -- 1..* Order
+Order 1..1 -- 1..* Pizza
+Order 0..1 -- 1..1 EntertainmentOrder
+EntertainmentOrder 1..1 -- 1..1 Entertainer
+Entertainer 1..1 -- 0..* PizzaRestaurant
+PizzaRestaurant 1..1 -- 0..* Entertainer
+END

@@ -1,0 +1,80 @@
+@startuml
+
+class GasStation {
+  Name : String
+  Location : String
+}
+class Pump {
+  ID : String
+  GasolineType : String
+  CurrentLevel : Float
+  ReorderingLevel : Float
+  CriticalLevel : Float
+  IsBlocked : Boolean
+}
+class Reservoir {
+  Capacity : Float
+  CurrentVolume : Float
+}
+class Nozzle {
+  ID : String
+  IsAvailable : Boolean
+}
+class RefuelTurn {
+  Amount : Float
+  Date : Date
+  Status : String
+}
+class Customer {
+  Name : String
+  Status : String
+  CreditLimit : Float
+}
+class CreditCard {
+  CardNumber : String
+  IsBlocked : Boolean
+}
+class Invoice {
+  InvoiceNumber : String
+  Amount : Float
+  Discount : Float
+  DateIssued : Date
+  IsPaid : Boolean
+}
+class Payment {
+  PaymentID : String
+  Amount : Float
+  PaymentDate : Date
+}
+class Report {
+  ReportDate : Date
+  PumpID : String
+  CurrentLevel : Float
+  OrderQuantity : Float
+}
+enum PaymentMethod {
+  Cash
+  CreditCard
+  RefuelCard
+}
+
+GasStation "1..1" -- "1..*" Pump
+Pump "1..1" -- "1..1" Reservoir
+Pump "1..1" -- "1..1" Nozzle
+Pump "1..*" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+Customer "1..1" -- "0..*" CreditCard
+Invoice "1..1" -- "0..*" Payment
+RefuelTurn "1..*" -- "1..1" Invoice
+Payment "0..*" -- "1..1" Invoice
+GasStation "1..1" -- "1..*" Pump
+Pump "1..1" -- "1..1" Reservoir
+Pump "1..1" -- "1..1" Nozzle
+Pump "1..*" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+Customer "1..1" -- "0..*" CreditCard
+RefuelTurn "1..*" -- "1..1" Invoice
+
+@enduml

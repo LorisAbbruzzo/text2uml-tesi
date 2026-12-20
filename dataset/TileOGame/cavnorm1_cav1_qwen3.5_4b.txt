@@ -1,0 +1,14 @@
+Game: Name String, Designer String, HiddenTile Tile, ActionDeck Deck
+Board: Tiles List<Tile>, Connections List<Connection>
+Tile: Color String, IsHidden Boolean, IsAction Boolean, Position Integer
+Player: Name String, CurrentTile Tile, TurnNumber Integer
+ConnectionPiece: Type String, Location Tile
+ActionCard: Instruction String, ID Integer
+Deck: Cards List<ActionCard>, Size Integer
+
+Game 1..1 -- 0..* Board
+Board 1..1 -- 0..* Tile
+Tile 1..1 -- 0..* ConnectionPiece
+Player 1..1 -- 0..* Game
+Deck 1..1 -- 0..* ActionCard
+ActionCard 1..1 -- 1 ActionCard

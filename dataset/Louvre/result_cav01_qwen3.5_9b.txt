@@ -1,0 +1,29 @@
+@startuml
+
+class Location {
+  Name : String
+  Description : String
+}
+class Exhibition {
+  Title : String
+  OpeningDate : Date
+  Coordinator : Employee
+}
+class Item {
+  DesiredPiece : String
+  Collector : String
+}
+class Employee {
+  Name : String
+  Role : String
+}
+class Coach {
+  SeniorEmployee : Employee
+}
+
+Location "1..*" -- "0..*" Exhibition
+Exhibition "1..1" -- "1..1" Item
+Item "1..1" -- "0..*" Piece
+Employee "0..*" -- "0..*" Coach
+
+@enduml

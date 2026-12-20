@@ -1,0 +1,10 @@
+City: Name String, Inhabitants Integer  
+Attraction: Name String, Address String  
+GuidedTour: Duration Integer, Number Integer, DiscountAmount Float  
+Visitor: Name String  
+Guide: Name String  
+
+City 1..1 -- 0..* Attraction  
+Attraction 1..1 -- 0..* GuidedTour  
+GuidedTour 1..1 -- 0..* Visitor  
+GuidedTour 1..1 -- 1..1 Guide  

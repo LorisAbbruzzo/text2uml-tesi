@@ -1,0 +1,18 @@
+CLASSES
+Student: Name String, StudentID String
+Course: CourseCode String, Title String
+TeachingAssistant: Name String, TAID String
+Appointment: AppointmentID String, StartTime DateTime, Status String
+abstract Person: Name String
+abstract AcademicStaff: Name String, Department String
+abstract StudentPerson: Name String, StudentID String
+enum Role: Student, TeachingAssistant
+RELATIONS
+Student 1..* -- 0..* Appointment
+TeachingAssistant 1..* -- 0..* Appointment
+Course 1..1 -- 0..* Appointment
+Appointment 1..1 -- 1..1 Course
+Appointment 1..1 -- 1..1 TeachingAssistant
+Student ISA StudentPerson
+TeachingAssistant ISA AcademicStaff
+END

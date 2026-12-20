@@ -1,0 +1,23 @@
+Doctor: PractitionerNumber Integer, Signature Image, FullName String, Address String, PhoneNumber String
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: ValidityDate Date, RepetitionCount Integer, RepetitionInterval Interval
+Test: Duration Integer
+Lab: Address String, BusinessHours String, RegistrationNumber String, Fee Decimal
+Appointment: ConfirmationNumber String, Date Date, StartTime Time, EndTime Time
+Report: Result Status, Content String
+Interval: Weekly, Monthly, HalfYearly, Yearly
+Status: Negative, Positive
+
+Doctor 1..1 -- 0..* Requisition
+Patient 1..1 -- 0..* Requisition
+Requisition 1..1 -- 1..* Test
+Test 1..1 -- 0..* Report
+Patient 1..1 -- 0..* Appointment
+Appointment 1..1 -- 1..1 Lab
+Appointment 1..1 -- 1..* Test
+Lab 1..1 -- 0..* Appointment
+Requisition 1..1 -- 0..* Appointment
+Test ISA TestGroup
+TestGroup: GroupName String
+Test 1..* -- 1..1 TestGroup
+Requisition 1..* -- 1..1 TestGroup

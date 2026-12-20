@@ -1,0 +1,35 @@
+@startuml
+
+class Department
+class Room
+class Bed
+class Inhabitant
+class Category
+class StayType
+class Registration
+class Question
+class WaitingList
+class Invoice
+class CreditNote
+abstract class Person
+enum StayType {
+  RH
+  RNH
+  SF
+}
+
+Department "1..*" -- "1..*" Room
+Room "1..*" -- "1..*" Bed
+Inhabitant "1..*" -- "0..*" Bed
+Bed "1..1" -- "1..1" Category
+Category "1..*" -- "1..*" StayType
+Inhabitant "1..*" -- "0..*" StayType
+Inhabitant "1..*" -- "0..*" Stay
+Registration "1..1" -- "1..*" Question
+Person "1..1" -- "1..*" Registration
+Person <|-- Inhabitant
+StayType "1..*" -- "1..*" Stay
+Stay "1..1" -- "1..1" Invoice
+Invoice "1..*" -- "0..*" CreditNote
+
+@enduml

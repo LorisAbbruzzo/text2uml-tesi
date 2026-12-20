@@ -1,0 +1,28 @@
+CLASSES
+Resident: name String, streetAddress String, phoneNumber String, emailAddress String, description String
+City
+PickupService
+Vehicle
+VolunteerDriver: availableDays List<String>
+PickupRoute
+DistributionCenter
+Employee: name String
+Article: description String
+RFID
+Category
+Client
+enum ArticleCategory: BabyClothing, WomensWinterBoots, Fridge, Microwave
+RELATIONS
+Resident 1..1 -- 0..* PickupService
+City 1..* -- 1..* DistributionCenter
+PickupService 1..1 -- 1..* Resident
+Vehicle 1..* -- 1..* PickupRoute
+VolunteerDriver 1..* -- 1..* PickupRoute
+PickupRoute 1..1 -- 1..* Vehicle
+DistributionCenter 1..1 -- 0..* Employee
+Employee 1..* -- 0..* Article
+Article 1..1 -- 1..1 RFID
+Article 1..1 -- 1..1 Category
+Client 1..* -- 0..* ArticleCategory
+Employee 1..* -- 0..* Client
+END

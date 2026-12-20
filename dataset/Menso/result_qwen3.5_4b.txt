@@ -1,0 +1,30 @@
+@startuml
+class BusCompany { String Name }
+class Trajectory { String ID, Date StartDate, Date EndDate, Boolean IsActive }
+class Line { String ID, List<Trajectory> Trajectories }
+class TownAuthority { String Name }
+class ApprovalRequest { String ID, Date RequestDate, Boolean Approved, Integer RevisionCount }
+class Bus { String LicensePlate, String LineNumber }
+class SeasonTicket { String TicketID, Date ValidFrom, Date ValidTo, Double Price }
+class Customer { String CustomerID, String HomeAddress, String OfficeAddress, List<WorkingHours> WorkingHours }
+class Trip { String TripID, Date TripDate, String LineID, Boolean PaidWithMenso }
+class Invoice { String InvoiceID, Date IssueDate, Double TotalAmount, Double DiscountApplied }
+class TicketMachine { String MachineID, Location }
+
+BusCompany "1" -- "0..*" Trajectory
+BusCompany "1" -- "0..*" Line
+BusCompany "1" -- "0..*" Bus
+TownAuthority "1" -- "0..*" ApprovalRequest
+Trajectory "1" -- "0..*" ApprovalRequest
+Line "1" -- "0..*" Trajectory
+Bus "1" -- "0..*" Trajectory
+Bus "1" -- "0..* Line"
+ApprovalRequest "1" -- "0..*" BusCompany
+ApprovalRequest "1" -- "0..*" TownAuthority
+Trajectory "1" -- "0..*" SeasonTicket
+SeasonTicket "1" -- "0..*" Customer
+Customer "1" -- "0..*" Trip
+Trip "1" -- "0..* Invoice"
+Invoice "1" -- "0..* Customer"
+Customer "1" -- "0..* TicketMachine"
+@enduml

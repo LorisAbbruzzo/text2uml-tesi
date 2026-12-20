@@ -1,0 +1,18 @@
+GameArea: Name String  
+GameElement: x long, y long  
+Shape:  
+Object:  
+Opponent: lives int  
+Boss ISA Opponent  
+
+GameArea 1..1 -- 1..* GameElement  
+GameArea 1..1 -- 1..1 Boss  
+GameElement 0..* -- 0..* Shape  
+Opponent 0..* -- 1 GameArea  
+Shape 0..* -- 0..* Shape  
+
+Association: GameArea contains GameElement  
+Association: GameArea has Boss  
+Association: GameElement is a Shape  
+Association: Opponent belongs to GameArea  
+Association: Shape connects to Shape

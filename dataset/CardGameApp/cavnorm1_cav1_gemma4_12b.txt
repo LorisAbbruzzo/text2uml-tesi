@@ -1,0 +1,23 @@
+Game: ID String, Players List<Player>, Deck Deck, ScoringTable ScoringTable
+Player: ID String, Name String
+Deck: ID String, Cards List<Card>
+Card: ID String, Suit Suit, Height ComparisonResult
+ComparisonResult: Value String
+Suit: Diamonds, Hearts, Spades, Clubs
+ScoringTable: ID String, Rounds List<Round>
+Round: ID String, WinningPlayers List<Player>, PointValue Integer, IsJackRound Boolean, IsSoloRound Boolean
+SoloRound: ID String, SoloType SoloType, SoloPlayer Player
+MandatorySoloRound ISA SoloRound
+SoloType: Trump, Jack, Queen
+Player: ID String, Name String
+
+Game 1..1 -- 4..4 Player
+Game 1..1 -- 1..1 Deck
+Game 1..1 -- 1..1 ScoringTable
+Deck 1..1 -- 0..48 Card
+Card 1..1 -- 1..1 Suit
+ScoringTable 1..1 -- 0..* Round
+Round 1..1 -- 0..* Player
+Round 1..1 -- 0..* SoloRound
+SoloRound 1..1 -- 1..1 Player
+SoloRound 1..1 -- 1..1 SoloType

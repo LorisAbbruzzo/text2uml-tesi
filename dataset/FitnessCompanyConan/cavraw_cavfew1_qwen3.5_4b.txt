@@ -1,0 +1,12 @@
+CLASSES
+FitnessCenter: Name String, Address String
+Room: RoomNumber Int, Capacity Int
+Member: FirstName String, LastName String, BirthDate Date
+Trainer: Diploma String
+Session: SessionDate Date, StartTime Time, Type String
+RELATIONS
+FitnessCenter 1 -- 0..* Room
+Room 1 -- 0..* Session
+Member 0..* -- 0..* Session
+Trainer 0..* -- 1..* Session
+END

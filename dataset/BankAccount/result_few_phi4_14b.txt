@@ -1,0 +1,35 @@
+```plantuml
+@startuml
+
+class Customer {
+    String FirstName
+    String LastName
+}
+
+class Bank {
+}
+
+class Branch {
+}
+
+class Account {
+    int AccountNumber
+    double Balance
+}
+
+class CurrentAccount extends Account {
+    double OverdraftLimit
+}
+
+class SavingsAccount extends Account {
+}
+
+Bank "1" -- "0..*" Branch
+Branch "1" -- "0..*" Customer
+Customer "1" -- "1..5" Account
+Account "1" -- "1" Customer
+
+@enduml
+```
+
+This UML diagram represents the bank system described in the specification text. It includes classes for `Customer`, `Bank`, `Branch`, `Account`, `CurrentAccount`, and `SavingsAccount`, with appropriate relationships and multiplicities.

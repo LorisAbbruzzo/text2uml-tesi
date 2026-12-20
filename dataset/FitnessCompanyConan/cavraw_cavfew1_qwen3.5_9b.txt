@@ -1,0 +1,16 @@
+CLASSES
+Person: FirstName String, LastName String, BirthDate Date
+Center: Name String, Address String
+Room: Number Int, MaxCapacity Int
+Session: Date Date, StartTime Hour, Type String
+Trainer: Diploma String
+Prospect
+Intern
+RELATIONS
+Person 0..* -- 1 Center
+Center 1 -- 0..* Room
+Room 1 -- 0..* Session
+Person 0..* -- 0..1 Trainer
+Person 0..* -- 0..* Session
+Trainer 0..* -- 0..* Session
+END

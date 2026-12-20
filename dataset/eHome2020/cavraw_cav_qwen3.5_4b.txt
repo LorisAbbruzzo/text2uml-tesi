@@ -1,0 +1,19 @@
+Sensor: VendorId String, Description String, Unit String, MinValue Number, MaxValue Number
+PowerSensor: Counter Reading Number
+TemperatureSensor: MinValue Number, MaxValue Number
+SensorController: Apartment List
+Apartment: Address String, Inhabitant List, Room List
+Inhabitant: Username String, Password String, EmailAddress String, HasAdminRights Boolean
+Room: Description String
+E-Monitor: AlertMessage List
+
+Sensor 1..1 -- 0..* SensorController
+Apartment 1..1 -- 1..* Room
+Room 1..1 -- 0..* Sensor
+Inhabitant 1..1 -- 1..* Apartment
+Sensor 1..1 -- 0..* Value
+Value: Timestamp Date, Reading Number
+Sensor 1..1 -- 1..* LastValue
+
+TemperatureSensor ISA Sensor
+PowerSensor ISA Sensor

@@ -1,0 +1,15 @@
+Traveller: Name String, BillingInfo String, TravelPreferences String
+Hotel: Address String, City String, HotelChain String
+RoomType: Type String
+Booking: Status String, BookingIdentifier String, CancellationDeadline Date
+PreliminaryBooking: Price Double, HotelRating Int, Preferences String
+Confirmation: Confirmed Boolean
+ReliabilityRating: Rating Double
+SpecialOffer: OfferPrice Double
+
+Traveller 1 -- 0..* PreliminaryBooking
+Traveller 1 -- 0..* Booking
+Hotel 1 -- 0..* RoomType
+PreliminaryBooking 1 -- 0..* SpecialOffer
+Booking 1 -- 0..* Confirmation
+Booking 1 -- 0..* ReliabilityRating

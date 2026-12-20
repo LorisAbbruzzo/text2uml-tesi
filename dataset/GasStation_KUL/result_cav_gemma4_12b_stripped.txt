@@ -1,0 +1,69 @@
+@startuml
+
+class OilCompany
+class GasStation {
+  Name : String
+  Location : String
+}
+class Customer {
+  Name : String
+  Status : String
+  CreditLimit : Double
+}
+class RefuelTurn {
+  Amount : Double
+  Date : Date
+}
+class RefuelCard {
+  CardNumber : String
+  IsBlocked : Boolean
+}
+class Invoice {
+  InvoiceNumber : String
+  Amount : Double
+  Discount : Double
+  Date : Date
+}
+class Payment {
+  PaymentID : String
+  Amount : Double
+  Date : Date
+}
+class Pump {
+  PumpID : String
+  GasolineType : String
+  CurrentLevel : Double
+  ReorderingLevel : Double
+  CriticalLevel : Double
+  IsBlocked : Boolean
+}
+class Nozzle {
+  NozzleID : String
+  IsAvailable : Boolean
+}
+class Reservoir {
+  Capacity : Double
+  CurrentVolume : Double
+}
+class DailyReport {
+  ReportID : String
+  Date : Date
+}
+
+OilCompany "1..1" -- "1..*" GasStation
+GasStation "1..1" -- "1..*" Pump
+Pump "1..1" -- "1..1" Reservoir
+Pump "1..1" -- "1..1" Nozzle
+Customer "1..1" -- "0..*" RefuelTurn
+Customer "1..1" -- "0..*" Invoice
+Customer "1..1" -- "0..*" Payment
+Customer "1..1" -- "0..1" RefuelCard
+RefuelCard "1..1" -- "0..*" Invoice
+RefuelTurn "0..*" -- "0..*" Invoice
+Invoice "1..1" -- "0..*" Payment
+GasStation "1..1" -- "0..*" DailyReport
+Pump "1..1" -- "0..*" DailyReport
+RefuelTurn <|-- Payment
+Payment <|-- RefuelTurn
+
+@enduml

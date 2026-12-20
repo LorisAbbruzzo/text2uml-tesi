@@ -1,0 +1,39 @@
+@startuml
+
+class Traveller{ String Name, String BillingInfo, String CompanyName, String Address, String TravelPreferences, float ReliabilityRating }
+class Hotel{ String Name, String Address, int Rating }
+class HotelChain{ String Name }
+class RoomType{ String Type, int Capacity }
+class AccommodationOffer{ float Price, String CityArea, int Rating, String KeyPreferences, String BookingIdentifier }
+class Booking{ String BookingIdentifier, Date ArrivalDate, Date DepartureDate, int NumberOfRooms, String RoomType, float MaxCostPerNight, String CreditCardInfo, Date CancellationDeadline, String Status }
+class PreliminaryBooking{ String BookingIdentifier }
+class FinalizedBooking{ String BookingIdentifier, String PaymentType }
+class PrePaidBooking{ String BookingIdentifier }
+class PaidAtHotelBooking{ String BookingIdentifier }
+class SpecialOffer{ float Price, String CityArea, int Rating, String KeyPreferences, String BookingIdentifier }
+
+PreliminaryBooking -- Traveller
+FinalizedBooking -- Traveller
+PrePaidBooking -- FinalizedBooking
+PaidAtHotelBooking -- FinalizedBooking
+Booking -- Traveller
+AccommodationOffer -- Hotel
+SpecialOffer -- Hotel
+Hotel -- HotelChain
+Hotel -- RoomType
+PreliminaryBooking -- AccommodationOffer
+FinalizedBooking -- AccommodationOffer
+
+PreliminaryBooking "1..1" -- "1..1" Traveller
+FinalizedBooking "1..1" -- "1..1" Traveller
+PrePaidBooking "1..1" -- "1..1" FinalizedBooking
+PaidAtHotelBooking "1..1" -- "1..1" FinalizedBooking
+Booking "0..*" -- "1..1" Traveller
+AccommodationOffer "0..*" -- "1..1" Hotel
+SpecialOffer "0..*" -- "1..1" Hotel
+Hotel "0..*" -- "0..1" HotelChain
+Hotel "1..1" -- "0..*" RoomType
+PreliminaryBooking "0..*" -- "0..*" AccommodationOffer
+FinalizedBooking "0..*" -- "0..*" AccommodationOffer
+
+@enduml

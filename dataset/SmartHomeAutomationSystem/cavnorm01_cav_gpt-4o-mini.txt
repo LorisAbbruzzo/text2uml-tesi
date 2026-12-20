@@ -1,0 +1,15 @@
+SmartHome: Address String
+Room
+Device: DeviceID String
+Sensor
+Actuator
+ActivityLog: Timestamp Date, Action String
+AutomationRule: Precondition String, Action String
+
+SmartHome 1..1 -- 0..* Room
+Room 1..1 -- 0..* Device
+Device 1..0 -- 0..* Sensor
+Device 1..0 -- 0..* Actuator
+Sensor 1..* -- 0..* ActivityLog
+Actuator 1..* -- 0..* ActivityLog
+AutomationRule 0..* -- 0..* ActivityLog

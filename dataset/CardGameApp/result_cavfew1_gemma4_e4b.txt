@@ -1,0 +1,39 @@
+@startuml
+
+class Card {
+  ID : String
+  Suit : String
+}
+class Deck {
+  ID : String
+}
+class Player {
+  ID : String
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+}
+class SoloRound {
+  ID : String
+}
+class JackRound {
+  ID : String
+}
+class QueenRound {
+  ID : String
+}
+class Diamond
+class Heart
+class Spade
+class Club
+
+ScoringTable "1" -- "1..*" Round
+Round "1" -- "0..1" SoloRound
+Round "1" -- "0..1" JackRound
+Round "1" -- "0..1" QueenRound
+SoloRound "1" -- "1" Player
+
+@enduml

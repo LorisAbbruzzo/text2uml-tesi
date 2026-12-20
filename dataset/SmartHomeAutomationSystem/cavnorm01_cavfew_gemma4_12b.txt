@@ -1,0 +1,25 @@
+SmartHome: Address String
+Room: Name String
+Device: ID String
+Sensor: ID String
+Actuator: ID String
+SensorReading: Value Double, Timestamp Date
+ControlCommand: CommandType String, Timestamp Date, Status String
+ActivityLog: LogID Int
+AutomationRule: RuleID String, Precondition String, Action String, Status String
+Owner: Name String
+
+Sensor ISA Device
+Actuator ISA Device
+
+SmartHome 1 -- 1..* Room
+Room 1 -- 0..* Sensor
+Room 1 -- 0..* Actuator
+Sensor 1 -- 0..* SensorReading
+Actuator 1 -- 0..* ControlCommand
+SmartHome 1 -- 0..* ActivityLog
+Owner 1 -- 0..* AutomationRule
+AutomationRule 0..* -- 0..* AutomationRule
+AutomationRule 1 -- 0..* ActivityLog
+SensorReading 0..* -- 0..* AutomationRule
+ControlCommand 0..* -- 0..* AutomationRule

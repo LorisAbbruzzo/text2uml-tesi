@@ -1,0 +1,11 @@
+Aircraft: Model String, Price Double, DeliveryDate Date, Options String
+Contract: GlobalElements String
+SalesAgreement: Details String
+Salesperson: Name String
+AirlineCompany: Name String
+Relationship: Type String
+
+AirlineCompany 1 -- 0..* Relationship
+Salesperson 1 -- 0..* Contract
+Contract 1 -- 0..* SalesAgreement
+Contract 1 -- 1..* Aircraft

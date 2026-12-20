@@ -1,0 +1,14 @@
+User: Username String, Password String
+Admin: Username String, Password String
+Player: Username String, Password String
+Game: Name String, HallOfFame List<String>
+Block: Color String, Points Int
+Level: Number Int, StartingArrangement List<Block>, Random Boolean, NumberOfBlocks Int, Speed Double, PaddleLength Double
+DestroyBlockApplication
+User 1 -- 0..1 Admin
+User 1 -- 0..1 Player
+Admin 1 -- 0..* Game
+Game 1 -- 0..* Level
+Level 1 -- 0..* Block
+Player 0..* -- 0..1 Game
+Game 1 -- 0..* HallOfFame

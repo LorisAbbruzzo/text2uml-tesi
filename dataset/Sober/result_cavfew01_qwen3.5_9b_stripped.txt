@@ -1,0 +1,45 @@
+@startuml
+
+class Cab {
+  LicensePlate : String
+  OwnerName : String
+  Model : String
+}
+class Customer {
+  Name : String
+}
+class RideHailRequest {
+  RequestType : String
+  PickupTime : DateTime
+  DropOffTime : DateTime
+  PickupLocation : String
+  DropOffLocation : String
+  Duration : Double
+  Distance : Double
+  Fee : Double
+  NumberOfPassengers : Int
+  LeadCustomerName : String
+}
+class RideShareBooking {
+  BookingFee : Double
+  PickupTime : DateTime
+  DropOffTime : DateTime
+  PickupLocation : String
+  DropOffLocation : String
+  Duration : Double
+  Distance : Double
+  CustomerNames : List<String>
+  NumberOfPassengers : Int
+}
+class Accident {
+  AccidentDate : DateTime
+  Location : String
+  DamageAmount : Double
+}
+
+Cab "1" -- "0..*" RideHailRequest
+Cab "1" -- "0..*" RideShareBooking
+Customer "1" -- "0..*" RideHailRequest
+Customer "1" -- "0..*" RideShareBooking
+
+@enduml

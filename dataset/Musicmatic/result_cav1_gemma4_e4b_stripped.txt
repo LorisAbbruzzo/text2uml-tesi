@@ -1,0 +1,44 @@
+@startuml
+
+class Song {
+  title : String
+  year : Integer
+  length : Integer
+  genre : Genre
+}
+class Artist {
+  name : String
+  dateOfBirth : Date
+  websiteUrl : String
+}
+class User {
+  id : Integer
+  name : String
+  address : String
+}
+class RegularUser
+class BusinessUser {
+  vatNumber : String
+}
+class Single
+class Hit
+class Album
+enum Genre {
+  Pop
+  Rock
+  Classical
+}
+
+Artist "1..1" -- "0..*" Song
+User "1..*" -- "0..*" RegularUser
+User "1..*" -- "0..*" BusinessUser
+BusinessUser "1..*" -- "0..*" Single
+BusinessUser "1..*" -- "0..*" Hit
+RegularUser "1..*" -- "0..*" Single
+RegularUser "1..*" -- "0..*" Album
+Single "1..1" -- "1..*" Album
+Hit "1..1" -- "1..*" Album
+User <|-- RegularUser
+User <|-- BusinessUser
+
+@enduml

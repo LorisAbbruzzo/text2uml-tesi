@@ -1,0 +1,9 @@
+Resident: Name String, StreetAddress String, Phone String, Email String, PickupDescription String
+PickupRequest: RequestDate Date, TimeWindowStart Time, TimeWindowEnd Time
+Vehicle: VehicleID String, StorageCapacity Int
+Driver: Name String, AvailableDays List<Date>
+Route: RouteID Date
+Article: RFIDID String, Category String, Description String
+Category
+FoodBankItem
+DeliveryOrder: DeliveryDate Date, ClientAddress String

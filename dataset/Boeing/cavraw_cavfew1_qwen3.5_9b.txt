@@ -1,0 +1,12 @@
+CLASSES
+AircraftAcquisition: Model String, Price Double, Options String, DeliveryDate Date
+Contract: Status String, LegalAspects String, DeliveryConditions String
+Salesperson: Name String
+AirlineCompany: Name String, ParentAirlineString String
+DemoAircraft
+RELATIONS
+AircraftAcquisition 1 -- 0..* Contract
+Contract 1 -- 0..* AircraftAcquisition
+Salesperson 0..* -- 0..* Contract
+AirlineCompany 0..* -- 0..1 AirlineCompany
+END

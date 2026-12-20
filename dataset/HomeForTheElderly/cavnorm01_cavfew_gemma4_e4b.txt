@@ -1,0 +1,25 @@
+Department
+Room
+Bed
+Inhabitant: Name String
+Category: Price Double
+Stay: RegistrationDate Date, WaitingListPosition Int
+Invoice
+Payment
+CreditNote
+RH
+RNH
+SF
+
+Department 1 -- 1..* Room
+Room 1 -- 1..* Bed
+Bed 1 -- 1..* Category
+Inhabitant 1 -- 0..* Stay
+Stay 1 -- 1..* Category
+Category 1 -- 1..* Stay
+Inhabitant 1 -- 0..* RegistrationDate
+Inhabitant 1 -- 0..* WaitingListPosition
+Stay 1 -- 0..* Invoice
+Invoice 1 -- 0..* Payment
+Invoice 1 -- 0..* CreditNote
+Inhabitant 1 -- 0..* Invoice

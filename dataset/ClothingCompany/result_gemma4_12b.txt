@@ -1,0 +1,18 @@
+@startuml
+
+class Product{ String Name, String Description, Double NetPrice }
+class Company{ String Name }
+class Country{ String Name, Double VATRate, String Currency, Double ConversionRate }
+class Representative{ String FirstName, String LastName, String SocialSecurityNumber, String Telephone, String Email }
+class Customer{ String Name, String Address, String Telephone, String Email }
+class Order{ String OrderID, Integer Quantity, Date OrderDate, Date DeliveryDate }
+
+Company "1..1" -- "0..*" Product
+Country "1..1" -- "0..*" Product
+Country "1..1" -- "1..1" Representative
+Representative "1..1" -- "0..*" Order
+Customer "1..1" -- "0..*" Order
+Product "1..1" -- "0..*" Order
+Customer "1..1" -- "0..*" Country
+
+@enduml

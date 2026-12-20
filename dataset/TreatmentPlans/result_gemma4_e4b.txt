@@ -1,0 +1,37 @@
+@startuml
+
+class Hospital{ String Name }
+class Doctor{ String Name }
+class Patient{ String Name }
+class Examination{ String Name }
+class ExaminationType{ String Name }
+class TreatmentPlan{ String Name }
+class Diagnosis{ String Description }
+class ActualTreatment{ String Description }
+
+ExaminationType <|-- CardiologicTest
+ExaminationType <|-- Echography
+ExaminationType <|-- Radiology
+ExaminationType <|-- Scanner
+
+Hospital "1..*" -- "0..*" ExaminationType : has permission for >
+
+Examination "1..1" -- "1..1" ExaminationType
+
+Hospital "1..*" -- "0..*" Doctor
+
+Patient "1..*" -- "0..*" Doctor
+
+Hospital "1..*" -- "0..*" Patient
+
+Diagnosis "1..1" -- "1..*" Examination
+
+TreatmentPlan "1..*" -- "0..*" ExaminationType
+
+Doctor "1..*" -- "0..*" Diagnosis
+
+Diagnosis "1..1" -- "1..*" ActualTreatment
+
+ActualTreatment "0..*" -- "0..*" Examination
+
+@enduml

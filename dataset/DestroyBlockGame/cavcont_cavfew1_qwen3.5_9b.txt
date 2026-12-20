@@ -1,0 +1,9 @@
+RELATIONS
+User 0..* -- 1 Game
+Game 1 -- 0..* Block
+Game 1 -- 0..* Level
+Level 1 -- 0..* Block
+GameState 1 -- 0..* Ball
+GameState 1 -- 0..* Paddle
+GameState 1 -- 0..* User
+END

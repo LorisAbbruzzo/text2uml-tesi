@@ -1,0 +1,15 @@
+Game: Name String, UniqueID String
+Player: Name String, UniqueID String
+Deck: Name String, UniqueID String
+Card: Suit String, ComparisonMethod Method, UniqueID String
+ScoringTable: Name String, UniqueID String
+Round: WinningPlayers List, PointValue Integer, UniqueID String
+JackRound ISA Round
+SoloRound ISA Round
+MandatorySoloRound ISA SoloRound
+TrumpSoloType Enum Trump, Jack, Queen
+SoloRound SoloType TrumpSoloType, JackSoloType, QueenSoloType
+SoloRound SoloPlayer Player 1..1
+Game Deck Deck 1..1
+Game ScoringTable ScoringTable 1..1
+ScoringTable Round Round 0..*

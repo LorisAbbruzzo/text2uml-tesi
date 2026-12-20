@@ -1,0 +1,28 @@
+CLASSES
+Traveller: Name String, BillingInformation BillingInfo, TravelPreferences List<String>
+BillingInfo: CompanyName String, Address String
+Booking: City String, ArrivalDate Date, DepartureDate Date, NumberOfRooms Integer, RoomType String, HotelRating Integer, Budget Double, TravelPreferences List<String>, BookingIdentifier String, CreditCardInfo CreditCard, BookingType String, ConfirmationDeadline Date
+CreditCard: CardNumber String, ExpiryDate Date, CVV String
+Hotel: City String, Address String, HotelChain String
+RoomType: Type String
+BookingInformation: Price Double, CityArea String, HotelRating Integer, KeyPreferences List<String>
+SpecialOffer: OfferDetails String
+PastBooking: Booking Booking
+ReliabilityRating: Rating Double
+HotelChain: ChainName String
+
+RELATIONS
+Traveller 1..1 -- 0..* Booking
+Booking 1..1 -- 1..1 CreditCard
+Booking 1..1 -- 1 BookingInformation
+Booking 1..1 -- 0..* SpecialOffer
+Booking 1..1 -- 1..* PastBooking
+PastBooking 1..1 -- 1 Traveller
+PastBooking 1..1 -- 1 ReliabilityRating
+Hotel 1..1 -- 0..* RoomType
+Booking 1..1 -- 1..* BookingInformation
+BookingInformation 1..1 -- 1..* SpecialOffer
+SpecialOffer 1..1 -- 1 Traveller
+SpecialOffer 1..1 -- 1 ReliabilityRating
+Hotel 0..1 -- 1 HotelChain
+END

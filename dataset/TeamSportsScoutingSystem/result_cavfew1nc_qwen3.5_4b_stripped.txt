@@ -1,0 +1,26 @@
+@startuml
+
+class ScoutingSystem
+class HeadCoach
+class Director
+class Scout
+class PlayerProfile {
+  Position : String
+  Attributes : List<String>
+}
+class TargetPosition
+class ScoutAssignment {
+  PlayerName : String
+}
+class ScoutingReport {
+  Pros : String
+  Cons : String
+  Recommendation : String
+}
+class ShortList
+class Offer {
+  Status : String
+}
+
+
+@enduml

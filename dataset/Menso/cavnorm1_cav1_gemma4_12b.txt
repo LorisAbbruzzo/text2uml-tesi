@@ -1,0 +1,22 @@
+Bus: LineNumber String
+Trajectory: ID String, Status String
+Line: LineNumber String, Category String
+TownAuthority: Name String
+Approval: RequestID String, Status String
+MENSO_Ticket: TicketID String, Price Double, ValidityYear Integer
+MENSO_Card: CardNumber String
+Customer: Name String, HomeAddress String, OfficeAddress String, WorkingHours String
+Trip: TripID String, Time DateTime, Date Date, Line Line
+Invoice: InvoiceID String, Amount Double, Discount Double
+TicketMachine: MachineID String
+Bus 0..* -- 0..* Trajectory
+Line 1..1 -- 1..* Trajectory
+Trajectory 0..* -- 0..* Approval
+TownAuthority 1..1 -- 0..* Approval
+Customer 1..1 -- 0..* MENSO_Card
+Customer 1..1 -- 0..* Invoice
+MENSO_Card 1..1 -- 0..* Trip
+Trip 0..* -- 1..1 Line
+Trip 0..* -- 1..1 Bus
+Invoice 0..* -- 1..1 Customer
+TicketMachine 1..1 -- 0..* Trip

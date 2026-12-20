@@ -1,0 +1,19 @@
+Game: Title String, Layout String
+Board: Layout String
+Tile: Color String, Type String, Position String
+ConnectionPiece: Type String
+ActionCard: Description String
+PlayingPiece: Color String
+Player: Name String
+Die: Number Int
+Pile: Quantity Int
+
+Game 1 -- 1..* Board
+Board 1 -- 0..* Tile
+Tile 1 -- 0..* ConnectionPiece
+Game 1 -- 1..* ActionCard
+ActionCard 1 -- 0..* Pile
+Player 1 -- 0..* PlayingPiece
+Game 1 -- 0..* Player
+Player 1 -- 0..* Die
+Tile 1 -- 0..* PlayingPiece

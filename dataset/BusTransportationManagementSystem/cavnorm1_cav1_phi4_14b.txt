@@ -1,0 +1,29 @@
+City: Name String
+BusTransportationManagementSystem
+Driver: Name String, ID String
+Bus: LicencePlate String
+BusRoute: RouteNumber Integer
+Shift: Type String
+Assignment: Date Date
+Overview: Date Date
+SickLeave: Status Boolean
+RepairShop: Status Boolean
+
+City 1..1 -- 1..1 BusTransportationManagementSystem
+BusTransportationManagementSystem 1..1 -- 0..* Driver
+BusTransportationManagementSystem 1..1 -- 0..* Bus
+BusTransportationManagementSystem 1..1 -- 0..* BusRoute
+BusTransportationManagementSystem 1..1 -- 0..* Shift
+BusTransportationManagementSystem 1..1 -- 0..* Assignment
+BusTransportationManagementSystem 1..1 -- 0..* Overview
+BusTransportationManagementSystem 1..1 -- 0..* SickLeave
+BusTransportationManagementSystem 1..1 -- 0..* RepairShop
+Driver 1..1 -- 0..* Assignment
+Bus 1..1 -- 0..* Assignment
+BusRoute 1..1 -- 0..* Assignment
+Shift 1..1 -- 0..* Assignment
+Assignment 1..1 -- 1..1 Driver
+Assignment 1..1 -- 1..1 Bus
+Assignment 1..1 -- 1..1 BusRoute
+Assignment 1..1 -- 1..1 Shift
+Overview 1..1 -- 0..* Assignment

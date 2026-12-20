@@ -1,0 +1,19 @@
+GameDesigner
+Tile: TileType
+Player: Color
+Board
+ConnectionPiece
+ActionCard: ActionType
+Die
+TileType: White, Black
+Color: Red, Blue, Green, Yellow
+ActionType: RollExtraTurn, ConnectTiles, RemoveConnection, MovePiece, LoseTurn
+
+GameDesigner 1 -- 1..* Board
+Board 1 -- 1..* Tile
+Tile 1..* -- 0..* ConnectionPiece
+Tile 1..* -- 0..* Player
+Board 1 -- 0..* ActionCard
+Player 1 -- 1..* Tile
+Tile 1 -- 0..* ActionCard
+ActionCard 1 -- 0..* Tile

@@ -1,0 +1,12 @@
+Aircraft: Model String, Price Decimal, Options List<String>, DeliveryDate Date
+Airline: Name String
+SalesAgreement: DeliveryConditions String, LegalAspects String
+Contract: Acquisitions List<Acquisition>
+Acquisition: Model String, Price Decimal, Options List<String>, DeliveryDate Date
+abstract Employee: Name String
+Salesperson ISA Employee
+Airline 1..* -- 0..* Airline
+SalesAgreement 1..1 -- 1..* Contract
+Contract 1..1 -- 1..* Acquisition
+Employee 1..1 -- 0..* Contract
+Acquisition 1..1 -- 1..1 Aircraft

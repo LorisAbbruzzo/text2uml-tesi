@@ -1,0 +1,31 @@
+```plantuml
+@startuml
+
+class Traveller{ String Name, String CompanyName, String CompanyAddress, List<String> TravelPreferences }
+class Hotel{ String Name, String Address, HotelChain}
+class City{ String Name }
+class RoomType{ String Type}
+class Booking{ Date ArrivalDate, Date DepartureDate, Integer NumberOfRooms, Integer MinimumHotelRating, Float TentativeBudget, List<String> TravelPreferences, String BookingIdentifier, BookingType Type, Date CancellationDeadline}
+class SpecialOffer{ Float Price, String CityArea, Integer HotelRating, List<String> KeyPreferences}
+class HBMS
+
+Traveller "1" -- "0..*" Booking : creates >
+Hotel "1" -- "0..*" RoomType : offers >
+Hotel "1" -- "1..*" City : located_in >
+Hotel "0..*" -- "0..*" HotelChain : runs >
+Booking "1" -- "1" Hotel : for >
+Booking "1" -- "0..*" SpecialOffer : relates_to >
+Traveller "1" -- "0..*" Traveller : has_history >
+
+HBMS "1" -- "0..*" Traveller : manages >
+HBMS "1" -- "0..*" Hotel : interacts_with >
+HBMS "1" -- "0..*" Booking : processes >
+
+Booking "1" -- "1" BookingType : has_type >
+BookingType <|-- PrepaidBooking
+BookingType <|-- PaidAtHotelBooking
+
+Booking "1" -- "0..*" SpecialOffer : generates >
+
+@enduml
+```

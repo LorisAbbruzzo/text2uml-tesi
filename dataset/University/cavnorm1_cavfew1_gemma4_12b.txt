@@ -1,0 +1,16 @@
+Faculty: Name String
+Institute: Name String, Address String
+Employee: SSN String, Name String, Email String, TotalCount Int
+ResearchAssistant: ResearchField String
+AdministrativeStaff
+Project: Name String, StartDate Date, EndDate Date
+Course: ID Int, Name String, WeeklyDuration Int
+Lecturer
+Faculty 1 -- 0..* Institute
+Faculty 1 -- 0..1 Employee
+Institute 1 -- 0..* ResearchAssistant
+ResearchAssistant ISA Employee
+AdministrativeStaff ISA Employee
+ResearchAssistant 0..* -- 0..* Project
+ResearchAssistant 0..* -- 0..* Course
+Lecturer ISA ResearchAssistant

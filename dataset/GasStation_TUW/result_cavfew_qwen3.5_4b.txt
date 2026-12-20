@@ -1,0 +1,29 @@
+@startuml
+
+class GasStation {
+  StationID : String
+  Address : String
+}
+class FuelPump {
+  PumpNumber : Int
+  SelfService : Boolean
+  FuelOffered : Fuel
+}
+class Fuel {
+  Name : String
+  OctaneRating : Double
+}
+class DailyPrice {
+  Date : String
+  Fuel : Fuel
+  GasStation : GasStation
+  PricePerLiter : Double
+}
+
+GasStation "1" -- "0..*" FuelPump
+FuelPump "1" -- "0..*" Fuel
+DailyPrice "1" -- "0..*" FuelPurchase
+FuelPurchase "1" -- "0..*" FuelPump
+FuelPurchase "1" -- "0..*" DailyPrice
+
+@enduml

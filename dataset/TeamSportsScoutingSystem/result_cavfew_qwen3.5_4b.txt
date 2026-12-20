@@ -1,0 +1,27 @@
+@startuml
+
+class ScoutAssignment {
+  AssignmentType : String
+  TargetPosition : String
+}
+class PlayerProfile {
+  Name : String
+  AttributeValue : String
+}
+class ScoutingReport {
+  Pros : String
+  Cons : String
+  Recommendation : String
+}
+class Offer {
+  Status : String
+}
+
+Scout "1" -- "0..*" ScoutAssignment
+ScoutAssignment "1" -- "0..*" ScoutingReport
+HeadCoach "1" -- "0..*" ScoutAssignment
+HeadScout "1" -- "0..*" ScoutAssignment
+HeadScout "1" -- "0..*" Offer
+PlayerProfile "1" -- "0..*" ScoutingReport
+
+@enduml

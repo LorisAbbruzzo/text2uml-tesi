@@ -1,0 +1,48 @@
+@startuml
+
+class Card {
+  ID : String
+  Suit : Suit
+  Rank : Rank
+}
+class Deck {
+  ID : String
+}
+class Player {
+  ID : String
+}
+class Game {
+  ID : String
+}
+class ScoringTable {
+  ID : String
+}
+class Round {
+  ID : String
+}
+class SoloRound {
+  ID : String
+}
+class JackRound {
+  ID : String
+}
+class MandatorySoloRound {
+  ID : String
+}
+class Suit {
+  Diamond
+  Heart
+  Spade
+  Club
+}
+class Rank {
+  RankType
+}
+class RankType {
+  Lower
+  Equal
+  Higher
+}
+
+
+@enduml

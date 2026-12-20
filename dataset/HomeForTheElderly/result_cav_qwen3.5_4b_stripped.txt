@@ -1,0 +1,56 @@
+@startuml
+
+class Bed {
+  BedID : String
+  Category : Type<BedCategory>
+  Price : Decimal
+  Occupied : Boolean
+}
+class Room {
+  RoomID : String
+  Capacity : Integer
+  Location : String
+}
+class Department {
+  DepartmentID : String
+  Name : String
+  HeadOfDepartment : Employee
+}
+class StayType {
+  StayTypeID : String
+  Name : String
+  DiscountFactor : Decimal
+}
+class BedCategory {
+  CategoryID : String
+  Name : String
+  MaxOccupancy : Integer
+}
+class Ability {
+  AbilityID : String
+  Name : String
+  Level : Integer
+}
+class CreditNote {
+  CreditNoteID : String
+  InhabitantRef : String
+  Amount : Decimal
+}
+class RegistrationProcess {
+  RegistrationID : String
+  InhabitantRef : String
+  Questions : List<Question>
+}
+class AssessmentProcess {
+  AssessmentID : String
+  InhabitantRef : String
+  Questions : List<Question>
+}
+
+Person <|-- Inhabitant
+Inhabitant <|-- Person
+Category <|-- StayType
+Category <|-- BedCategory
+Entity <|-- Category
+
+@enduml

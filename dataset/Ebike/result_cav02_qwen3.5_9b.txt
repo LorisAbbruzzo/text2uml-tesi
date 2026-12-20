@@ -1,0 +1,50 @@
+@startuml
+
+class EBike {
+  FrameMaterial : String
+  DriveSystem : DriveSystem
+  Controller : Controller
+  Battery : Battery
+}
+class Frame {
+  Material : String
+}
+class DriveSystem {
+  Motor : Motor
+}
+class Motor {
+  Power : String
+}
+class Controller {
+  State : String
+  Battery : Battery
+  DriveSystem : DriveSystem
+  MaintenanceDate : Date
+}
+class Battery {
+  StoredEnergy : String
+}
+class BasicController {
+  State : String
+  Battery : Battery
+  DriveSystem : DriveSystem
+}
+class AdvancedController {
+  MaintenanceDate : Date
+}
+enum State {
+  On
+  Off
+  Charging
+}
+
+EBike "1" -- "1" Frame
+Frame "1" -- "2" Wheel
+Wheel "1" -- "1" EBike
+DriveSystem "1" -- "1" Motor
+Controller -- "0..*" EBike
+Battery -- "0..1" EBike
+BasicController <|-- Controller
+Controller <|-- AdvancedController
+
+@enduml

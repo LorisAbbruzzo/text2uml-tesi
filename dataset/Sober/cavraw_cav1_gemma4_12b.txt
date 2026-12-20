@@ -1,0 +1,17 @@
+CLASSES
+Car: LicensePlate String, Model String
+Owner: Name String, ContactInfo String
+TaxiService: PickUpTime DateTime, DropOffTime DateTime, PickUpLocation String, DropOffLocation String, Duration Float, Distance Float, Fee Float
+RideHailing: RequestType RequestType, LeadCustomerName String, LeadCustomerCount Int
+RideSharing: NegotiatedFee Float
+Accident: Date Date, Location String, DamageAmount Float
+RequestType: App, HandWave
+END
+
+RELATIONS
+Car 0..* -- 0..1 Owner
+Car 1..1 -- 0..* TaxiService
+TaxiService 1..1 -- 0..* Accident
+TaxiService ISA RideHailing
+TaxiService ISA RideSharing
+END

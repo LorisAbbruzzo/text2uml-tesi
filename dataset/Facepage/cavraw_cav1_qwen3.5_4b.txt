@@ -1,0 +1,18 @@
+CLASSES
+User: ID String, Name String, Email String, DateOfBirth Date
+Account: AccountNumber String, Type Enum(Business, Personal)
+Company: Name String
+Page: PageName String, Visits Int
+AdvertisementPage: BounceRate Float, ClickThroughRate Float, ConversionRate Float
+FriendRequest: Sender Account, Receiver Account
+
+RELATIONS
+User 1..1 -- 0..* Account
+Account 1..1 -- 0..* Company
+Account 0..1 -- 1 Business
+Account 0..* -- 1 Personal
+Account 1..1 -- 0..* Page
+Page 1..1 -- 1 User
+User 0..* -- 0..* FriendRequest
+AdvertisementPage ISA Page
+END

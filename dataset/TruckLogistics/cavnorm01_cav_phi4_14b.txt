@@ -1,0 +1,20 @@
+Location: Address String
+Driver: FirstName String, LastName String
+Vehicle: VehicleNumber String
+Truck ISA Vehicle
+Truck: Weight Double
+Car ISA Vehicle
+Car: NumberOfSeats Integer
+Van ISA Vehicle
+Order: ExecutionDate Date
+Location 1..1 -- 1..* Driver
+Location 1..1 -- 1..* Vehicle
+Location 1..1 -- 1..* Order
+Order 1..1 -- 1..1 Driver
+Order 1..1 -- 1..1 Origin Location
+Order 1..1 -- 1..1 Destination Location
+Driver 0..1 -- 1..1 Vehicle
+Vehicle 0..1 -- 1..1 Driver
+Order 0..1 -- 1..* Driver
+
+This notation captures the relationships and attributes described in the specification text.

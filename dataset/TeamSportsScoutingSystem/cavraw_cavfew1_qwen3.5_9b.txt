@@ -1,0 +1,19 @@
+CLASSES
+PlayerProfile: TargetPosition String, Attributes List<String>
+Scout: Name String
+HeadCoach: Name String
+Director: Name String
+LongList: Status String
+ShortList: Status String
+ScoutingAssignment: Status String
+ScoutingReport: ProsCons String, Recommendation String
+OfficialOffer: OfferStatus String
+RELATIONS
+PlayerProfile 1 -- 0..* ScoutingAssignment
+ScoutingAssignment 1 -- 0..* ScoutingReport
+HeadCoach 1 -- 0..* PlayerProfile
+HeadCoach 1 -- 0..* LongList
+HeadCoach 1 -- 0..* ShortList
+Director 1 -- 0..* OfficialOffer
+Scout 0..* -- 0..* ScoutingAssignment
+END

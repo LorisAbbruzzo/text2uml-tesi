@@ -1,0 +1,18 @@
+Doctor: PractitionerNumber String, Signature Image, FullName String, Address String, PhoneNumber String, ValidFromDate Date
+Patient: HealthNumber String, FirstName String, LastName String, DateOfBirth Date, Address String, PhoneNumber String
+Requisition: TestList List[Test], RepetitionCount Integer, RepetitionInterval Interval, DoctorRef Ref[Doctor], PatientRef Ref[Patient]
+Test: Duration DurationType, GroupName String
+Appointment: ConfirmationNumber String, StartTime Time, EndTime Time, LabRef Ref[Lab], RequisitionRef Ref[Requisition]
+Lab: Address String, RegistrationNumber String, BusinessHours Hours, Fee Float
+
+abstract Doctor ISA Patient
+abstract Patient ISA Person
+
+enum Interval: Weekly, Monthly, HalfYearly, Yearly
+enum DurationType: Single, Multiple
+
+Doctor 1..1 -- 0..* Requisition
+Patient 1..1 -- 0..* Requisition
+Requisition 1..1 -- 1..* Test
+Requisition 1..1 -- 1..1 Appointment
+Lab 1..1 -- 1..* Appointment
