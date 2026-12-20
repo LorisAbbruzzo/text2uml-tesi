@@ -71,7 +71,7 @@ sg = lambda x, d=3: ("$-$" if x < 0 else "+") + f(abs(x), d)
 pv = lambda p: ("$<$0,0001" if p < 1e-4 else f(p, 4))
 L = []
 A = L.append
-A("% Generato da text2uml-main/src/tabelle_slide.py: non modificare a mano, rigenerare.")
+A("% Generato da text2uml-tesi/src/tabelle_slide.py: non modificare a mano, rigenerare.")
 A("% Fonti: dataset/evaluation_results_2026_definitivo_12-12.csv, evaluation_results_cavernicolo.csv,")
 A("%        evaluation_results_cavernicolo_v1.csv, evaluation_results_cavernicolo_v1r.csv")
 
