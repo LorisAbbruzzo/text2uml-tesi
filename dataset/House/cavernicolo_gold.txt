@@ -1,0 +1,24 @@
+ConcreteBasement: Quality Double
+abstract Basement: Size Double, Name String
+EarthBasement: Humidity Double
+abstract SemiDetached: Garden Boolean, Windows Int
+House: Address String, BuildingMaterial BMType
+JobLog: Hours Int, Price Double
+SemiDetachedWithCarport
+SemiDetachedWithGarage
+Company: Name String, Address String
+Carport: DoublePort Boolean, flatRoof Boolean
+Garage: Automatic Boolean
+enum BMType: wood, brick, concrete
+
+ConcreteBasement ISA Basement
+EarthBasement ISA Basement
+Basement 0..1 -- 1 House
+House * -- * Company
+House -- JobLog
+House -- Company
+SemiDetached ISA House
+SemiDetachedWithCarport ISA SemiDetached
+SemiDetachedWithGarage ISA SemiDetached
+SemiDetachedWithCarport 1 -- 2 Carport
+SemiDetachedWithGarage 1 -- 1 Garage

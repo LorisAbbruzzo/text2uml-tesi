@@ -1,0 +1,41 @@
+HotelChain
+HotelBookingManager
+Traveller: name string, reliabilityRating int
+BillingInformation: companyName string, address string
+TravelPreference: preference string, value string
+Hotel: city string, country string, area string, availability RoomAvailability
+abstract Offer
+SpecialOffer
+RegularOffer
+TravelSearch
+SearchInfo
+RoomAvailability
+abstract TripInfo: numberOfRooms int, roomType RoomType, arrivalDate date, departureDate date, budgetPerNight float
+BookingInfo
+Booking: bookingId int, cancellationDeadline date, creditCardNumber string, bookingStatus BookingStatus, paymentType PaymentType, confirmationDate date, paidAmount float
+enum RoomType: SINGLE, DOUBLE, TWIN
+enum BookingStatus: FINALIZED, CONFIRMED, CANCELLED_BY_HBMS, PRELIMINARY, CANCELLED_BY_TRAVELLER, CANCELLED_BY_HOTEL
+enum PaymentType: PREPAID, PAID_AT_HOTEL
+
+SpecialOffer ISA Offer
+RegularOffer ISA Offer
+RoomAvailability ISA TripInfo
+SearchInfo ISA TripInfo
+BookingInfo ISA TripInfo
+HotelChain 1 -- * Hotel
+HotelBookingManager 1 -- * HotelChain
+HotelBookingManager 1 -- * Traveller
+Hotel 1 -- * Offer
+Hotel 1 -- * RoomAvailability
+Traveller 1 -- * TravelSearch
+Traveller 1 -- * TravelPreference
+Traveller 1 -- 1 BillingInformation
+TravelSearch 1 -- 1 SearchInfo
+TravelSearch 1 -- * TravelPreference
+Booking 1 -- 1 BookingInfo
+RegularOffer * -- * TravelSearch
+Hotel 1 -- * Booking
+Booking 0..1 -- 1 Offer
+Booking * -- 1 Traveller
+SpecialOffer * -- 1 BookingInfo : specialOffers
+BookingInfo 0..5 -- * SpecialOffer : bestOffers

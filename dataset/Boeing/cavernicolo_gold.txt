@@ -1,0 +1,13 @@
+AirplaneModel: ModelId Int
+Airplane: AirPlaneId Int
+Acquisition: AcquisitionId Int, NegotiatedPice Float, Options String, DeliveryDate DateTime
+Contract: ContractId Int, Text String
+Employee: EmployeeId Int
+Airline: Name String
+
+AirplaneModel 1 -- 0..* Airplane
+Airplane 0..1 -- 0..1 Acquisition : part of
+Acquisition 0..* -- 1 Contract : part of
+Contract 0..* -- 1 Airline
+Contract 0..* -- 1 Employee
+Airline 0..1 -- 0..* Airline

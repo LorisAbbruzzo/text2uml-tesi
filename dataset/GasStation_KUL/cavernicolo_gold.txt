@@ -1,0 +1,15 @@
+CardHolder: Name String, Suspended Boolean
+Invoice: Number Int, Discount Double, status String
+InvoiceLine: Number Int
+GasStation: Name String
+Pump: Type String, InUse Boolean, RefillThreshold Double, Blocked Boolean
+RefuelTurn: RefuelTurnNumber Int
+CashTurn
+
+Pump 1 -- 0..* RefuelTurn
+Pump 1 -- 0..* CashTurn
+GasStation 1 -- 0..* Pump
+CardHolder 1 -- 0..* Invoice
+CardHolder 1 -- 0..* RefuelTurn
+Invoice 1 -- 0..* InvoiceLine
+RefuelTurn 1 -- 0..1 InvoiceLine

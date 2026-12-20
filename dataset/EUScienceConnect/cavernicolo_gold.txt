@@ -1,0 +1,20 @@
+Person: PersonID Int, PhoneNumber String, Keywords String
+ResearchInstitution: InstitutionCode Int
+Article: DOI Int, Title String
+Author: Position Int
+PeerReviewedPaper: CitationCount Int
+TechnicalReport
+Publisher: Name String
+Journal: Name String, ImpactFactor Double
+
+TechnicalReport ISA Article
+PeerReviewedPaper ISA Article
+Article * -- * Person
+Article -- Author
+Article -- Person
+ResearchInstitution 1 -- * Person : worksFor
+Person * -- * PeerReviewedPaper : reviews
+ResearchInstitution * -- * Journal : subscribesTo
+Publisher 1 -- * Journal : publishes
+Journal 1 -- * PeerReviewedPaper
+ResearchInstitution 1 -- * TechnicalReport : publishes

@@ -1,0 +1,20 @@
+SensorController: id
+Sensor: id Integer, description String, threshold Double
+Measurement: value Double, timestamp Long
+TemperatureSensor: min Double, max Double
+PowerMeter: totalConsumption Double
+Room: label String
+Apartment: address String, email String
+Resident: username String, password String, isAdmin Boolean
+enum Unit: CELSIUS, WATT
+
+SensorController 1 -- 0..1 Sensor
+Sensor 1 -- * Measurement
+Sensor 1 -- 1 Measurement : lastValue
+TemperatureSensor ISA Sensor
+PowerMeter ISA Sensor
+Sensor 1 -- 1 Unit
+SensorController 1 -- 1 Room
+Room 2..* -- 1 Apartment
+Apartment 1 -- * Resident
+Apartment 1 -- * Sensor

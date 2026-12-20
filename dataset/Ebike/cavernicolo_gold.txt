@@ -1,0 +1,21 @@
+EBike: frame Frame, driveSystem DriveSystem, controller Controller, battery Battery
+Frame: steel
+Wheel
+DriveSystem: motor Motor
+Motor
+Controller: currentState State, battery Battery
+BasicController
+AdvancedController
+Battery: storedEnergy float
+enum State: On, Off, Charging
+
+EBike -- Wheel : wheel
+EBike -- Battery : battery
+EBike -- Frame : frame
+EBike -- DriveSystem : driveSystem
+EBike -- Controller : controller
+DriveSystem -- Motor : motor
+Controller -- Battery : battery
+Controller -- State : currentState
+BasicController ISA Controller
+AdvancedController ISA Controller

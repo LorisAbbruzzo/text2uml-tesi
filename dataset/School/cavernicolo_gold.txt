@@ -1,0 +1,21 @@
+abstract Person: FirstName String, LastName String
+Teacher: Email String
+Student
+ClassGroup: Name String
+TeacherAssignment: Hours Int
+School: Name String
+abstract Room: Name String
+ClassRoom: Capacity Int
+OtherRoom: Size Double
+
+Student ISA Person
+Teacher ISA Person
+Teacher * -- 0..3 School
+Teacher -- TeacherAssignment
+Teacher -- School
+Teacher 1 -- 0..1 School : Principal
+School 1 -- * Room
+OtherRoom ISA Room
+ClassRoom ISA Room
+Student 10..31 -- 1 ClassGroup
+ClassGroup 1 -- 1 ClassRoom

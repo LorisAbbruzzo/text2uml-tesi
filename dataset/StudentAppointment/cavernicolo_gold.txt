@@ -1,0 +1,15 @@
+Student
+Course
+Assistant
+TeachingAssistant
+CourseSubscription
+Appointment
+
+Student 0..* -- 0..* Course
+Student -- CourseSubscription
+Student -- Course
+Course 0..* -- 0..* Assistant
+Course -- TeachingAssistant
+Course -- Assistant
+CourseSubscription 1 -- 0..* Appointment
+TeachingAssistant 1 -- 0..* Appointment

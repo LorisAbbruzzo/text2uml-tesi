@@ -1,0 +1,28 @@
+dataset_path: "../dataset"
+timeout: 600
+
+techniques:
+  cav_zero_shot:
+    enabled: true
+  cav_few_shot:
+    enabled: true
+    skip_folders: [AlphaInsurance, GasStation_KUL]
+
+providers:
+  ollama:
+    enabled: true
+    temperature: 0
+    seed: 42
+    num_ctx: 16384
+    num_predict: 4096
+    reasoning: false
+    models:
+      - gemma4:12b
+      - gemma4:e4b
+      - phi4:14b
+      - qwen3.5:9b
+      - qwen3.5:4b
+  openai:
+    enabled: true
+    models:
+      - gpt-4o-mini

@@ -1,0 +1,29 @@
+Person: LastName String, FirstName String, Address String, PhoneNumber String
+abstract PersonRole: IdNumber Int
+Patient: DateOfBirth String
+Doctor: Signature String
+Requisition: EffectiveDate String, RepetitionCount Int, RepetitionInterval Interval
+TestResult: Result Boolean, Report String
+SpecificTest: Date Date
+Appointment: Confirmation String, Date Date, startTime String, endTime String
+BusinessHour: DayOfWeek DayOfWeek, startTime String, endTime String
+Lab: RegistrationNumber String, Name String, Address String, ChangeCancelFee Boolean
+Test: Name String, Duration String
+TestType: Name String, DurationAdditive String, Access AccessType
+enum Interval: Weekly, Monthly, EveryHalfYear, Yearly
+enum AccessType: Reservable, WalkIn, DropOff
+enum DayOfWeek: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+Patient ISA PersonRole
+Doctor ISA PersonRole
+Person 1 -- 0..2 PersonRole
+Patient 1 -- * Requisition
+Lab 1 -- * Requisition
+Lab -- Appointment
+Lab -- Requisition
+Doctor 1 -- * Requisition
+Requisition 1 -- * SpecificTest
+SpecificTest 1 -- 0..1 TestResult
+BusinessHour 7 -- 1 Lab
+SpecificTest * -- 1 Test
+Test * -- 1 TestType

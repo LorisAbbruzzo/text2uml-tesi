@@ -1,0 +1,22 @@
+Customer: Name String, email String
+InsurancePolicy: Type String, MonthlyPrice Double, YearlyPrice Double
+Contract: Status String, InvoiceFrequency String
+Invoice
+Broker: Name String
+Claim: CompensationTotal Double
+ClaimCase: Status String, CompensationDecision String
+Report
+Estimator: AreaOfExpertise String
+CompensationPayment: PaymentDate Date
+
+Customer 1 -- 0..* Contract
+Contract 1 -- 0..* Invoice
+InsurancePolicy 1 -- 0..* Contract
+Contract 1 -- 0..* ClaimCase
+Customer 1 -- 0..* Claim
+Claim 1 -- 0..* ClaimCase
+ClaimCase 1 -- 0..* CompensationPayment
+Estimator 0..* -- 0..* ClaimCase
+ClaimCase -- Report
+ClaimCase -- Estimator
+Customer 0..* -- 0..1 Broker

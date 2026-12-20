@@ -1,0 +1,33 @@
+abstract Person: FirstName String, LastName String
+Player: Status ScoutingStatus
+HeadCoach
+Director
+Scout: ScoutKind ScoutKind
+Club
+Offer: Value Int
+ScoutingAssignment
+ScoutReport: Pro String, Con String, Recommendation Recommendation
+PlayerProfile: Position Position
+PlayerAttribute: Name String, Value Int
+enum Position: Goalkeeper, LeftBack
+enum Recommendation: KeyPlayer, FirstTeamPlayer, ReserveTeamPlayer, ProspectivePlayer, NotRecommended
+enum ScoutingStatus: LongListed, ShortListed, RecommendedForSigning, OfferMade
+enum ScoutKind: RegularScout, HeadScout
+
+Player ISA Person
+HeadCoach ISA Person
+Director ISA Person
+Scout ISA Person
+Director -- 0..* Offer
+Club -- 0..1 Director
+Club -- 0..1 HeadCoach
+Club -- 0..* Player
+Club -- 0..* Scout
+Scout -- 0..* ScoutingAssignment
+ScoutingAssignment -- 0..1 ScoutReport
+HeadCoach -- 0..* PlayerProfile
+PlayerProfile -- 0..* PlayerAttribute
+Player 0..1 -- 0..* Offer
+Player 0..1 -- 0..1 PlayerProfile
+Player 1..1 -- 0..* ScoutingAssignment
+ScoutReport 0..1 -- 0..1 ScoutReport : nextReport

@@ -1,0 +1,34 @@
+User: username string, password string
+BlockAssignment: gridHorizontalPosition int, gridVerticalPosition int
+Level: isRandom boolean
+Game: name string, nrBlocksPerLevel int, published boolean
+Block: id int, red int, green int, blue int, points int
+Paddle: maxPaddleLength int, minPaddleLength int
+Ball: minBallSpeedX int, minBallSpeedY int, ballSpeedIncreaseFactor double
+HallOfFameEntry: score int
+PlayedGame: id int, score int, lives int, currentLevel int
+PlayedBall: ballDirectionX double, ballDirectionY double, currentBallX double, currentBallY double
+PlayedPaddle: currentPaddleLength double, currentPaddleX double, currentPaddleY double
+PlayedBlockAssignment: x int, y int
+Player
+Admin
+
+Game 1 -- * Block : blocks
+Game 1 -- 1 Paddle : paddle
+Game 1 -- 1 Ball : ball
+Game 1 -- 1..99 Level : levels
+Game 1 -- * BlockAssignment : blockAssignments
+Game 1 -- 0..1 HallOfFameEntry : mostRecentEntry
+Game 1 -- * PlayedGame : game
+Level 1 -- * BlockAssignment : level
+PlayedGame 1 -- * PlayedBlockAssignment : blocks
+PlayedGame 1 -- 1 PlayedPaddle
+PlayedGame 1 -- 1 PlayedBall
+Player 1 -- 1 User : player
+Player 1 -- * PlayedGame : player
+Player 1 -- * HallOfFameEntry : player
+Admin 0..1 -- 1 User : admin
+Admin 1 -- * Game : admin
+BlockAssignment * -- 1 Block
+HallOfFameEntry * -- 1 Game
+Block 1 -- * PlayedBlockAssignment : block

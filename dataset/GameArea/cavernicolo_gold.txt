@@ -1,0 +1,14 @@
+GameArea: name String
+GameCharacter
+GameElement: x long, y long
+Shape
+Item
+Enemy: int
+
+GameArea 1 -- 1..2 GameCharacter
+GameArea 1 -- 1..* GameElement
+Shape ISA GameElement
+Item ISA GameElement
+Enemy ISA GameElement
+Shape * -- * Shape : is_connected_with
+GameArea 1 -- 1 Enemy : finalBoss

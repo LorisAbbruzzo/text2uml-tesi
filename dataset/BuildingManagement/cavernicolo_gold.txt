@@ -1,0 +1,23 @@
+User: username String, password String, email String
+Administrator: idCardNumber String
+WebPortal: versionNumber String, url String
+Building: id String, label String, address String, yearOfConstruction int
+Entry: name String, public boolean
+TextEntry: text String
+NumericEntry: value double, unit String
+EntryGroup
+Comment: text String
+Image: fileName String
+enum EnergyClass: A, B, C, D
+
+WebPortal 1 -- * Entry : id
+WebPortal 0..1 -- 1 User : username
+EntryGroup 1 -- * Entry
+TextEntry ISA Entry
+NumericEntry ISA Entry
+Administrator ISA User
+User 1 -- * Building : owner
+User 1 -- * Building : author
+Building 1 -- * Comment
+Building 1 -- 1 Image : profilePicture
+Building 1 -- 1 EnergyClass

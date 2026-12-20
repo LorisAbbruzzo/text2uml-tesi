@@ -1,0 +1,26 @@
+Person: Name String, Address String, PhoneNumber String, EmailAddress String
+abstract UserRole
+Client: neededCategories ItemCategory
+Volunteer
+Resident
+Date
+FoodItem
+SecondHandArticle: CodeRFID String, Discarded Boolean, Category ItemCategory
+Vehicle: Dimension String, WeightRestriction Int
+abstract Item: Description String, Dimension String, Weight Int, RequestedPickedDate Date
+Route: date Date
+enum ItemCategory: Baby, Clothing, Fridge
+
+Client ISA UserRole
+Volunteer ISA UserRole
+Resident ISA UserRole
+SecondHandArticle ISA Item
+FoodItem ISA Item
+Volunteer -- 0..* Date : availableDates
+Person 1 -- 0..* UserRole
+Client 0..1 -- 0..* SecondHandArticle
+Volunteer 1 -- 0..* Route
+Route 0..* -- 1 Vehicle
+Route 0..1 -- 0..* Item : pickupRoute
+Route 0..* -- 0..* SecondHandArticle : dropOffRoute
+Resident 1 -- 0..* Item

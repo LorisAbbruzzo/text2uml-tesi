@@ -1,0 +1,30 @@
+RepairShop: Name String, Address String
+Repair: Duration Int, Cost Double
+Vehicle: LicensePlateNumber String, Milage Int, Type VehicleType
+Order: PacketSize Int, Date Date, Comment Sting, StartTime Time, EndTime Time, PickUpAddress String, DeliveryAddress String
+abstract Employee: Ssn Int, FirstName String, LastName String
+Driver
+abstract OtherEmployee: UserName String, Password String
+Planner
+AdministrationEmployee: FieldOfActivity String
+PartnerFirm: Name String, Address String
+Customer: Name String, Address String
+enum VerhicleType: RefrigiratedTruck, SmallVan, LoadingPlatform, BoxTruck
+
+RepairShop 1 -- * Repair
+Repair * -- 1 Vehicle
+Repair * -- 1 Employee
+Vehicle 1 -- * Order
+Driver ISA Employee
+Driver 1 -- * Order
+OtherEmployee ISA Employee
+Planner ISA OtherEmployee
+AdministrationEmployee ISA OtherEmployee
+Planner 1 -- * Order : creates
+AdministrationEmployee 0..1 -- * Order
+Order * -- 0..1 PartnerFirm
+Order * -- 1 Customer
+Order -- N1
+Order -- AdministrationEmployee
+N1 -- Order
+N1 -- PartnerFirm

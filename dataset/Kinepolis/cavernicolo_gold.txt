@@ -1,0 +1,27 @@
+Cinema: Name String, City String
+Theatre: Number Int
+Movie: Title String, durationMinutes Int
+MovieCopy: Id Int
+CopyLocation: StartDate DateTime, EndDate DateTime
+Seat: SeatNumber Int
+Show: DateTime, DateTime StartTime
+Ticket: TicketId Int, Price Float
+Customer: Name String, CustomerId Int
+OnlineTicket: Int, Float OnlineTicketId
+AlternativeOffer: Int
+
+Cinema 1..1 -- 0..* Theatre
+Movie 1..1 -- 0..* MovieCopy
+Cinema 1..1 -- 0..* CopyLocation
+MovieCopy 1..1 -- 0..* CopyLocation
+Theatre 1..1 -- 0..* Seat
+Theatre 1..1 -- 0..* Show
+CopyLocation 1..1 -- 0..* Show
+Seat 1..1 -- 0..* Ticket
+Show 1..1 -- 0..* Ticket
+Customer 1..1 -- 0..* OnlineTicket
+Seat 1..1 -- 0..* OnlineTicket
+Show 1..1 -- 0..* OnlineTicket
+OnlineTicket 1..1 -- 0..1 AlternativeOffer
+Seat 1..1 -- 0..* AlternativeOffer
+Show 1..1 -- 0..* AlternativeOffer

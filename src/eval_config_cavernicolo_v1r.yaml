@@ -1,0 +1,74 @@
+dataset_path: "../dataset"
+grammar_path: "../grammar.ebnf"
+output_csv: "evaluation_results_cavernicolo_v1r.csv"
+graph_dir: "../graph_cavernicolo_v1r"
+
+run_evaluation: true
+run_plots: false
+show_plots: false
+dpi: 300
+langsmith_tracing: false
+
+max_workers: 6
+stall_timeout: 300
+poll_interval: 1.0
+
+strip_prompt:
+  enabled: true
+  keep_after_last_match: true
+  model_patterns:
+    "Mistral.*7B|mistral.*7b":
+      pattern: "\\[/INST\\]\\n?"
+    "Qwen":
+      pattern: "<\\|im_start\\|>assistant\\n?"
+    "gemma":
+      pattern: "<start_of_turn>model\\n?"
+    "Llama|llama":
+      pattern: "<\\|start_header_id\\|>assistant<\\|end_header_id\\|>\\n?"
+  save_stripped: true
+  stripped_suffix: "_stripped"
+
+ignore_list:
+  - deepseek-reasoner
+
+include_regex: "^result_cav(few)?1r_"
+
+skip_cases_by_prefix:
+  one: [AlphaInsurance]
+  few: [AlphaInsurance, GasStation_KUL]
+  cavfew: [AlphaInsurance, GasStation_KUL]
+  cavfew01: [AlphaInsurance, GasStation_KUL]
+  cavfew1: [AlphaInsurance, GasStation_KUL]
+  cavfew1nc: [AlphaInsurance, GasStation_KUL]
+  cavfew02: [AlphaInsurance, GasStation_KUL]
+  cavfew1r: [AlphaInsurance, GasStation_KUL]
+
+prefixes:
+  one:  "one-shot"
+  few:  "two-shots"
+  cot:  "CoT"
+  cot2: "CoT-multi"
+  cav:    "cav-zero-shot"
+  cavfew: "cav-two-shots"
+  cav01:    "cav01-zero-shot"
+  cavfew01: "cav01-two-shots"
+  cav1:      "cav1-zero-shot"
+  cavfew1:   "cav1-two-shots"
+  cav1nc:    "cav1nc-zero-shot"
+  cavfew1nc: "cav1nc-two-shots"
+  cav02:     "cav02-zero-shot"
+  cavfew02:  "cav02-two-shots"
+  cav1r:     "cav1r-zero-shot"
+  cavfew1r:  "cav1r-two-shots"
+
+selected_models:
+  - claude-sonnet-5-5
+  - gemma4-e4b
+
+subfolder_model: "claude-sonnet-5-5"
+subfolder_technique: "two-shots"
+
+best_overall_model: ""
+best_overall_tech: ""
+
+open_source_models: []

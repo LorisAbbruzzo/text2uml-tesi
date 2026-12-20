@@ -1,0 +1,21 @@
+Ride: Int, DateTime RideNr, DateTime PickupDateTime, Int DropoffDateTime, String Duration, String PickupLocation, Int DropoffLocation, Int Distance
+RideHailing: Int, Time Passengers, String WaitTime
+RideSharing
+Customer: Int, String CustNr
+Car: Int, String CarNr
+SoberCar
+OtherCar
+Involved: Int
+Accident: Int, String AccNr, DateTime AccLocation
+
+RideHailing ISA Ride
+RideSharing ISA Ride
+RideHailing * -- 1 Customer : LeadCustomer
+RideSharing * -- 1 Customer : Book
+Ride * -- 1 Car : OperatedBy
+SoberCar ISA Car
+OtherCar ISA Car
+OtherCar * -- 1 Customer : Owns
+Car 1..* -- * Accident
+Car -- Involved
+Car -- Accident

@@ -1,0 +1,18 @@
+Order: OrderNumber Int, OrderQuantity Int, OrderDate Date, DeliveryDate Date
+Category: Name String
+Product: Name String, Description String, NetPrice Double
+Representative: FirstName String, LastName String, Ssn Int, PhoneNumber String, Email String
+Manufacturer: Name String
+Country: Name String, VAT Double, Currency String, ConversionRate Float
+Customer: Name String, Address String, PhoneNumber String, Email String
+
+Product 1 -- * Order : contains
+Category 1 -- * Product : belongsTo
+Representative 1 -- * Order : placedBy
+Manufacturer * -- * Country
+Manufacturer -- Product
+Manufacturer -- Country
+Product * -- * Country : soldIn
+Representative * -- 1 Country : responsibleFor
+Order * -- 1 Customer : orders
+Country * -- * Customer : resell

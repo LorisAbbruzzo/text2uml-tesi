@@ -1,0 +1,27 @@
+Person: LastName String, FirstName String, EmailAddress String, Password String
+abstract PersonRole
+Organizer: Address String, PhoneNumber String
+Attendee
+TaskStatus: status CompletionStatus
+Registration: Status AttendeeStatus
+CheckListTask: Description String
+Location: Name String, Address String
+Event: Occasion String, StartTime Date, EndTime Date
+EventType: Name String
+enum AttendeeStatus: Yes, Maybe, No, NoResponse
+enum CompletionStatus: ToBeDone, Done, NotApplicable, Attendee
+
+Organizer ISA PersonRole
+Attendee ISA PersonRole
+Person 1 -- 0..2 PersonRole
+Organizer 1..* -- * Event
+Attendee 0..1 -- * TaskStatus
+Attendee * -- * Event
+Attendee -- Registration
+Attendee -- Event
+Event * -- * CheckListTask
+Event -- TaskStatus
+Event -- CheckListTask
+Location 1 -- * Event
+EventType 1 -- * Event
+EventType 1 -- * CheckListTask

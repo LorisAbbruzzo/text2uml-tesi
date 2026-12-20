@@ -1,0 +1,11 @@
+Shift
+BusVehicle: LicencePlate String, InRepairShop Boolean
+Route: Number Int
+RouteAssignment: Date Date
+Driver: Name String, Id String, OnSickLeave Boolean
+DriverSchedule: Shift Shift
+
+BusVehicle 1 -- 0..* RouteAssignment
+Route 1 -- 0..* RouteAssignment
+Driver 1 -- 0..* DriverSchedule
+RouteAssignment 1 -- 0..* DriverSchedule

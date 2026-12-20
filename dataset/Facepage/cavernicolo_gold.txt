@@ -1,0 +1,22 @@
+User: UserID Int, Name String, Email String, BirthDate Date
+abstract Account: AccountNumber Int
+BusinessAccount: CompanyName String
+PersonalAccount
+FriendRequest
+abstract Page: PageName String, Visits Int
+PersonalPage
+Privilege: TypeOfPrivilege String
+AdvertisementPage: BounceRate Double, ClickThroughRate Double, CoversionRate Double
+
+User 1 -- 1 Account
+BusinessAccount ISA Account
+PersonalAccount ISA Account
+BusinessAccount 1 -- * AdvertisementPage
+PersonalAccount 1 -- * PersonalPage : administrator
+PersonalAccount * -- * PersonalPage
+PersonalAccount -- Privilege
+PersonalAccount -- PersonalPage
+FriendRequest * -- 1 PersonalAccount : sender
+FriendRequest * -- 1 PersonalAccount : receiver
+AdvertisementPage ISA Page
+PersonalPage ISA Page

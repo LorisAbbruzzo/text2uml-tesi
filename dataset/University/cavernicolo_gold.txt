@@ -1,0 +1,20 @@
+abstract Employee: ssNo int, name String, email String, counter int
+Faculty: name String
+AdministrativeEmployee
+ResearchAssociate: fieldOfStudy String
+Institute: name String, address String
+Course: name String, id int, hours float
+Lecturer
+Project: name String, start Date, end Date
+Participation: hours int
+
+Employee 1 -- 0..1 Faculty : leads
+AdministrativeEmployee ISA Employee
+ResearchAssociate ISA Employee
+Faculty 1 -- 1..* Institute
+Institute 1..* -- 1..* ResearchAssociate
+Lecturer ISA ResearchAssociate
+ResearchAssociate 1..* -- 0..* Project
+Lecturer 1..* -- 1..* Course : teaches
+ResearchAssociate -- Participation
+ResearchAssociate -- Project

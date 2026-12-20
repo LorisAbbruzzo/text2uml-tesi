@@ -1,0 +1,40 @@
+TileO
+Game: currentConnectionPieces int, mode Mode, SpareConnectionPieces int, NumberOfActionCards int
+Connection
+Die
+Deck
+abstract Tile: x int, y int, hasBeenVisited Boolean
+abstract ActionCard: instructions string
+RollDieActionCard
+ConnectTilesActionCard
+RemoveConnectionActionCard
+TeleportActionCard
+LoseTurnActionCard
+WinTile
+ActionTile: inactivityPeriod int, tunrsUntilActive int
+NormalTile
+Player: number int, turnsUntilActive int, color Color
+enum Mode: DESIGN, GAME
+enum Color: RED, BLUE, GREEN, YELLOW
+
+WinTile ISA Tile
+ActionTile ISA Tile
+NormalTile ISA Tile
+RollDieActionCard ISA ActionCard
+ConnectTilesActionCard ISA ActionCard
+RemoveConnectionActionCard ISA ActionCard
+TeleportActionCard ISA ActionCard
+LoseTurnActionCard ISA ActionCard
+TileO 1 -- * Game : games
+Game 1 -- * Tile : tiles
+Game 1 -- * Connection : connections
+Game 1 -- 1 Die : die
+Game 1 -- 1 Deck : deck
+Game 1 -- 0..1 Player : currentPlayer
+Game 1 -- 2..4 Player : players
+Deck 1 -- 0..32 ActionCard : cards
+Game 1 -- 0..1 WinTile : winTile
+Tile 2 -- 0..4 Connection : connections tiles
+Player 1 -- 0..1 Tile : startingTile
+Player 0..4 -- 0..1 Tile : currentTile
+Deck 1 -- 0..1 ActionCard : currentCard

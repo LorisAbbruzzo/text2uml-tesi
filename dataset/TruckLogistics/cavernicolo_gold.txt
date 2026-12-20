@@ -1,0 +1,19 @@
+Assignment: date Date
+Location: address String
+Driver: firstName String, lastName String
+Vehicle: vehicleNumber int
+Truck: tonnage double
+PassengerCar: seats int
+Transporter
+enum VehicleStatus: READY, ASSIGNMENT, MAINTENANCE
+
+Assignment 0..1 -- * Driver : executes
+Assignment * -- 1 Location : from
+Assignment * -- 1 Location : to
+Location 1 -- 1 Vehicle
+Driver 1..* -- * Vehicle : driver
+Vehicle 0..1 -- * Driver : driver
+Truck ISA Vehicle
+PassengerCar ISA Vehicle
+Transporter ISA Vehicle
+Vehicle 1 -- 1 VehicleStatus : status

@@ -1,0 +1,23 @@
+?line: isa_line
+     | rel_line
+     | enum_line
+     | class_line
+
+class_line: ABSTRACT? NAME (":" attr ("," attr)*)?
+attr: NAME type?
+type: NAME ("<" NAME ("," NAME)* ">")? ARRAY?
+
+enum_line: "enum" NAME (":" NAME ("," NAME)*)?
+
+rel_line: NAME CARD? "--" CARD? NAME (":" LABEL)?
+
+isa_line: NAME "ISA" NAME
+
+ABSTRACT: "abstract"
+ARRAY: "[]"
+CARD: /[0-9*]+(\.\.[0-9*]+)?/
+LABEL: /[^\r\n]+/
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+
+%import common.WS_INLINE
+%ignore WS_INLINE

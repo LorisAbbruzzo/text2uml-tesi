@@ -1,0 +1,23 @@
+BusLine: Destination String
+PriceCategory: Price Double
+Trajectory: Status String
+Bus
+BusOnTrajectory
+Trip
+MensoTicket
+MensoTrip: TripDateTime DateTime
+InvoiceLine
+Invoice: Total Double, Discount Double
+Customer: Name String, HomeAddress String, OfficeAddress String, WorkingHours String
+
+BusLine 0..* -- 0..1 PriceCategory
+BusLine 1 -- 0..* Trajectory
+Trajectory 1 -- 0..* BusOnTrajectory
+Bus 1 -- 0..* BusOnTrajectory
+BusOnTrajectory 1 -- 0..* Trip
+MensoTicket 1 -- 0..* MensoTrip
+BusOnTrajectory 1 -- 0..* MensoTrip
+MensoTrip 1 -- 0..1 InvoiceLine
+Invoice 1 -- 0..* InvoiceLine
+Customer 1 -- 0..* MensoTicket
+MensoTicket 1 -- 0..* Invoice

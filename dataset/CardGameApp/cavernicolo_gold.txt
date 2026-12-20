@@ -1,0 +1,27 @@
+Game: ID int
+Player: ID int
+Deck: ID int
+Card: ID int, suit Suit
+Scoreboard: ID int
+Round: ID int, points int
+abstract RoundType: ID int
+SoloRound: solo SoloType
+MandatorySolo
+DoubleRound
+enum Suit: Diamonds, Hearts, Spades, Clubs
+enum Compare: Lower, Higher, Equal
+enum SoloType: Trump, Jacks, Queens
+
+Game -- 1 Scoreboard
+Game -- 1 Deck
+Game -- 4 Player
+Deck -- 0..48 Card
+Scoreboard -- * Round
+Player -- 1..3 Round
+Player -- 1..2 RoundType
+SoloRound ISA RoundType
+DoubleRound ISA RoundType
+MandatorySolo ISA SoloRound
+Card -- Suit
+Card -- Compare
+SoloRound -- SoloType

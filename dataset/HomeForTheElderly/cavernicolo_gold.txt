@@ -1,0 +1,23 @@
+Department
+Category: Price Double, Type String
+Room
+Bed
+Proposal: Status String, Validated Boolean
+Stay: IntakeDate Date, EndDate Date
+Person: Name String, Birthdate Date, RegistrationDate Date, Abilities String
+Invoice: InvoiceDate Date, OutstandingAmount Double, Status String
+InvoiceItem
+InvoiceLine
+
+Department 1 -- 0..* Room
+Category 1 -- 0..* Room
+Room 1 -- 0..* Bed
+Bed 0..1 -- 0..1 Person
+Bed -- Proposal
+Bed -- Person
+Person 1 -- 0..* Stay
+Bed 1 -- 0..* Stay
+Person 1 -- 0..* Invoice
+Invoice 1 -- 0..* InvoiceLine
+InvoiceItem 1 -- 0..1 InvoiceLine
+Stay 1 -- 0..1* InvoiceItem
