@@ -180,3 +180,52 @@ Unit tests live under `tests/` (levels HTML report, rewrite-pipeline loops):
 ```sh
 python -m pytest tests/
 ```
+
+
+# Thesis extensions (branch `tesi`)
+
+Work for an MSc thesis that continues Text2UML. Three groups of changes, one
+commit each on top of upstream `main`:
+
+**1. Evaluator and runner fixes** (`src/eval.py`, `src/run.py`). Every fix that
+moves scores can be switched off from `.env` to reproduce the paper numbers
+(see `.env.example`):
+
+| Fix | Switch for the old behaviour |
+|---|---|
+| Cardinalities read by node type instead of fixed position (51 of 223 second cardinalities in the gold set were misread) | `EVAL_LEGACY_CARDINALITY=true` |
+| Relation labels and one-line notes stripped before parsing (the grammar let a label swallow the next relation: 473 of 538 gold relations were seen) | `EVAL_STRIP_REL_LABELS=false` |
+| Only the `@startuml … @enduml` block is parsed (trailing prose made whole files unreadable) | `EVAL_CROP_OUTSIDE_UML=false` |
+| Classes with identical names always count as matched, even if the judge omits them | `EVAL_FORCE_EXACT_CLASS_MATCH=false` |
+| Judge at temperature 0, configurable model / reasoning effort | `EVAL_JUDGE_*` |
+| Windows: `description.md` path and UTF-8 file reading | — |
+
+`src/run.py` keeps the same prompts and chains; it adds Ollama options
+(`num_ctx`, `num_predict`, `reasoning`, `seed`, `timeout`), logs model errors
+instead of writing empty files silently, and a `--cases` option.
+`requirements-windows.txt` installs the project on Windows (no CUDA/MLX).
+Configs for these runs are `src/*_2026.yaml`.
+
+**2. Cavernicolo ("caveman") intermediate language.** The LLM writes a small
+controlled language (one line per class or relation, fixed symbols, no
+articles); a deterministic compiler turns it into PlantUML, which is then scored
+by the same `eval.py`.
+
+```sh
+cd src
+python test_cavernicolo_roundtrip.py                # gold -> caveman -> PlantUML, 45/45
+python run_cavernicolo_v1.py --config config_cavernicolo_v1.yaml
+python eval.py --config eval_config_cavernicolo_v1.yaml
+```
+
+Grammar `cavernicolo.lark`; compiler and converter `src/cavernicolo.py`;
+tolerant readers `src/cavernicolo_v01.py`, `src/cavernicolo_v02.py`;
+offline re-reading of saved answers `src/ricompila_cavernicolo.py`;
+caveman version of every gold diagram in `dataset/*/cavernicolo_gold.txt`.
+
+**3. Outputs** of five local Ollama models (gemma4:12b, gemma4:e4b, phi4:14b,
+qwen3.5:9b, qwen3.5:4b) and gpt-4o-mini, direct PlantUML and cavernicolo, with
+their evaluation CSVs (`dataset/evaluation_results_2026*.csv`,
+`dataset/evaluation_results_cavernicolo*.csv`) and run statistics in
+`run_logs/`. Output files use the `run.py` naming (`gemma4:12b` → `gemma4_12b`);
+in the CSVs `eval.py` writes the model as `gemma4-12b`.
